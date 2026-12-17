@@ -3,26 +3,31 @@
 SNL Vault Smart Auto-Poller & Capture Scheduler
 ------------------------------------------------
 Predicts exact broadcast windows for missing SNL Vault volumes (e.g., Vols. 44,
-48, 60, 62) by walking the 71-volume sequential rotation from a live anchor
-volume, then sleeps until right before each predecessor volume (Vols. 43, 47,
-59, 61) finishes so you only poll the "On Now / Up Next" guide slot during the
-exact transition windows.
+48, 60) by walking the 71-volume sequential rotation from a live anchor volume,
+then sleeps until right before each predecessor volume (Vols. 43, 47, 59)
+finishes so you only poll the "On Now / Up Next" guide slot during the exact
+transition windows.
+
+Supports:
+  - Plex US XMLTV EPG
+  - Open-EPG XMLTV feed (configurable via OPEN_EPG_URL env var or --open-epg-url)
+  - Sling Freestream & DIRECTV Guide HTML snippets
 
 Usage examples:
   1. Preview the predicted capture schedule from a known airing:
      python3 snl_auto_poller.py --plan \
-       --catalog snl_vault_catalog-v4.xlsx \
+       --catalog snl_vault_catalog-v6.xlsx \
        --anchor-vol 40 --anchor-start "2026-12-16 22:00"
 
   2. Run the automated sleep-and-poll loop (with auto-update):
      python3 snl_auto_poller.py --watch \
-       --catalog snl_vault_catalog-v4.xlsx \
+       --catalog snl_vault_catalog-v6.xlsx \
        --anchor-vol 40 --anchor-start "2026-12-16 22:00" \
-       --auto-update --output snl_vault_catalog-v5.xlsx
+       --auto-update --output snl_vault_catalog-v7.xlsx
 
-  3. Auto-detect the currently airing volume from Plex US XML EPG and watch:
+  3. Auto-detect the currently airing volume from Plex/Open-EPG XMLTV and watch:
      python3 snl_auto_poller.py --watch --auto-anchor \
-       --catalog snl_vault_catalog-v4.xlsx --auto-update
+       --catalog snl_vault_catalog-v6.xlsx --auto-update
 """
 
 import argparse
@@ -40,6 +45,9 @@ import xml.etree.ElementTree as ET
 import openpyxl
 
 PLEX_XML_URL = "https://raw.githubusercontent.com/matthuisman/i.mjh.nz/master/Plex/us.xml"
+OPEN_EPG_URL = os.environ.get(
+    "OPEN_EPG_URL", "https://www.open-epg.com/generate/TzTHHwFWbQ.xml"
+)
 SLING_CHANNEL_URL = "https://watch.sling.com/1/channel/6dc29d6b54a24e3594a68443f7285092/browse"
 DIRECTV_CHANNEL_URL = (
     "https://www.directv.com/guide/channels/"
@@ -154,9 +162,9 @@ def fetch_url(url, timeout=20):
         return resp.read().decode("utf-8", errors="replace")
 
 
-def parse_plex_xml(xml_text):
+def parse_plex_xml(xml_text, source_name="Plex XML EPG"):
     """
-    Extract SNL Vault programme entries from the Plex US XMLTV feed.
+    Extract SNL Vault programme entries from an XMLTV feed (Plex US, Open-EPG, etc.).
     Returns a list of dicts: {vol, title, desc, start, stop, runtime_min, source}.
     """
     entries = []
@@ -182,8 +190,8 @@ def parse_plex_xml(xml_text):
             if "snl vault" not in title.lower() and "snl vault" not in sub_title.lower():
                 continue
 
-        combined = f"{title} {sub_title}"
-        m = re.search(r"Volume\s+(\d+)", combined, re.IGNORECASE)
+        combined = f"{title} {sub_title}".strip()
+        m = re.search(r"Vol(?:ume)?\.?\s*(\d+)", combined, re.IGNORECASE)
         if not m:
             continue
 
@@ -197,12 +205,12 @@ def parse_plex_xml(xml_text):
         entries.append(
             {
                 "vol": vol,
-                "title": combined.strip(),
+                "title": combined,
                 "desc": desc,
                 "start": start_dt,
                 "stop": stop_dt,
                 "runtime_min": rt_min,
-                "source": "Plex XML EPG",
+                "source": source_name,
             }
         )
     return entries
@@ -242,27 +250,43 @@ def parse_html_guide_snippet(html_text, source_name):
     return results
 
 
-def detect_anchor_from_plex():
-    """Poll Plex US XML EPG once to find the currently airing volume as an anchor."""
-    print(f"Fetching Plex US XML EPG from {PLEX_XML_URL} ...")
-    xml_text = fetch_url(PLEX_XML_URL)
-    entries = parse_plex_xml(xml_text)
+def detect_anchor_from_plex(open_epg_url=OPEN_EPG_URL):
+    """Poll Plex US XML EPG (and Open-EPG fallback) to find the currently airing volume."""
+    feeds = [("Plex XML EPG", PLEX_XML_URL)]
+    if open_epg_url:
+        feeds.append(("Open-EPG XMLTV", open_epg_url))
+
     now = datetime.datetime.now()
-    for e in entries:
-        if e["start"] and e["stop"] and e["start"] <= now <= e["stop"]:
-            print(
-                f"Auto-detected live anchor: Vol. {e['vol']} "
-                f"(started {e['start'].strftime('%Y-%m-%d %H:%M')})"
-            )
-            return e["vol"], e["start"]
-    if entries:
-        first = entries[0]
+    fallback_entries = []
+
+    for label, url in feeds:
+        try:
+            print(f"Fetching {label} from {url} ...")
+            xml_text = fetch_url(url)
+            entries = parse_plex_xml(xml_text, source_name=label)
+        except (urllib.error.URLError, ET.ParseError, TimeoutError) as exc:
+            print(f"  [WARN] {label} anchor lookup failed: {exc}")
+            continue
+
+        for e in entries:
+            if e["start"] and e["stop"] and e["start"] <= now <= e["stop"]:
+                print(
+                    f"Auto-detected live anchor ({label}): Vol. {e['vol']} "
+                    f"(started {e['start'].strftime('%Y-%m-%d %H:%M')})"
+                )
+                return e["vol"], e["start"]
+        if entries and not fallback_entries:
+            fallback_entries = entries
+
+    if fallback_entries:
+        first = fallback_entries[0]
         print(
-            f"Using earliest EPG slot as anchor: Vol. {first['vol']} "
+            f"Using earliest EPG slot as anchor ({first['source']}): Vol. {first['vol']} "
             f"(starts {first['start'].strftime('%Y-%m-%d %H:%M')})"
         )
         return first["vol"], first["start"]
-    raise RuntimeError("Could not find any SNL Vault entries in Plex US XML EPG.")
+
+    raise RuntimeError("Could not find any SNL Vault entries in Plex or Open-EPG XMLTV feeds.")
 
 
 def save_capture_markdown(captures_dir, vol, desc, source, runtime_min=None):
@@ -283,19 +307,29 @@ def save_capture_markdown(captures_dir, vol, desc, source, runtime_min=None):
     return out_path
 
 
-def poll_once_for_targets(target_vols, captures_dir):
-    """Poll Plex XML, Sling Freestream, and DIRECTV for any target volume descriptions."""
+def poll_once_for_targets(target_vols, captures_dir, open_epg_url=OPEN_EPG_URL):
+    """Poll Plex XML, Open-EPG XMLTV, Sling Freestream, and DIRECTV for target volume descriptions."""
     found = {}
 
-    # 1. Plex US XML EPG
-    try:
-        xml_text = fetch_url(PLEX_XML_URL)
-        for e in parse_plex_xml(xml_text):
-            v = e["vol"]
-            if v in target_vols and e["desc"] and "not published" not in e["desc"].lower():
-                found[v] = (e["desc"], e["source"], e["runtime_min"])
-    except (urllib.error.URLError, ET.ParseError, TimeoutError) as exc:
-        print(f"  [WARN] Plex XML poll failed: {exc}")
+    # 1. XMLTV feeds (Plex US & Open-EPG)
+    xml_feeds = [("Plex XML EPG", PLEX_XML_URL)]
+    if open_epg_url:
+        xml_feeds.append(("Open-EPG XMLTV", open_epg_url))
+
+    for label, url in xml_feeds:
+        try:
+            xml_text = fetch_url(url)
+            for e in parse_plex_xml(xml_text, source_name=label):
+                v = e["vol"]
+                if (
+                    v in target_vols
+                    and v not in found
+                    and e["desc"]
+                    and "not published" not in e["desc"].lower()
+                ):
+                    found[v] = (e["desc"], e["source"], e["runtime_min"])
+        except (urllib.error.URLError, ET.ParseError, TimeoutError) as exc:
+            print(f"  [WARN] {label} poll failed: {exc}")
 
     # 2. Sling Freestream & DIRECTV Guide
     for url, name in [
@@ -340,6 +374,7 @@ def run_watch_loop(
     catalog_path=None,
     output_xlsx=None,
     updater_script="snl_catalog_updater-v2.py",
+    open_epg_url=OPEN_EPG_URL,
 ):
     """Sleep until each predicted window opens, then poll until captured or window closes."""
     captured = set()
@@ -365,7 +400,7 @@ def run_watch_loop(
 
         print(f"[POLLING] Active window for Vol. {target} until {w['poll_end'].strftime('%H:%M')}...")
         while datetime.datetime.now() <= w["poll_end"]:
-            hits = poll_once_for_targets({target}, captures_dir)
+            hits = poll_once_for_targets({target}, captures_dir, open_epg_url=open_epg_url)
             if target in hits:
                 print(f"  [CAPTURED] Vol. {target}: {hits[target][0]}")
                 captured.add(target)
@@ -391,13 +426,14 @@ def run_watch_loop(
 
 def main():
     parser = argparse.ArgumentParser(description="SNL Vault smart auto-poller & scheduler.")
-    parser.add_argument("--catalog", default="snl_vault_catalog-v4.xlsx", help="Path to latest .xlsx catalog")
-    parser.add_argument("--output", default="snl_vault_catalog-v5.xlsx", help="Output .xlsx path for auto-update")
+    parser.add_argument("--catalog", default="snl_vault_catalog-v6.xlsx", help="Path to latest .xlsx catalog")
+    parser.add_argument("--output", default="snl_vault_catalog-v7.xlsx", help="Output .xlsx path for auto-update")
     parser.add_argument("--captures-dir", default="./captures", help="Folder to save captured .md files")
     parser.add_argument("--updater", default="snl_catalog_updater-v2.py", help="Path to updater script")
+    parser.add_argument("--open-epg-url", default=OPEN_EPG_URL, help="Optional Open-EPG XMLTV URL (empty string to disable)")
     parser.add_argument("--anchor-vol", type=int, help="Currently airing volume number (1-71)")
     parser.add_argument("--anchor-start", help="Anchor start time: 'YYYY-MM-DD HH:MM'")
-    parser.add_argument("--auto-anchor", action="store_true", help="Auto-detect anchor from Plex US XML EPG")
+    parser.add_argument("--auto-anchor", action="store_true", help="Auto-detect anchor from Plex/Open-EPG XMLTV")
     parser.add_argument("--lead-min", type=int, default=6, help="Minutes before target starts to begin polling")
     parser.add_argument("--trail-min", type=int, default=10, help="Minutes after target starts to stop polling")
     parser.add_argument("--interval", type=int, default=60, help="Polling interval in seconds during window")
@@ -412,7 +448,7 @@ def main():
         return
 
     if args.auto_anchor:
-        anchor_vol, anchor_start = detect_anchor_from_plex()
+        anchor_vol, anchor_start = detect_anchor_from_plex(open_epg_url=args.open_epg_url)
     elif args.anchor_vol and args.anchor_start:
         anchor_vol = args.anchor_vol
         anchor_start = datetime.datetime.strptime(args.anchor_start, "%Y-%m-%d %H:%M")
@@ -439,6 +475,7 @@ def main():
             catalog_path=args.catalog,
             output_xlsx=args.output,
             updater_script=args.updater,
+            open_epg_url=args.open_epg_url,
         )
 
 
