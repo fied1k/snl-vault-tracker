@@ -1,0 +1,62 @@
+name: SNL Vault Auto-Poller
+
+on:
+  schedule:
+    # Run every 30 minutes to catch Vols. 44, 48, 60, and 62 in live guides
+    - cron: "*/30 * * * *"
+  workflow_dispatch: # Allow manual runs from the GitHub Actions tab
+
+permissions:
+  contents: write
+
+jobs:
+  poll-and-update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install openpyxl
+
+      - name: Poll live guides for remaining missing volumes
+        run: |
+          python3 - <<'EOF'
+          from snl_auto_poller import load_catalog_state, poll_once_for_targets
+
+          _, _, targets, _ = load_catalog_state("snl_vault_catalog-v5.xlsx")
+          if not targets:
+              print("All 71 volumes already have descriptions.")
+          else:
+              print(f"Polling live guides for missing volumes: {targets}")
+              hits = poll_once_for_targets(set(targets), "./captures")
+              print(f"Captured {len(hits)} volume(s): {sorted(hits.keys())}")
+          EOF
+
+      - name: Update catalog spreadsheet if new captures were found
+        run: |
+          if [ -d "./captures" ] && [ -n "$(ls -A ./captures 2>/dev/null)" ]; then
+            python3 snl_catalog_updater-v2.py \
+              --input snl_vault_catalog-v5.xlsx \
+              --output snl_vault_catalog-v5.xlsx \
+              --sources ./captures
+          else
+            echo "No new captures yet; skipping catalog update."
+          fi
+
+      - name: Commit and push any new captures or catalog updates
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add captures/ snl_vault_catalog-v5.xlsx
+          if ! git diff --cached --quiet; then
+            git commit -m "Update SNL Vault catalog from live-guide poll"
+            git push
+          else
+            echo "No changes to commit."
+          fi
