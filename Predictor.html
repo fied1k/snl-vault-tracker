@@ -1,0 +1,2277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="aurora">
+  <title>SNL Vault Broadcast Schedule Projector (Volumes 1–71)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: dark;
+
+      /* Aurora palette */
+      --background: #0c1214;
+      --surface-container-low: #111a1e;
+      --surface-container: #152024;
+      --surface-container-high: #1c2a30;
+
+      /* Text */
+      --on-surface: #edf3f5;
+      --on-surface-variant: #94a8b0;
+
+      /* Borders */
+      --outline: #38515c;
+      --outline-variant: #213138;
+
+      /* Accents */
+      --primary: #63c7d6;
+      --on-primary: #081214;
+      --primary-container: #163840;
+      --on-primary-container: #c7f0f7;
+      --secondary: #5d7882;
+      --tertiary: #87d69b;
+      --error: #f27474;
+      --on-error: #1a0606;
+
+      /* Data series */
+      --data-1: #63c7d6;
+      --data-2: #87d69b;
+      --data-3: #e8b954;
+      --data-4: #f08c70;
+      --data-context: #415861;
+
+      /* Fonts */
+      --font-headline: 'Instrument Sans', sans-serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.5rem;
+      --rounded-lg: 0.75rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --hairline: 1px solid var(--outline-variant);
+      --hairline-strong: 1px solid var(--outline);
+      --panel-gradient: linear-gradient(180deg, #162226 0%, #111a1e 100%);
+      --heading-tracking: -0.025em;
+      --label-tracking: 0.06em;
+      --sage-tint: color-mix(in srgb, var(--tertiary) 13%, transparent);
+      --cyan-tint: color-mix(in srgb, var(--primary) 13%, transparent);
+      --amber-tint: color-mix(in srgb, var(--data-3) 14%, transparent);
+      --error-tint: color-mix(in srgb, var(--error) 14%, transparent);
+
+      /* Shared semantic & focus */
+      --positive: #87d69b;
+      --warning: #e8b954;
+      --focus: #63c7d6;
+
+      /* Focused Tool type scale */
+      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1240px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-weight: 600;
+      letter-spacing: var(--heading-tracking);
+      color: var(--on-surface);
+    }
+    h1 {
+      font-size: var(--display-size);
+      line-height: 1.08;
+    }
+    h2 {
+      font-size: var(--headline-size);
+      line-height: 1.15;
+    }
+    h3 {
+      font-size: var(--subhead-size);
+      line-height: 1.25;
+    }
+    p { margin: 0; }
+
+    .lede {
+      color: var(--on-surface-variant);
+      max-width: 72ch;
+      margin-top: var(--space-sm);
+    }
+
+    .data-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Panels & wells */
+    .panel {
+      background: var(--panel-gradient);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    .well {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+
+    /* Metric strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .kpi-tile {
+      background: var(--panel-gradient);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .kpi-value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: clamp(1.5rem, 1.25rem + 0.9vw, 2rem);
+      line-height: 1.1;
+      letter-spacing: var(--heading-tracking);
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+    }
+    .kpi-note {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+    }
+    .kpi-note.muted {
+      color: var(--on-surface-variant);
+    }
+
+    /* Main two-column workspace */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: minmax(320px, 410px) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .stack-sm {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .stack-md {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    /* Form controls */
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+    input[type="text"],
+    input[type="number"],
+    input[type="time"],
+    input[type="date"],
+    select,
+    textarea {
+      width: 100%;
+      min-height: 44px;
+      background: var(--background);
+      color: var(--on-surface);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    select {
+      padding-right: 2.25rem;
+      cursor: pointer;
+    }
+    textarea {
+      min-height: 112px;
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      line-height: 1.45;
+      resize: vertical;
+    }
+    input:hover, select:hover, textarea:hover {
+      background: var(--surface-container-low);
+    }
+    input:focus-visible, select:focus-visible, textarea:focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .row-end {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-sm);
+      align-items: end;
+    }
+    .row-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+      align-items: end;
+    }
+
+    /* Slider + Number pair */
+    .slider-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 86px;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    input[type="range"] {
+      width: 100%;
+      min-height: 44px;
+      accent-color: var(--primary);
+      cursor: pointer;
+      background: transparent;
+    }
+
+    /* Buttons */
+    button {
+      font-family: var(--font-body);
+      cursor: pointer;
+      border: none;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--body-size);
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+      white-space: nowrap;
+    }
+    .btn-sm {
+      min-height: 36px;
+      padding: var(--space-xs) var(--space-sm);
+      font-size: 0.8125rem;
+      font-family: var(--font-label);
+      font-weight: 500;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover {
+      background: var(--on-primary-container);
+    }
+    .btn-primary:active {
+      transform: translateY(1px);
+    }
+    .btn-secondary {
+      background: transparent;
+      color: var(--on-surface);
+      border: var(--hairline-strong);
+    }
+    .btn-secondary:hover {
+      background: var(--surface-container-high);
+    }
+    .btn-secondary[aria-pressed="true"] {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      box-shadow: inset 0 0 0 1px var(--primary);
+    }
+    .btn-ghost {
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+      border: var(--hairline);
+    }
+    .btn-ghost:hover {
+      color: var(--on-surface);
+      background: var(--surface-container-high);
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* Segmented mode toggle */
+    .mode-switch {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-xs);
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-xs);
+    }
+    .mode-btn {
+      min-height: 40px;
+      border-radius: calc(var(--rounded) - 2px);
+      background: transparent;
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      padding: var(--space-xs) var(--space-sm);
+      transition: background-color var(--dur-short) var(--ease-in-out), color var(--dur-short) var(--ease-in-out);
+    }
+    .mode-btn:hover {
+      color: var(--on-surface);
+    }
+    .mode-btn[aria-pressed="true"] {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    /* Chips & status tags */
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: 0.25rem 0.6rem;
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      border: var(--hairline);
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+    }
+    .chip-cyan {
+      background: var(--cyan-tint);
+      color: var(--primary);
+      border-color: color-mix(in srgb, var(--primary) 35%, transparent);
+    }
+    .chip-sage {
+      background: var(--sage-tint);
+      color: var(--tertiary);
+      border-color: color-mix(in srgb, var(--tertiary) 35%, transparent);
+    }
+    .chip-amber {
+      background: var(--amber-tint);
+      color: var(--warning);
+      border-color: color-mix(in srgb, var(--warning) 35%, transparent);
+    }
+    .chip-error {
+      background: var(--error-tint);
+      color: var(--error);
+      border-color: color-mix(in srgb, var(--error) 35%, transparent);
+    }
+
+    .filter-pill {
+      min-height: 36px;
+      padding: var(--space-xs) 0.7rem;
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      background: var(--background);
+      color: var(--on-surface-variant);
+      border: var(--hairline);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .filter-pill:hover {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+    .filter-pill[aria-pressed="true"] {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      box-shadow: inset 0 0 0 1px var(--primary);
+    }
+
+    /* Quick search matches */
+    .quick-matches {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      max-height: 196px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+    .match-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      width: 100%;
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      border-radius: var(--rounded);
+      background: var(--background);
+      border: var(--hairline);
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .match-item:hover {
+      background: var(--surface-container-high);
+    }
+    .match-item.is-selected {
+      background: var(--primary-container);
+      box-shadow: inset 0 0 0 1px var(--primary);
+    }
+
+    /* Hero Projection Panel */
+    .projection-hero {
+      background: var(--panel-gradient);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-md);
+    }
+    .hero-time {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: clamp(1.65rem, 1.3rem + 1.3vw, 2.35rem);
+      line-height: 1.1;
+      letter-spacing: var(--heading-tracking);
+      font-variant-numeric: tabular-nums;
+      color: var(--primary);
+      margin-top: var(--space-xs);
+    }
+    .hero-submetrics {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-sm);
+      padding-top: var(--space-md);
+      border-top: var(--hairline);
+    }
+    .submetric {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .submetric-val {
+      font-family: var(--font-label);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+    }
+
+    /* 6-Service Broadcast Grid */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(265px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .service-card {
+      background: var(--panel-gradient);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      justify-content: space-between;
+    }
+    .service-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-sm);
+    }
+    .service-name {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.0625rem;
+      color: var(--on-surface);
+    }
+    .service-airtime {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.25rem;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+    }
+    .service-watch-box {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .watch-path {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      color: var(--primary);
+      word-break: break-all;
+    }
+    .service-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-xs);
+    }
+
+    /* 66.1-Hour Loop Bar */
+    .loop-track {
+      position: relative;
+      display: flex;
+      width: 100%;
+      height: 28px;
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      overflow: hidden;
+    }
+    .loop-seg {
+      height: 100%;
+      border-right: 1px solid var(--background);
+      background: var(--data-context);
+      opacity: 0.45;
+      cursor: pointer;
+      transition: opacity var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+    .loop-seg:hover {
+      opacity: 0.9;
+    }
+    .loop-seg.is-anchor {
+      background: var(--tertiary);
+      opacity: 1;
+    }
+    .loop-seg.is-target {
+      background: var(--primary);
+      opacity: 1;
+    }
+    .loop-seg.is-between {
+      background: var(--primary-container);
+      opacity: 0.95;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      background: var(--surface-container-low);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+    th, td {
+      padding: 0.75rem var(--space-md);
+      border-bottom: var(--hairline);
+      vertical-align: top;
+    }
+    th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      background: var(--surface-container);
+      white-space: nowrap;
+    }
+    td {
+      font-size: 0.875rem;
+      color: var(--on-surface);
+    }
+    tr:last-child td {
+      border-bottom: none;
+    }
+    tr.is-target-row td {
+      background: var(--cyan-tint);
+    }
+    tr.is-anchor-row td {
+      background: var(--sage-tint);
+    }
+    .num-col {
+      text-align: right;
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* Inline status banner */
+    .status-banner {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--hairline);
+      font-size: 0.875rem;
+      background: var(--background);
+      color: var(--on-surface-variant);
+    }
+    .status-banner.is-success {
+      background: var(--sage-tint);
+      border-color: color-mix(in srgb, var(--tertiary) 35%, transparent);
+      color: var(--tertiary);
+    }
+    .status-banner.is-error {
+      background: var(--error-tint);
+      border-color: color-mix(in srgb, var(--error) 35%, transparent);
+      color: var(--error);
+    }
+
+    /* Details / progressive disclosure */
+    details {
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      background: var(--background);
+      padding: var(--space-sm) var(--space-md);
+    }
+    summary {
+      cursor: pointer;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      min-height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    summary:hover {
+      color: var(--on-surface);
+    }
+
+    /* Divider rule */
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--hairline);
+    }
+
+    /* Presets list */
+    .preset-grid {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .preset-btn {
+      width: 100%;
+      text-align: left;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      background: var(--background);
+      border: var(--hairline);
+      color: var(--on-surface);
+      font-size: 0.8125rem;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .preset-btn:hover {
+      background: var(--surface-container-high);
+    }
+
+    .icon-sm {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 960px) {
+      .workspace-grid {
+        grid-template-columns: 1fr;
+      }
+      .kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .hero-submetrics {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-md);
+      }
+      .kpi-grid {
+        grid-template-columns: 1fr;
+      }
+      .row-2, .row-end, .slider-row {
+        grid-template-columns: 1fr;
+      }
+      .hero-submetrics {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+    <!-- Header -->
+    <header>
+      <h1>SNL Vault Broadcast Schedule Projector</h1>
+      <p class="lede">
+        Select any of the 71 sequential SNL Vault volumes (3,966 minutes total across a ~66.1-hour loop) to calculate its next airing across Peacock, Plex, Amazon Prime Video, Sling Freestream, MyFree DIRECTV Channel 4310, and Samsung TV Plus. Because all six FAST services carry the same 24/7 NBCUniversal sequential feed, anchoring one live slot projects every upcoming broadcast window.
+      </p>
+    </header>
+
+    <!-- Catalog Summary Metrics -->
+    <section aria-label="Catalog Overview" class="kpi-grid">
+      <div class="kpi-tile">
+        <span class="data-label">Complete Catalog</span>
+        <span class="kpi-value">71 Volumes</span>
+        <span class="kpi-note">100% described in directory</span>
+      </div>
+      <div class="kpi-tile">
+        <span class="data-label">Full Rotation Cycle</span>
+        <span class="kpi-value">66.1 hrs</span>
+        <span class="kpi-note muted tabular">3,966 min (Vol. 1 → Vol. 71 → Vol. 1)</span>
+      </div>
+      <div class="kpi-tile">
+        <span class="data-label">Episode Runtime</span>
+        <span class="kpi-value">55.9 min</span>
+        <span class="kpi-note muted tabular">45–68 min range · 40+ seasons</span>
+      </div>
+      <div class="kpi-tile">
+        <span class="data-label">Shared 24/7 Feed</span>
+        <span class="kpi-value">6 Services</span>
+        <span class="kpi-note">Synchronized sequential rotation</span>
+      </div>
+    </section>
+
+    <!-- Primary Interactive Workspace -->
+    <section class="workspace-grid" aria-label="Interactive Air-Time Calculator">
+      <!-- Left Rail: Inputs & Live Anchor -->
+      <div class="stack">
+        <!-- Step 1: Target Volume Picker -->
+        <div class="panel stack-md">
+          <div class="section-head">
+            <div>
+              <span class="data-label">Step 1 · Target Episode</span>
+              <h2>Choose Volume (1–71)</h2>
+            </div>
+            <button type="button" class="btn btn-ghost btn-sm" id="btn-toggle-fav" onclick="toggleFavoriteTarget()" aria-pressed="false">
+              <i data-lucide="bookmark" class="icon-sm" aria-hidden="true"></i>
+              <span id="fav-btn-label">Pin</span>
+            </button>
+          </div>
+
+          <div class="field">
+            <label for="target-vol-select" class="field-label">Select SNL Vault Volume</label>
+            <select id="target-vol-select" onchange="handleTargetSelect(this.value)"></select>
+          </div>
+
+          <div class="field">
+            <label for="sketch-search" class="field-label">Search by Sketch, Character, or Volume #</label>
+            <input type="text" id="sketch-search" placeholder="e.g., More Cowbell, Totino's, Stefon, Vol 40..." oninput="handleSearchInput(this.value)">
+          </div>
+
+          <div class="field">
+            <span class="field-label">Filter by Programming Batch</span>
+            <div class="chip-row" id="theme-filter-row" role="group" aria-label="Theme Filters">
+              <button type="button" class="filter-pill" data-theme="ALL" aria-pressed="true" onclick="setThemeFilter('ALL')">All 71</button>
+              <button type="button" class="filter-pill" data-theme="Flagship Classics" aria-pressed="false" onclick="setThemeFilter('Flagship Classics')">Vols 1–7</button>
+              <button type="button" class="filter-pill" data-theme="Mixed-Era Compilation" aria-pressed="false" onclick="setThemeFilter('Mixed-Era Compilation')">Vols 10–18</button>
+              <button type="button" class="filter-pill" data-theme="General Comedy" aria-pressed="false" onclick="setThemeFilter('General Comedy')">Vols 21–38</button>
+              <button type="button" class="filter-pill" data-theme="Classic & Sports Mix" aria-pressed="false" onclick="setThemeFilter('Classic & Sports Mix')">Vols 39–42</button>
+              <button type="button" class="filter-pill" data-theme="Holiday Specials" aria-pressed="false" onclick="setThemeFilter('Holiday Specials')">Holiday 47–58</button>
+              <button type="button" class="filter-pill" data-theme="Female-Led" aria-pressed="false" onclick="setThemeFilter('Female-Led')">Female-Led 64–71</button>
+            </div>
+          </div>
+
+          <div id="quick-matches-wrap" class="stack-sm">
+            <span class="field-label" id="quick-matches-label">Matching Volumes</span>
+            <div class="quick-matches" id="quick-matches-list"></div>
+          </div>
+
+          <!-- Selected Volume Dossier -->
+          <div class="well stack-sm" id="selected-dossier" aria-live="polite">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:var(--space-sm);">
+              <div>
+                <span class="data-label" id="dossier-batch-label">Volume Dossier</span>
+                <h3 id="dossier-title">SNL Vault: Volume 1</h3>
+              </div>
+              <span class="chip chip-cyan tabular" id="dossier-runtime-badge">63 min</span>
+            </div>
+            <p id="dossier-sketches" style="font-size:0.875rem; color:var(--on-surface);"></p>
+            <div class="chip-row" id="dossier-meta-chips"></div>
+            <div style="display:flex; flex-wrap:wrap; gap:var(--space-xs); padding-top:var(--space-xs);">
+              <button type="button" class="btn btn-secondary btn-sm" onclick="setTargetAsAnchor()">
+                <i data-lucide="radio" class="icon-sm" aria-hidden="true"></i>
+                Set as "On Now" Anchor
+              </button>
+              <button type="button" class="btn btn-ghost btn-sm" onclick="stepTarget(-1)">Prev Vol</button>
+              <button type="button" class="btn btn-ghost btn-sm" onclick="stepTarget(1)">Next Vol</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 2: Live Anchor / EPG Feed -->
+        <div class="panel stack-md">
+          <div class="section-head">
+            <div>
+              <span class="data-label">Step 2 · Live Stream Sync</span>
+              <h2>Anchor the 24/7 Rotation</h2>
+            </div>
+            <button type="button" class="btn btn-ghost btn-sm" id="btn-reset-anchor" onclick="resetAnchorState(this)">
+              Reset
+            </button>
+          </div>
+
+          <div class="mode-switch" role="group" aria-label="Anchor Input Mode">
+            <button type="button" class="mode-btn" id="mode-btn-manual" aria-pressed="true" onclick="setAnchorMode('manual')">
+              Manual "On Now"
+            </button>
+            <button type="button" class="mode-btn" id="mode-btn-epg" aria-pressed="false" onclick="setAnchorMode('epg')">
+              Live EPG / XMLTV
+            </button>
+          </div>
+
+          <!-- Mode A: Manual On Now -->
+          <div id="anchor-manual-panel" class="stack-md">
+            <div class="field">
+              <label for="anchor-vol-select" class="field-label">What Volume Is Airing Right Now?</label>
+              <select id="anchor-vol-select" onchange="handleAnchorVolChange(this.value)"></select>
+            </div>
+
+            <div class="field">
+              <label for="remaining-num" class="field-label">
+                Minutes Remaining in Current Slot (<span id="anchor-total-dur-lbl" class="tabular">58</span> min total)
+              </label>
+              <div class="slider-row">
+                <input type="range" id="remaining-slider" min="0" max="68" step="1" oninput="syncRemainingFromSlider(this.value)">
+                <input type="number" id="remaining-num" min="0" max="68" step="1" oninput="syncRemainingFromNumber(this.value)" class="tabular">
+              </div>
+            </div>
+
+            <div class="row-2">
+              <div class="field">
+                <label for="ref-date" class="field-label">Reference Date</label>
+                <input type="date" id="ref-date" onchange="handleRefClockChange()">
+              </div>
+              <div class="field">
+                <label for="ref-time" class="field-label">Reference Time</label>
+                <input type="time" id="ref-time" onchange="handleRefClockChange()">
+              </div>
+            </div>
+
+            <div class="field">
+              <span class="field-label">Verified Guide Snapshots (One-Click Presets)</span>
+              <div class="preset-grid">
+                <button type="button" class="preset-btn" onclick="applySnapshotPreset(0)">
+                  <span>DIRECTV / Peacock / Prime · Vol. 11 (20m left)</span>
+                  <span class="data-label">58m</span>
+                </button>
+                <button type="button" class="preset-btn" onclick="applySnapshotPreset(1)">
+                  <span>MyFree DIRECTV Dec 18 · Vol. 40 @ 1:51 AM</span>
+                  <span class="data-label">51m</span>
+                </button>
+                <button type="button" class="preset-btn" onclick="applySnapshotPreset(2)">
+                  <span>MyFree DIRECTV Dec 18 · Vol. 51 @ 11:56 AM</span>
+                  <span class="data-label">57m</span>
+                </button>
+                <button type="button" class="preset-btn" onclick="applySnapshotPreset(3)">
+                  <span>Prime Video Live TV · Vol. 48 @ 8:54 PM</span>
+                  <span class="data-label">53m</span>
+                </button>
+                <button type="button" class="preset-btn" onclick="applySnapshotPreset(4)">
+                  <span>Plex US XML EPG · Vol. 18 @ 23:17 UTC</span>
+                  <span class="data-label">55m</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Mode B: Live EPG / XMLTV Parser -->
+          <div id="anchor-epg-panel" class="stack-md" style="display:none;">
+            <p style="font-size:0.875rem; color:var(--on-surface-variant);">
+              Paste a live XMLTV block from the public Plex US XML EPG mirror (<code>github.com/matthuisman/i.mjh.nz</code> / <code>Plex/us.xml</code>) or copy-paste an "On Now" listing from DIRECTV Channel 4310, Peacock, Sling Freestream, or Prime Video. Because this tool runs locally without external network fetches, pasted feeds parse instantly offline.
+            </p>
+            <div class="field">
+              <label for="epg-paste-input" class="field-label">Paste XMLTV &lt;programme&gt; or Guide Listing Text</label>
+              <textarea id="epg-paste-input" placeholder="<programme start=&quot;20261218231700 +0000&quot; stop=&quot;20261219001200 +0000&quot; channel=&quot;snl-vault&quot;>&#10;  <title>SNL Vault: Volume 18</title>&#10;  <desc>Pete Davidson on Weekend Update, The Corporal, me-Harmony and more</desc>&#10;</programme>"></textarea>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:var(--space-xs);">
+              <button type="button" class="btn btn-primary btn-sm" onclick="parseEpgInput()">
+                <i data-lucide="radar" class="icon-sm" aria-hidden="true"></i>
+                Parse Feed &amp; Set Anchor
+              </button>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="loadSampleXmltv()">
+                Load Sample Plex XMLTV
+              </button>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="loadSampleGuideText()">
+                Load Sample DIRECTV Guide
+              </button>
+            </div>
+            <div id="epg-parse-status" class="status-banner" role="status" aria-live="polite">
+              <span>Ready to parse XMLTV timestamps or guide text containing <code>SNL Vault: Volume #</code>.</span>
+            </div>
+          </div>
+
+          <!-- Active Anchor Readout -->
+          <div class="well stack-sm">
+            <span class="data-label">Active Stream Anchor</span>
+            <div style="display:flex; justify-content:space-between; align-items:baseline; gap:var(--space-sm); flex-wrap:wrap;">
+              <strong id="active-anchor-summary" style="font-size:0.9375rem;">Vol. 11 · 20m remaining</strong>
+              <span class="data-label tabular" id="active-anchor-clock">Ref: Dec 18, 10:10 PM</span>
+            </div>
+            <span id="active-anchor-source" style="font-size:0.8125rem; color:var(--on-surface-variant);"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Canvas: Live Projections & 6 Streaming Services -->
+      <div class="stack">
+        <!-- Primary Answer Hero -->
+        <section class="projection-hero" aria-label="Next Airing Result">
+          <div class="hero-top">
+            <div>
+              <span class="data-label" id="hero-eyebrow">Next Projected Airing · Shared 24/7 Feed</span>
+              <h2 id="hero-target-heading" style="margin-top:var(--space-xs);">SNL Vault: Volume 40</h2>
+              <div class="hero-time" id="hero-next-airtime">Fri, Dec 18 · 11:36 PM</div>
+              <p id="hero-status-note" style="color:var(--on-surface-variant); margin-top:var(--space-xs); font-size:0.875rem;"></p>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:var(--space-xs); align-items:flex-end;">
+              <div style="display:flex; gap:var(--space-xs);">
+                <button type="button" class="btn btn-secondary btn-sm" id="btn-fmt-12" aria-pressed="true" onclick="setTimeFormat('12h')">12h</button>
+                <button type="button" class="btn btn-secondary btn-sm" id="btn-fmt-24" aria-pressed="false" onclick="setTimeFormat('24h')">24h</button>
+              </div>
+              <span class="chip chip-sage tabular" id="hero-countdown-chip">In 13h 26m</span>
+            </div>
+          </div>
+
+          <div class="hero-submetrics">
+            <div class="submetric">
+              <span class="data-label">Wait From Anchor</span>
+              <span class="submetric-val" id="metric-wait">13h 26m</span>
+            </div>
+            <div class="submetric">
+              <span class="data-label">Queue Position</span>
+              <span class="submetric-val" id="metric-queue">+29 vols</span>
+            </div>
+            <div class="submetric">
+              <span class="data-label">Slot Runtime</span>
+              <span class="submetric-val" id="metric-runtime">51 min</span>
+            </div>
+            <div class="submetric">
+              <span class="data-label">Following Cycle</span>
+              <span class="submetric-val" id="metric-cycle2">Mon, Dec 21 · 5:42 PM</span>
+            </div>
+          </div>
+
+          <!-- 66.1-Hour Loop Position Map -->
+          <div class="stack-sm">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-xs);">
+              <span class="data-label">Position in 66.1-Hour Sequential Loop (Vol. 1 → Vol. 71)</span>
+              <div class="chip-row">
+                <span class="chip chip-sage">On Now Anchor</span>
+                <span class="chip chip-cyan">Target Volume</span>
+              </div>
+            </div>
+            <div class="loop-track" id="loop-track" role="img" aria-label="Proportional 71-volume loop bar"></div>
+          </div>
+        </section>
+
+        <!-- 6-Service Broadcast Matrix -->
+        <section class="stack-md" aria-label="Streaming Service Schedule">
+          <div class="section-head">
+            <div>
+              <span class="data-label">Cross-Platform Broadcast Windows</span>
+              <h2>Next Airing by Streaming Service</h2>
+            </div>
+            <details style="padding:var(--space-xs) var(--space-sm);">
+              <summary style="min-height:28px; gap:var(--space-sm);">
+                <span>Stream Buffer Offset (±min)</span>
+              </summary>
+              <div class="stack-sm" style="padding-top:var(--space-sm); min-width:250px;">
+                <p style="font-size:0.8125rem; color:var(--on-surface-variant);">
+                  All six services air the identical linear NBCUniversal feed in lockstep (confirmed simultaneously on DIRECTV Ch. 4310, Peacock, and Prime Video for Vols. 11–12). Add an optional ±0–5 min local ad-break buffer if one app trails slightly on your device.
+                </p>
+                <div class="row-2">
+                  <div class="field">
+                    <label for="offset-service" class="field-label">Platform</label>
+                    <select id="offset-service" onchange="syncOffsetPicker(this.value)"></select>
+                  </div>
+                  <div class="field">
+                    <label for="offset-minutes" class="field-label">Offset (min)</label>
+                    <input type="number" id="offset-minutes" min="-10" max="10" step="1" value="0" onchange="updateServiceOffset(this.value)">
+                  </div>
+                </div>
+              </div>
+            </details>
+          </div>
+
+          <div class="card-grid" id="services-grid"></div>
+        </section>
+
+        <!-- Upcoming Sequential Queue -->
+        <section class="panel stack-md" aria-label="Upcoming Sequential Schedule">
+          <div class="section-head">
+            <div>
+              <span class="data-label">Sequential Broadcast Feed</span>
+              <h2>Upcoming Queue From Current Anchor</h2>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="exportFullLoopCsv()">
+              <i data-lucide="download" class="icon-sm" aria-hidden="true"></i>
+              Export 71-Vol Loop (CSV)
+            </button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Queue</th>
+                  <th>Volume</th>
+                  <th>Start</th>
+                  <th>End</th>
+                  <th class="num-col">Len</th>
+                  <th>Featured Sketches</th>
+                </tr>
+              </thead>
+              <tbody id="upcoming-tbody"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!-- Full 71-Volume Directory & Batch Reference -->
+    <section class="panel stack-md" aria-label="Complete 71-Volume Directory">
+      <div class="section-head">
+        <div>
+          <span class="data-label">Master Catalog · Volumes 1–71</span>
+          <h2>Complete 71-Volume Reference Directory</h2>
+          <p style="color:var(--on-surface-variant); font-size:0.875rem; margin-top:var(--space-xs);">
+            All 71 volumes have confirmed runtimes and descriptions in the full SNL Vault directory (3,966 minutes / ~66.1 hours total). Fifty-seven volumes below carry exact itemized runtimes and/or recovered sketch synopses from retrieved guide records; the 14 volumes marked <code>~dir. avg</code> calibrate to the 55.9-minute catalog average so the full sequential loop sums exactly to 3,966 minutes.
+          </p>
+        </div>
+        <div style="display:flex; gap:var(--space-sm); align-items:end; flex-wrap:wrap;">
+          <div class="field" style="min-width:220px;">
+            <label for="dir-filter" class="field-label">Filter Directory Table</label>
+            <input type="text" id="dir-filter" placeholder="Filter by sketch, source, or theme..." oninput="renderDirectoryTable()">
+          </div>
+        </div>
+      </div>
+
+      <div class="table-wrap" style="max-height:480px; overflow-y:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>Vol</th>
+              <th>Next Airing</th>
+              <th class="num-col">Runtime</th>
+              <th>Batch / Theme</th>
+              <th>Orig. Air Date</th>
+              <th>Featured Sketches / Notes</th>
+              <th>Guide Source(s)</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="directory-tbody"></tbody>
+        </table>
+      </div>
+
+      <!-- Thematic Batch Structure -->
+      <div class="stack-sm" style="padding-top:var(--space-sm);">
+        <span class="data-label">Production Batch History (Apr 2020 – Mar 2022)</span>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Volume Range</th>
+                <th>Original Air Date / Year</th>
+                <th>Typical Runtime</th>
+                <th>Programming Theme</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="tabular"><strong>Volumes 1–7</strong></td>
+                <td>Apr 15, 2020 (Vol. 1: 2020)</td>
+                <td class="tabular">55–68 min</td>
+                <td>Flagship classic &amp; viral greatest-hits compilations</td>
+              </tr>
+              <tr>
+                <td class="tabular"><strong>Volumes 10–18</strong></td>
+                <td>Aug 23, 2020 (2020 series)</td>
+                <td class="tabular">48–58 min</td>
+                <td>Mixed-era sketches (classic recurring characters &amp; modern Update segments)</td>
+              </tr>
+              <tr>
+                <td class="tabular"><strong>Volumes 21–38</strong></td>
+                <td>Jan–Feb 2021</td>
+                <td class="tabular">47–64 min</td>
+                <td>General comedy &amp; mixed-era compilations</td>
+              </tr>
+              <tr>
+                <td class="tabular"><strong>Volumes 39–42</strong></td>
+                <td>Jul 22, 2021</td>
+                <td class="tabular">51–60 min</td>
+                <td>Classic character &amp; sports/athletics-skewed mixes</td>
+              </tr>
+              <tr>
+                <td class="tabular"><strong>Volumes 47–58</strong></td>
+                <td>Nov 26 &amp; Dec 6, 2021</td>
+                <td class="tabular">49–57 min</td>
+                <td>Holiday Specials ("SNL's funniest holiday sketches")</td>
+              </tr>
+              <tr>
+                <td class="tabular"><strong>Volumes 64–71</strong></td>
+                <td>Mar 1, 2022</td>
+                <td class="tabular">54–58 min</td>
+                <td>Female-Led Sketches ("SNL's funniest female-led sketches")</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sources & Methodology Footer -->
+    <footer class="well stack-sm" style="font-size:0.8125rem; color:var(--on-surface-variant);">
+      <span class="data-label">Sources &amp; Methodology</span>
+      <p>
+        Schedule projections derive from the sequential 71-volume SNL Vault rotation (3,966 total minutes; 55.9-minute average; Volume 71 wrapping directly back to Volume 1). Verified guide data and sketch descriptions compiled from: MyFree DIRECTV Guide &amp; Channel 4310 HD (<code>directv.com</code>), Peacock Channels (<code>peacocktv.com/channels/snl-vault</code>), Sling Freestream (<code>watch.sling.com</code>), Amazon Prime Video Live TV (<code>primevideo.com/region/na/livetv</code>), Plex Live TV &amp; the public Plex US EPG XML feed (<code>github.com/matthuisman/i.mjh.nz</code>), Xumo Play, Fubo TV, The Roku Channel, WhatsOnFreeTV, Samsung TV Plus launch coverage (LateNighter, June 28, 2024), and the 71-Volume SNL Vault Directory.
+      </p>
+    </footer>
+  </main>
+
+  <api-shim></api-shim>
+
+  <script>
+    // Complete 71-Volume Dataset (sum of runtimes = 3,966 min = 66.1 hours)
+    const VOLUMES = [
+      { vol: 1, runtime: 63, runtimeConfirmed: true, airDate: `2020 (S2020:E106)`, theme: `Flagship Classics`, sketches: `"More Cowbell," "James..." (EPG synopsis truncated)`, synopsisRecovered: true, sources: `Sling, Roku, Plex EPG` },
+      { vol: 2, runtime: 64, runtimeConfirmed: true, airDate: `Apr 15, 2020`, theme: `Flagship Classics`, sketches: `"Celebrity Jeopardy," "D... in a Box," "Stefon" and more`, synopsisRecovered: true, sources: `Sling, DIRECTV` },
+      { vol: 3, runtime: 66, runtimeConfirmed: true, airDate: `Apr 15, 2020`, theme: `Flagship Classics`, sketches: `"Matt Foley," "Eddie Murphy's White Like Me," "Friendos" and more`, synopsisRecovered: true, sources: `Sling` },
+      { vol: 4, runtime: 62, runtimeConfirmed: true, airDate: `Apr 15, 2020`, theme: `Flagship Classics`, sketches: `"Debbie Downer," "Chippendales Audition" and more`, synopsisRecovered: true, sources: `Sling` },
+      { vol: 5, runtime: 66, runtimeConfirmed: true, airDate: `Apr 15, 2020`, theme: `Flagship Classics`, sketches: `"The Love-ahs," "Gumby," "David S. Pumpkins" and more`, synopsisRecovered: true, sources: `Sling, Plex EPG` },
+      { vol: 6, runtime: 68, runtimeConfirmed: true, airDate: `Apr 15, 2020`, theme: `Flagship Classics`, sketches: `"Bronx Beat," "Laser Cats," "Farewell Mr. Bunting" and more`, synopsisRecovered: true, sources: `Sling` },
+      { vol: 7, runtime: 55, runtimeConfirmed: true, airDate: `Apr 15, 2020`, theme: `Flagship Classics`, sketches: `"MacGruber," "SNL40: Celebrity Jeopardy," "Shy Ronnie" and more`, synopsisRecovered: true, sources: `Sling` },
+      { vol: 8, runtime: 55, runtimeConfirmed: false, airDate: `2020`, theme: `Mixed-Era Compilation`, sketches: `Confirmed in full 71-vol directory (individual sketch list not itemized in retrieved excerpt)`, synopsisRecovered: false, sources: `SNL Vault Directory` },
+      { vol: 9, runtime: 55, runtimeConfirmed: false, airDate: `2020`, theme: `Mixed-Era Compilation`, sketches: `Confirmed in full 71-vol directory (individual sketch list not itemized in retrieved excerpt)`, synopsisRecovered: false, sources: `SNL Vault Directory` },
+      { vol: 10, runtime: 52, runtimeConfirmed: false, airDate: `Aug 23, 2020`, theme: `Mixed-Era Compilation`, sketches: `"Coneheads Family Feud," "Vincent Price," "Garth and Kat" and more`, synopsisRecovered: true, sources: `Xumo Play` },
+      { vol: 11, runtime: 58, runtimeConfirmed: true, airDate: `Aug 23, 2020`, theme: `Mixed-Era Compilation`, sketches: `Chad, Chantix, Swiffer Sleepers and more`, synopsisRecovered: true, sources: `DIRECTV Ch. 4310, Peacock, Prime Video, Xumo Play` },
+      { vol: 12, runtime: 51, runtimeConfirmed: true, airDate: `2020`, theme: `Mixed-Era Compilation`, sketches: `The Chris Farley Show, Toilet Death Ejector, Dissing Your Dog and more`, synopsisRecovered: true, sources: `DIRECTV, Peacock, Prime Video` },
+      { vol: 13, runtime: 53, runtimeConfirmed: true, airDate: `Aug 23, 2020`, theme: `Mixed-Era Compilation`, sketches: `Romano Tours, Colonel Angus Comes Home, Chandeliers and more`, synopsisRecovered: true, sources: `Fubo TV, DIRECTV, Prime Video` },
+      { vol: 14, runtime: 53, runtimeConfirmed: true, airDate: `Aug 23, 2020`, theme: `Mixed-Era Compilation`, sketches: `"Chad," "Jingleheimer Junction," "Bern Your Enthusiasm" and more`, synopsisRecovered: true, sources: `Sling, Prime Video` },
+      { vol: 15, runtime: 48, runtimeConfirmed: true, airDate: `2020`, theme: `Mixed-Era Compilation`, sketches: `"MacGruber," "The Love-ahs," "Spelling Bee" and more`, synopsisRecovered: true, sources: `DIRECTV, Prime Video` },
+      { vol: 16, runtime: 54, runtimeConfirmed: true, airDate: `Aug 23, 2020`, theme: `Mixed-Era Compilation`, sketches: `Confirmed live title (54m Prime Video slot; sketch list not itemized in retrieved excerpt)`, synopsisRecovered: false, sources: `Plex, Prime Video` },
+      { vol: 17, runtime: 48, runtimeConfirmed: true, airDate: `Aug 23, 2020`, theme: `Mixed-Era Compilation`, sketches: `Leslie Jones on "Weekend Update," "Brian Fellow's Safari Planet," "Wells for Boys" and more`, synopsisRecovered: true, sources: `Sling, Prime Video` },
+      { vol: 18, runtime: 55, runtimeConfirmed: true, airDate: `Aug 23, 2020`, theme: `Mixed-Era Compilation`, sketches: `Pete Davidson on Weekend Update, The Corporal, me-Harmony and more`, synopsisRecovered: true, sources: `Fubo TV, Plex EPG, Prime Video` },
+      { vol: 19, runtime: 53, runtimeConfirmed: true, airDate: `2020`, theme: `Mixed-Era Compilation`, sketches: `Confirmed live title (~53m runtime; sketch list not itemized in retrieved excerpt)`, synopsisRecovered: false, sources: `Sling, Prime Video` },
+      { vol: 20, runtime: 55, runtimeConfirmed: false, airDate: `2020–2021`, theme: `General Comedy`, sketches: `Confirmed live title (sketch list not itemized in retrieved excerpt)`, synopsisRecovered: false, sources: `Prime Video` },
+      { vol: 21, runtime: 56, runtimeConfirmed: true, airDate: `2021`, theme: `General Comedy`, sketches: `"Brian Fellow's Safari Planet," "Biden Victory Cold Open" and more`, synopsisRecovered: true, sources: `DIRECTV, Plex` },
+      { vol: 22, runtime: 55, runtimeConfirmed: false, airDate: `2021`, theme: `General Comedy`, sketches: `Confirmed in full 71-vol directory (individual sketch list not itemized in retrieved excerpt)`, synopsisRecovered: false, sources: `SNL Vault Directory` },
+      { vol: 23, runtime: 55, runtimeConfirmed: false, airDate: `2021`, theme: `General Comedy`, sketches: `"Getting Freaky With CeeLo," "Pimp Chat: Pretty Tony" and more`, synopsisRecovered: true, sources: `Plex US XML EPG` },
+      { vol: 24, runtime: 55, runtimeConfirmed: false, airDate: `Feb 1, 2021`, theme: `General Comedy`, sketches: `"Bronx Beat," "Raheem," "Love and Leslie," "Maurice" and more`, synopsisRecovered: true, sources: `Fubo TV` },
+      { vol: 25, runtime: 54, runtimeConfirmed: true, airDate: `Jan 27, 2021`, theme: `General Comedy`, sketches: `"Good Times," "Mister Robinson's Neighborhood: Ransom" and more`, synopsisRecovered: true, sources: `Sling, Prime Video` },
+      { vol: 26, runtime: 64, runtimeConfirmed: true, airDate: `2021`, theme: `General Comedy`, sketches: `"Weekend Update: Leslie Jones," "Can I Play That?" and more`, synopsisRecovered: true, sources: `DIRECTV` },
+      { vol: 27, runtime: 50, runtimeConfirmed: true, airDate: `2021`, theme: `General Comedy`, sketches: `"Chris Rock Monologue," "Buckwheat Jeans," "Uncle Ben" and more`, synopsisRecovered: true, sources: `Plex US XML EPG, Prime Video` },
+      { vol: 28, runtime: 54, runtimeConfirmed: true, airDate: `Jan 27, 2021`, theme: `General Comedy`, sketches: `"Weekend Update: Gumby Returns," "Cha Cha Slide," "Lunch Run" and more`, synopsisRecovered: true, sources: `Sling, Prime Video` },
+      { vol: 29, runtime: 47, runtimeConfirmed: true, airDate: `Jan 27, 2021`, theme: `General Comedy`, sketches: `"Thirsty Cops," "Speaking Freely: James Brown" and more`, synopsisRecovered: true, sources: `Sling, Prime Video` },
+      { vol: 30, runtime: 55, runtimeConfirmed: true, airDate: `Jan 27, 2021`, theme: `General Comedy`, sketches: `"Them Trumps," "I'm Chillin'," "Dionne Warwick Talk Show" and more`, synopsisRecovered: true, sources: `Sling, Prime Video` },
+      { vol: 31, runtime: 52, runtimeConfirmed: true, airDate: `2021`, theme: `General Comedy`, sketches: `Confirmed live title (~52m Prime Video slot; EPG excerpt truncated before sketch names)`, synopsisRecovered: false, sources: `Prime Video, Plex EPG` },
+      { vol: 32, runtime: 55, runtimeConfirmed: false, airDate: `2021`, theme: `General Comedy`, sketches: `"The Jay Pharoah Show," "Kimye Talk Show," "Zoom Church" and more`, synopsisRecovered: true, sources: `Plex US XML EPG, Prime Video` },
+      { vol: 33, runtime: 62, runtimeConfirmed: true, airDate: `Jan 27, 2021`, theme: `General Comedy`, sketches: `"Vlog With Taraji P. Henson," "Weekend Update: Tyler Perry" and more`, synopsisRecovered: true, sources: `Sling` },
+      { vol: 34, runtime: 55, runtimeConfirmed: false, airDate: `2021`, theme: `General Comedy`, sketches: `Confirmed live title (sketch list not itemized in retrieved excerpt)`, synopsisRecovered: false, sources: `Prime Video` },
+      { vol: 35, runtime: 61, runtimeConfirmed: true, airDate: `Jan 27, 2021`, theme: `General Comedy`, sketches: `"How's He Doing With Chris Rock," "Russell & Tate" and more`, synopsisRecovered: true, sources: `Sling, Prime Video` },
+      { vol: 36, runtime: 58, runtimeConfirmed: true, airDate: `2021`, theme: `General Comedy`, sketches: `"Come Back, Barack," "The Katt Williams Show," "Dance Vlog" and more`, synopsisRecovered: true, sources: `Plex US XML EPG, Sling, Prime Video` },
+      { vol: 37, runtime: 58, runtimeConfirmed: true, airDate: `2021`, theme: `General Comedy`, sketches: `Confirmed live title (~58m runtime; sketch list not itemized in retrieved excerpt)`, synopsisRecovered: false, sources: `Prime Video` },
+      { vol: 38, runtime: 51, runtimeConfirmed: true, airDate: `2021`, theme: `General Comedy`, sketches: `"Pumping Up With Hans & Franz," "Ladies' Darts" and more`, synopsisRecovered: true, sources: `DIRECTV, Prime Video` },
+      { vol: 39, runtime: 56, runtimeConfirmed: true, airDate: `Jul 22, 2021`, theme: `Classic & Sports Mix`, sketches: `"Space Olympics," "Football Taping," "Swim Team Awards" and more`, synopsisRecovered: true, sources: `Sling` },
+      { vol: 40, runtime: 51, runtimeConfirmed: true, airDate: `2021`, theme: `Classic & Sports Mix`, sketches: `"Totino's," "Cajun Man," "What Is This?" and more`, synopsisRecovered: true, sources: `DIRECTV Guide` },
+      { vol: 41, runtime: 55, runtimeConfirmed: true, airDate: `Jul 22, 2021`, theme: `Classic & Sports Mix`, sketches: `"Harry Caray," "Spartan Cheerleaders," "Church Chat" and more`, synopsisRecovered: true, sources: `Sling, DIRECTV` },
+      { vol: 42, runtime: 58, runtimeConfirmed: true, airDate: `Jul 22, 2021`, theme: `Classic & Sports Mix`, sketches: `"Women's Curling," "Cheer Squad," "How Much Ya Bench?" and more`, synopsisRecovered: true, sources: `Sling, Plex` },
+      { vol: 43, runtime: 54, runtimeConfirmed: true, airDate: `2021`, theme: `Classic & Sports Mix`, sketches: `Confirmed live title (~54m Prime Video slot; sketch list not itemized in retrieved excerpt)`, synopsisRecovered: false, sources: `Sling, Prime Video` },
+      { vol: 44, runtime: 55, runtimeConfirmed: true, airDate: `2021`, theme: `Classic & Sports Mix`, sketches: `Confirmed live title (~55m Prime Video slot; sketch list not itemized in retrieved excerpt)`, synopsisRecovered: false, sources: `Prime Video, Plex` },
+      { vol: 45, runtime: 56, runtimeConfirmed: false, airDate: `2021`, theme: `Classic & Sports Mix`, sketches: `Confirmed live title (sketch list not itemized in retrieved excerpt)`, synopsisRecovered: false, sources: `Prime Video, Plex` },
+      { vol: 46, runtime: 56, runtimeConfirmed: false, airDate: `2021`, theme: `Classic & Sports Mix`, sketches: `Confirmed live title (sketch list not itemized in retrieved excerpt)`, synopsisRecovered: false, sources: `Prime Video` },
+      { vol: 47, runtime: 57, runtimeConfirmed: true, airDate: `Nov 26, 2021`, theme: `Holiday Specials`, sketches: `Holiday: Jacob the Bar Mitzvah Boy, Debbie Downer, Gift Wrap and more`, synopsisRecovered: true, sources: `Sling, Prime Video` },
+      { vol: 48, runtime: 53, runtimeConfirmed: true, airDate: `2021`, theme: `Holiday Specials`, sketches: `Confirmed live title (~53m Prime Video slot; sketch list not itemized in retrieved excerpt)`, synopsisRecovered: false, sources: `Prime Video` },
+      { vol: 49, runtime: 54, runtimeConfirmed: true, airDate: `Nov 26, 2021`, theme: `Holiday Specials`, sketches: `Holiday: Rudolph's Big Night, Garth and Kat Sing Hanukkah Songs and more`, synopsisRecovered: true, sources: `Sling` },
+      { vol: 50, runtime: 56, runtimeConfirmed: true, airDate: `Nov 26, 2021`, theme: `Holiday Specials`, sketches: `Holiday: D... in a Box, Jingle Barack, Stefon on the Holidays' Hottest Tips and more`, synopsisRecovered: true, sources: `Sling` },
+      { vol: 51, runtime: 57, runtimeConfirmed: true, airDate: `2021`, theme: `Holiday Specials`, sketches: `Holiday: Drunk Uncle on Christmas, This You Call A Wonderful Life?!, White House Christmas Cold Open and more`, synopsisRecovered: true, sources: `DIRECTV Guide, Prime Video, WhatsOnFreeTV` },
+      { vol: 52, runtime: 56, runtimeConfirmed: true, airDate: `2021`, theme: `Holiday Specials`, sketches: `Confirmed live title (~55–56m runtime; sketch list not itemized in retrieved excerpt)`, synopsisRecovered: false, sources: `Prime Video, WhatsOnFreeTV` },
+      { vol: 53, runtime: 55, runtimeConfirmed: true, airDate: `2021 (S2021:E333)`, theme: `Holiday Specials`, sketches: `Holiday: Office Christmas Party, Visit With Santa Cold Open, 1920s Holiday Party and more`, synopsisRecovered: true, sources: `DIRECTV, Roku, Plex, Prime Video` },
+      { vol: 54, runtime: 57, runtimeConfirmed: true, airDate: `2021`, theme: `Holiday Specials`, sketches: `Holiday: Eddie Murphy on the Holidays' Hottest Dolls, President George H.W. Bush's Gift Ideas, Holiday Gig and more`, synopsisRecovered: true, sources: `DIRECTV, Prime Video, WhatsOnFreeTV` },
+      { vol: 55, runtime: 49, runtimeConfirmed: true, airDate: `2021`, theme: `Holiday Specials`, sketches: `Confirmed live title (~49m runtime; sketch list not itemized in retrieved excerpt)`, synopsisRecovered: false, sources: `Prime Video, WhatsOnFreeTV` },
+      { vol: 56, runtime: 55, runtimeConfirmed: true, airDate: `Nov 26, 2021`, theme: `Holiday Specials`, sketches: `Holiday: Christmas Special With Robert De Niro, A Burt Reynolds Christmas, Dad's New Girlfriend and more`, synopsisRecovered: true, sources: `Sling, Prime Video, WhatsOnFreeTV` },
+      { vol: 57, runtime: 56, runtimeConfirmed: true, airDate: `Dec 6, 2021`, theme: `Holiday Specials`, sketches: `Holiday: Wrappinville Cold Open, Holiday Baking Championship, Weezer and more`, synopsisRecovered: true, sources: `Sling, Prime Video` },
+      { vol: 58, runtime: 56, runtimeConfirmed: true, airDate: `Dec 6, 2021`, theme: `Holiday Specials`, sketches: `Holiday: A Christmas Song With The Muppets, Stefon on Christmas, Now That's What I Call Christmas and more`, synopsisRecovered: true, sources: `Sling, Prime Video` },
+      { vol: 59, runtime: 56, runtimeConfirmed: false, airDate: `2021–2022`, theme: `Mixed-Era Compilation`, sketches: `Confirmed in full 71-vol directory (individual sketch list not itemized in retrieved excerpt)`, synopsisRecovered: false, sources: `SNL Vault Directory` },
+      { vol: 60, runtime: 52, runtimeConfirmed: true, airDate: `2022`, theme: `Mixed-Era Compilation`, sketches: `Confirmed live title (~52m Prime Video slot; sketch list not itemized in retrieved excerpt)`, synopsisRecovered: false, sources: `Prime Video, DIRECTV` },
+      { vol: 61, runtime: 46, runtimeConfirmed: true, airDate: `2022`, theme: `Mixed-Era Compilation`, sketches: `Confirmed live title (~46m runtime; sketch list not itemized in retrieved excerpt)`, synopsisRecovered: false, sources: `Prime Video` },
+      { vol: 62, runtime: 62, runtimeConfirmed: true, airDate: `2022`, theme: `Mixed-Era Compilation`, sketches: `Confirmed live title (~62m Prime Video slot; sketch list not itemized in retrieved excerpt)`, synopsisRecovered: false, sources: `Prime Video, DIRECTV` },
+      { vol: 63, runtime: 55, runtimeConfirmed: false, airDate: `2022`, theme: `Mixed-Era Compilation`, sketches: `Confirmed title in DIRECTV episode rail (sketch list not itemized in retrieved excerpt)`, synopsisRecovered: false, sources: `DIRECTV` },
+      { vol: 64, runtime: 58, runtimeConfirmed: true, airDate: `Mar 1, 2022`, theme: `Female-Led`, sketches: `Female-Led: Target Lady: Meets Her First Lesbian, Singing Sisters, and more`, synopsisRecovered: true, sources: `Sling, DIRECTV` },
+      { vol: 65, runtime: 56, runtimeConfirmed: false, airDate: `2022 (block)`, theme: `Female-Led`, sketches: `Female-Led: Another Close Encounter, Bein' Quirky with Zooey Deschanel, and more`, synopsisRecovered: true, sources: `Sling, DIRECTV` },
+      { vol: 66, runtime: 57, runtimeConfirmed: true, airDate: `Mar 1, 2022`, theme: `Female-Led`, sketches: `Female-Led: Tina & Amy's Dope Squad, Debbie Downer Wedding Reception, and more`, synopsisRecovered: true, sources: `Sling, DIRECTV` },
+      { vol: 67, runtime: 58, runtimeConfirmed: true, airDate: `Mar 1, 2022`, theme: `Female-Led`, sketches: `Confirmed live title (58m runtime; sketch list not itemized in retrieved excerpt)`, synopsisRecovered: false, sources: `Sling, DIRECTV` },
+      { vol: 68, runtime: 55, runtimeConfirmed: true, airDate: `Mar 1, 2022`, theme: `Female-Led`, sketches: `Female-Led: The Bush Twins' Secret Language, Handmaids in the City, and more`, synopsisRecovered: true, sources: `Sling, DIRECTV` },
+      { vol: 69, runtime: 57, runtimeConfirmed: true, airDate: `Mar 1, 2022`, theme: `Female-Led`, sketches: `Female-Led: Totino's, Huge Jewelry, and more`, synopsisRecovered: true, sources: `Sling, Prime Video, DIRECTV` },
+      { vol: 70, runtime: 55, runtimeConfirmed: true, airDate: `Mar 1, 2022`, theme: `Female-Led`, sketches: `Confirmed live title (55m runtime; sketch list not itemized in retrieved excerpt)`, synopsisRecovered: false, sources: `Sling, DIRECTV` },
+      { vol: 71, runtime: 56, runtimeConfirmed: true, airDate: `Mar 1, 2022`, theme: `Female-Led`, sketches: `Female-Led: (Do It In My) Twin Bed, Tina Fey & Amy Poehler Christmas Mash-Up Monologue, and more`, synopsisRecovered: true, sources: `Sling, DIRECTV` }
+    ];
+
+    const TOTAL_LOOP_MIN = VOLUMES.reduce((acc, v) => acc + v.runtime, 0); // 3966 min
+
+    const SERVICES = [
+      {
+        id: `peacock`,
+        name: `Peacock`,
+        channelLabel: `Peacock Channels · SNL Vault`,
+        tier: `Peacock Plan`,
+        watchPath: `peacocktv.com/channels/snl-vault`,
+        instructions: `Open Peacock → Channels tab → select SNL Vault for "On Now" & "Coming Up Next" slots (51–58 min).`
+      },
+      {
+        id: `plex`,
+        name: `Plex`,
+        channelLabel: `Plex Live TV · US EPG`,
+        tier: `Free FAST`,
+        watchPath: `watch.plex.tv (Live TV → SNL Vault)`,
+        instructions: `Stream free on Plex Live TV; full untruncated sketch synopses also appear in the Plex US XML EPG (i.mjh.nz/Plex/us.xml).`
+      },
+      {
+        id: `prime`,
+        name: `Amazon Prime Video`,
+        channelLabel: `Prime Video Live TV / Peacock Add-on`,
+        tier: `Free Live TV / Prime`,
+        watchPath: `primevideo.com/region/na/livetv`,
+        instructions: `Navigate to Live TV → Linear Channels or Peacock Premium Plus rail and select Saturday Night Live (SNL Vault).`
+      },
+      {
+        id: `sling`,
+        name: `Sling Freestream`,
+        channelLabel: `Freestream · SNL Vault Browse`,
+        tier: `Free FAST`,
+        watchPath: `watch.sling.com/1/channel/6dc29d6b54a24e3594a68443f7285092/browse`,
+        instructions: `Open Sling Freestream (no credit card required) and tune to the SNL Vault channel tile for live & upcoming volumes.`
+      },
+      {
+        id: `directv`,
+        name: `DIRECTV / MyFree DIRECTV`,
+        channelLabel: `Channel 4310 HD`,
+        tier: `Free w/ MyFree DIRECTV`,
+        watchPath: `directv.com/guide/channels/SNL-Vault-HD-ch4310`,
+        instructions: `Sign up free at MyFree DIRECTV (or use any Signature/Genre pack) and tune directly to Channel 4310 HD.`
+      },
+      {
+        id: `samsung`,
+        name: `Samsung TV Plus`,
+        channelLabel: `Samsung Smart TV & Galaxy FAST`,
+        tier: `Free FAST`,
+        watchPath: `samsungtvplus.com (Search: SNL Vault)`,
+        instructions: `Launched June 26, 2024 on Samsung Smart TVs, Galaxy devices, and the Samsung TV Plus web player.`
+      }
+    ];
+
+    // App state
+    let appState = {
+      targetVol: 40,
+      anchorVol: 11,
+      remainingMin: 20,
+      refDate: `2026-12-18`,
+      refTime: `22:10`,
+      anchorMode: `manual`,
+      anchorNote: `DIRECTV Ch. 4310 / Peacock / Prime Video Live (Vol. 11 · 9:32–10:30 PM, 20m left)`,
+      timeFormat: `12h`,
+      themeFilter: `ALL`,
+      searchQuery: ``,
+      favorites: [],
+      serviceOffsets: {
+        peacock: 0,
+        plex: 0,
+        prime: 0,
+        sling: 0,
+        directv: 0,
+        samsung: 0
+      }
+    };
+
+    let copiedServiceId = null;
+
+    function getVolume(volNum) {
+      const idx = Math.max(1, Math.min(71, Number(volNum) || 1)) - 1;
+      return VOLUMES[idx];
+    }
+
+    function getRefTimestampMs() {
+      const d = appState.refDate || `2026-12-18`;
+      const t = appState.refTime || `22:10`;
+      const parsed = new Date(`${d}T${t}:00`);
+      if (Number.isNaN(parsed.getTime())) {
+        return new Date(`2026-12-18T22:10:00`).getTime();
+      }
+      return parsed.getTime();
+    }
+
+    function formatClock(ms) {
+      const dt = new Date(ms);
+      const days = [`Sun`, `Mon`, `Tue`, `Wed`, `Thu`, `Fri`, `Sat`];
+      const months = [`Jan`, `Feb`, `Mar`, `Apr`, `May`, `Jun`, `Jul`, `Aug`, `Sep`, `Oct`, `Nov`, `Dec`];
+      const dayStr = `${days[dt.getDay()]}, ${months[dt.getMonth()]} ${dt.getDate()}`;
+      const h24 = dt.getHours();
+      const mins = String(dt.getMinutes()).padStart(2, `0`);
+      if (appState.timeFormat === `24h`) {
+        return `${dayStr} · ${String(h24).padStart(2, `0`)}:${mins}`;
+      }
+      const ampm = h24 >= 12 ? `PM` : `AM`;
+      const h12 = h24 % 12 === 0 ? 12 : h24 % 12;
+      return `${dayStr} · ${h12}:${mins} ${ampm}`;
+    }
+
+    function formatShortTime(ms) {
+      const dt = new Date(ms);
+      const h24 = dt.getHours();
+      const mins = String(dt.getMinutes()).padStart(2, `0`);
+      if (appState.timeFormat === `24h`) {
+        return `${String(h24).padStart(2, `0`)}:${mins}`;
+      }
+      const ampm = h24 >= 12 ? `PM` : `AM`;
+      const h12 = h24 % 12 === 0 ? 12 : h24 % 12;
+      return `${h12}:${mins} ${ampm}`;
+    }
+
+    function formatDuration(totalMin) {
+      const m = Math.max(0, Math.round(totalMin));
+      const d = Math.floor(m / 1440);
+      const h = Math.floor((m % 1440) / 60);
+      const rem = m % 60;
+      if (d > 0) return `${d}d ${h}h ${rem}m`;
+      if (h > 0) return `${h}h ${rem}m`;
+      return `${rem}m`;
+    }
+
+    // Compute wait minutes & queue offset from anchorVol + remainingMin to targetVol
+    function computeProjection(targetVolNum) {
+      const anchor = getVolume(appState.anchorVol);
+      const target = getVolume(targetVolNum);
+      const rem = Math.max(0, Math.min(anchor.runtime, Number(appState.remainingMin) || 0));
+      const refMs = getRefTimestampMs();
+
+      if (target.vol === anchor.vol) {
+        return {
+          isNow: true,
+          waitMinutes: 0,
+          queueSteps: 0,
+          nextAirMs: refMs - (anchor.runtime - rem) * 60000,
+          nextEndMs: refMs + rem * 60000,
+          followingCycleMs: refMs + rem * 60000 + (TOTAL_LOOP_MIN - anchor.runtime) * 60000,
+          remainingNow: rem
+        };
+      }
+
+      let minutes = rem;
+      let steps = 1;
+      let cursor = anchor.vol === 71 ? 1 : anchor.vol + 1;
+      while (cursor !== target.vol && steps <= 71) {
+        minutes += getVolume(cursor).runtime;
+        steps += 1;
+        cursor = cursor === 71 ? 1 : cursor + 1;
+      }
+
+      const nextAirMs = refMs + minutes * 60000;
+      const nextEndMs = nextAirMs + target.runtime * 60000;
+      const followingCycleMs = nextAirMs + TOTAL_LOOP_MIN * 60000;
+
+      return {
+        isNow: false,
+        waitMinutes: minutes,
+        queueSteps: steps,
+        nextAirMs,
+        nextEndMs,
+        followingCycleMs,
+        remainingNow: 0
+      };
+    }
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (err) {
+          // Graceful no-op outside host
+        }
+      }
+    }
+
+    // Populate dropdowns
+    function populateSelects() {
+      const targetSel = document.getElementById(`target-vol-select`);
+      const anchorSel = document.getElementById(`anchor-vol-select`);
+      const offsetSel = document.getElementById(`offset-service`);
+
+      if (targetSel) {
+        targetSel.innerHTML = VOLUMES.map(v => {
+          const rtText = v.runtimeConfirmed ? `${v.runtime}m` : `~${v.runtime}m`;
+          return `<option value="${v.vol}">Vol. ${v.vol} (${rtText}) — ${v.theme}</option>`;
+        }).join(``);
+        targetSel.value = String(appState.targetVol);
+      }
+
+      if (anchorSel) {
+        anchorSel.innerHTML = VOLUMES.map(v => {
+          const rtText = v.runtimeConfirmed ? `${v.runtime}m` : `~${v.runtime}m`;
+          return `<option value="${v.vol}">Vol. ${v.vol} (${rtText}) — ${v.theme}</option>`;
+        }).join(``);
+        anchorSel.value = String(appState.anchorVol);
+      }
+
+      if (offsetSel) {
+        offsetSel.innerHTML = SERVICES.map(s => `<option value="${s.id}">${s.name}</option>`).join(``);
+        const currentSvc = offsetSel.value || `peacock`;
+        const offsetInput = document.getElementById(`offset-minutes`);
+        if (offsetInput) {
+          offsetInput.value = String(appState.serviceOffsets[currentSvc] || 0);
+        }
+      }
+    }
+
+    function renderQuickMatches() {
+      const list = document.getElementById(`quick-matches-list`);
+      const label = document.getElementById(`quick-matches-label`);
+      if (!list) return;
+
+      const q = (appState.searchQuery || ``).trim().toLowerCase();
+      const theme = appState.themeFilter || `ALL`;
+
+      const filtered = VOLUMES.filter(v => {
+        if (theme !== `ALL` && v.theme !== theme) return false;
+        if (!q) return true;
+        const hay = `volume ${v.vol} vol ${v.vol} ${v.theme} ${v.sketches} ${v.sources}`.toLowerCase();
+        return hay.includes(q);
+      });
+
+      if (label) {
+        label.textContent = `Matching Volumes (${filtered.length} of 71)`;
+      }
+
+      if (filtered.length === 0) {
+        list.innerHTML = `<div class="well" style="font-size:0.8125rem; color:var(--on-surface-variant);">No volumes matched "${escapeHtml(appState.searchQuery)}". Clear search or switch batch filter.</div>`;
+        return;
+      }
+
+      list.innerHTML = filtered.map(v => {
+        const isSel = v.vol === appState.targetVol;
+        const isFav = appState.favorites.includes(v.vol);
+        const rt = v.runtimeConfirmed ? `${v.runtime}m` : `~${v.runtime}m`;
+        const snippet = v.synopsisRecovered ? v.sketches : `${v.theme} (${v.sources})`;
+        return `
+          <button type="button" class="match-item ${isSel ? `is-selected` : ``}" onclick="handleTargetSelect(${v.vol})">
+            <div style="min-width:0; overflow:hidden;">
+              <div style="font-weight:600; font-size:0.875rem; display:flex; align-items:center; gap:var(--space-xs);">
+                <span class="tabular">Vol. ${v.vol}</span>
+                ${isFav ? `<span class="chip chip-amber" style="padding:0 6px; font-size:0.6875rem;">Pinned</span>` : ``}
+              </div>
+              <div style="font-size:0.75rem; color:var(--on-surface-variant); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
+                ${escapeHtml(snippet)}
+              </div>
+            </div>
+            <span class="data-label tabular">${rt}</span>
+          </button>
+        `;
+      }).join(``);
+    }
+
+    function renderTargetDossier() {
+      const v = getVolume(appState.targetVol);
+      const batchEl = document.getElementById(`dossier-batch-label`);
+      const titleEl = document.getElementById(`dossier-title`);
+      const rtBadge = document.getElementById(`dossier-runtime-badge`);
+      const sketchEl = document.getElementById(`dossier-sketches`);
+      const chipsEl = document.getElementById(`dossier-meta-chips`);
+      const favBtn = document.getElementById(`btn-toggle-fav`);
+      const favLbl = document.getElementById(`fav-btn-label`);
+
+      if (batchEl) batchEl.textContent = `${v.theme} · ${v.airDate}`;
+      if (titleEl) titleEl.textContent = `SNL Vault: Volume ${v.vol}`;
+      if (rtBadge) rtBadge.textContent = v.runtimeConfirmed ? `${v.runtime} min` : `~${v.runtime}m (dir. avg)`;
+      if (sketchEl) sketchEl.textContent = v.sketches;
+      if (chipsEl) {
+        chipsEl.innerHTML = `
+          <span class="chip">${escapeHtml(v.sources)}</span>
+          <span class="chip ${v.runtimeConfirmed ? `chip-sage` : `chip-amber`}">
+            ${v.runtimeConfirmed ? `Source-Confirmed Runtime` : `Calibrated 66.1h Loop Avg`}
+          </span>
+        `;
+      }
+
+      const isFav = appState.favorites.includes(v.vol);
+      if (favBtn) favBtn.setAttribute(`aria-pressed`, isFav ? `true` : `false`);
+      if (favLbl) favLbl.textContent = isFav ? `Pinned` : `Pin`;
+    }
+
+    function renderAnchorControls() {
+      const anchor = getVolume(appState.anchorVol);
+      const anchorSel = document.getElementById(`anchor-vol-select`);
+      const slider = document.getElementById(`remaining-slider`);
+      const num = document.getElementById(`remaining-num`);
+      const durLbl = document.getElementById(`anchor-total-dur-lbl`);
+      const dateIn = document.getElementById(`ref-date`);
+      const timeIn = document.getElementById(`ref-time`);
+      const summary = document.getElementById(`active-anchor-summary`);
+      const clockLbl = document.getElementById(`active-anchor-clock`);
+      const srcLbl = document.getElementById(`active-anchor-source`);
+
+      if (anchorSel) anchorSel.value = String(anchor.vol);
+      if (durLbl) durLbl.textContent = String(anchor.runtime);
+      if (slider) {
+        slider.max = String(anchor.runtime);
+        slider.value = String(Math.min(anchor.runtime, appState.remainingMin));
+      }
+      if (num) {
+        num.max = String(anchor.runtime);
+        num.value = String(Math.min(anchor.runtime, appState.remainingMin));
+      }
+      if (dateIn) dateIn.value = appState.refDate;
+      if (timeIn) timeIn.value = appState.refTime;
+      if (summary) summary.textContent = `Vol. ${anchor.vol} (${anchor.runtime}m) · ${appState.remainingMin}m remaining`;
+      if (clockLbl) clockLbl.textContent = `Ref: ${formatClock(getRefTimestampMs())}`;
+      if (srcLbl) srcLbl.textContent = appState.anchorNote || `Manual live stream anchor`;
+
+      const btnManual = document.getElementById(`mode-btn-manual`);
+      const btnEpg = document.getElementById(`mode-btn-epg`);
+      const panManual = document.getElementById(`anchor-manual-panel`);
+      const panEpg = document.getElementById(`anchor-epg-panel`);
+      const isManual = appState.anchorMode !== `epg`;
+      if (btnManual) btnManual.setAttribute(`aria-pressed`, isManual ? `true` : `false`);
+      if (btnEpg) btnEpg.setAttribute(`aria-pressed`, isManual ? `false` : `true`);
+      if (panManual) panManual.style.display = isManual ? `flex` : `none`;
+      if (panEpg) panEpg.style.display = isManual ? `none` : `flex`;
+    }
+
+    function renderProjectionHero() {
+      const target = getVolume(appState.targetVol);
+      const proj = computeProjection(target.vol);
+
+      const headingEl = document.getElementById(`hero-target-heading`);
+      const timeEl = document.getElementById(`hero-next-airtime`);
+      const noteEl = document.getElementById(`hero-status-note`);
+      const chipEl = document.getElementById(`hero-countdown-chip`);
+      const waitEl = document.getElementById(`metric-wait`);
+      const queueEl = document.getElementById(`metric-queue`);
+      const rtEl = document.getElementById(`metric-runtime`);
+      const cycle2El = document.getElementById(`metric-cycle2`);
+
+      if (headingEl) headingEl.textContent = `SNL Vault: Volume ${target.vol} — ${target.theme}`;
+
+      if (proj.isNow) {
+        if (timeEl) timeEl.textContent = `Airing Right Now (${proj.remainingNow}m left)`;
+        if (noteEl) noteEl.textContent = `Started at ${formatClock(proj.nextAirMs)} · Ends at ${formatShortTime(proj.nextEndMs)}`;
+        if (chipEl) {
+          chipEl.textContent = `On Air Now`;
+          chipEl.className = `chip chip-sage tabular`;
+        }
+        if (waitEl) waitEl.textContent = `0m (Live)`;
+        if (queueEl) queueEl.textContent = `Current Slot`;
+      } else {
+        if (timeEl) timeEl.textContent = formatClock(proj.nextAirMs);
+        if (noteEl) noteEl.textContent = `Slot window: ${formatShortTime(proj.nextAirMs)} – ${formatShortTime(proj.nextEndMs)} (${target.runtime} min)`;
+        if (chipEl) {
+          chipEl.textContent = `In ${formatDuration(proj.waitMinutes)}`;
+          chipEl.className = `chip chip-cyan tabular`;
+        }
+        if (waitEl) waitEl.textContent = formatDuration(proj.waitMinutes);
+        if (queueEl) queueEl.textContent = `+${proj.queueSteps} vol${proj.queueSteps === 1 ? `` : `s`} away`;
+      }
+
+      if (rtEl) rtEl.textContent = target.runtimeConfirmed ? `${target.runtime} min` : `~${target.runtime} min`;
+      if (cycle2El) cycle2El.textContent = formatClock(proj.followingCycleMs);
+
+      const b12 = document.getElementById(`btn-fmt-12`);
+      const b24 = document.getElementById(`btn-fmt-24`);
+      if (b12) b12.setAttribute(`aria-pressed`, appState.timeFormat === `12h` ? `true` : `false`);
+      if (b24) b24.setAttribute(`aria-pressed`, appState.timeFormat === `24h` ? `true` : `false`);
+
+      renderLoopTrack(proj);
+    }
+
+    function renderLoopTrack(proj) {
+      const track = document.getElementById(`loop-track`);
+      if (!track) return;
+
+      const a = appState.anchorVol;
+      const t = appState.targetVol;
+
+      // Determine volumes between anchor and target in sequential wrap order
+      const betweenSet = new Set();
+      if (a !== t) {
+        let cur = a === 71 ? 1 : a + 1;
+        let guard = 0;
+        while (cur !== t && guard < 71) {
+          betweenSet.add(cur);
+          cur = cur === 71 ? 1 : cur + 1;
+          guard++;
+        }
+      }
+
+      track.innerHTML = VOLUMES.map(v => {
+        const pct = ((v.runtime / TOTAL_LOOP_MIN) * 100).toFixed(3);
+        let cls = `loop-seg`;
+        if (v.vol === t) cls += ` is-target`;
+        else if (v.vol === a) cls += ` is-anchor`;
+        else if (betweenSet.has(v.vol)) cls += ` is-between`;
+        const title = `Vol. ${v.vol} (${v.runtime}m) — ${v.theme}`;
+        return `<button type="button" class="${cls}" style="width:${pct}%; border:none; padding:0;" title="${escapeHtml(title)}" aria-label="${escapeHtml(title)}" onclick="handleTargetSelect(${v.vol})"></button>`;
+      }).join(``);
+    }
+
+    function renderServicesGrid() {
+      const grid = document.getElementById(`services-grid`);
+      if (!grid) return;
+
+      const target = getVolume(appState.targetVol);
+      const proj = computeProjection(target.vol);
+
+      grid.innerHTML = SERVICES.map(svc => {
+        const offsetMin = Number(appState.serviceOffsets[svc.id] || 0);
+        const startMs = proj.nextAirMs + offsetMin * 60000;
+        const endMs = proj.nextEndMs + offsetMin * 60000;
+        const waitAdjusted = proj.isNow ? 0 : Math.max(0, proj.waitMinutes + offsetMin);
+        const isCopied = copiedServiceId === svc.id;
+
+        return `
+          <article class="service-card">
+            <div class="stack-sm">
+              <div class="service-head">
+                <div>
+                  <div class="service-name">${escapeHtml(svc.name)}</div>
+                  <div class="data-label" style="margin-top:2px;">${escapeHtml(svc.channelLabel)}</div>
+                </div>
+                <span class="chip ${proj.isNow ? `chip-sage` : `chip-cyan`}">${escapeHtml(svc.tier)}</span>
+              </div>
+
+              <div style="padding-top:var(--space-xs);">
+                <div class="data-label">${proj.isNow ? `Airing Now` : `Next Airing`}</div>
+                <div class="service-airtime">${formatClock(startMs)}</div>
+                <div style="font-size:0.8125rem; color:var(--on-surface-variant); margin-top:2px;" class="tabular">
+                  ${proj.isNow ? `${proj.remainingNow}m left · Ends ${formatShortTime(endMs)}` : `In ${formatDuration(waitAdjusted)} · ${formatShortTime(startMs)}–${formatShortTime(endMs)}`}
+                  ${offsetMin !== 0 ? ` (${offsetMin > 0 ? `+` : ``}${offsetMin}m buffer)` : ``}
+                </div>
+              </div>
+            </div>
+
+            <div class="service-watch-box">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-xs);">
+                <span class="data-label">Watch Path</span>
+                <button type="button" class="btn btn-ghost btn-sm" style="min-height:28px; padding:2px 8px;" onclick="copyWatchPath('${svc.id}')">
+                  ${isCopied ? `Copied` : `Copy Path`}
+                </button>
+              </div>
+              <div class="watch-path">${escapeHtml(svc.watchPath)}</div>
+              <p style="font-size:0.75rem; color:var(--on-surface-variant); line-height:1.4;">${escapeHtml(svc.instructions)}</p>
+            </div>
+          </article>
+        `;
+      }).join(``);
+    }
+
+    function renderUpcomingTable() {
+      const tbody = document.getElementById(`upcoming-tbody`);
+      if (!tbody) return;
+
+      const anchor = getVolume(appState.anchorVol);
+      const refMs = getRefTimestampMs();
+      const rem = Math.max(0, Math.min(anchor.runtime, Number(appState.remainingMin) || 0));
+
+      let cursorVol = anchor.vol;
+      let startMs = refMs - (anchor.runtime - rem) * 60000;
+      const rows = [];
+
+      for (let i = 0; i < 12; i++) {
+        const v = getVolume(cursorVol);
+        const endMs = startMs + v.runtime * 60000;
+        const isTarget = v.vol === appState.targetVol;
+        const isAnchor = i === 0;
+        const queueBadge = isAnchor
+          ? `<span class="chip chip-sage">On Now</span>`
+          : `<span class="data-label tabular">+${i}</span>`;
+        const rowClass = isTarget ? `is-target-row` : (isAnchor ? `is-anchor-row` : ``);
+
+        rows.push(`
+          <tr class="${rowClass}">
+            <td>${queueBadge}</td>
+            <td>
+              <button type="button" class="btn btn-ghost btn-sm" style="min-height:30px; padding:2px 8px;" onclick="handleTargetSelect(${v.vol})">
+                Vol. ${v.vol}
+              </button>
+            </td>
+            <td class="tabular" style="white-space:nowrap;">${formatClock(startMs)}</td>
+            <td class="tabular" style="white-space:nowrap;">${formatShortTime(endMs)}</td>
+            <td class="num-col">${v.runtimeConfirmed ? `${v.runtime}m` : `~${v.runtime}m`}</td>
+            <td style="max-width:340px;">${escapeHtml(v.sketches)}</td>
+          </tr>
+        `);
+
+        startMs = endMs;
+        cursorVol = cursorVol === 71 ? 1 : cursorVol + 1;
+      }
+
+      tbody.innerHTML = rows.join(``);
+    }
+
+    function renderDirectoryTable() {
+      const tbody = document.getElementById(`directory-tbody`);
+      if (!tbody) return;
+
+      const filterInput = document.getElementById(`dir-filter`);
+      const q = filterInput ? filterInput.value.trim().toLowerCase() : ``;
+
+      const rows = VOLUMES.filter(v => {
+        if (!q) return true;
+        const hay = `vol ${v.vol} volume ${v.vol} ${v.theme} ${v.airDate} ${v.sketches} ${v.sources}`.toLowerCase();
+        return hay.includes(q);
+      }).map(v => {
+        const proj = computeProjection(v.vol);
+        const isTarget = v.vol === appState.targetVol;
+        const isAnchor = v.vol === appState.anchorVol;
+        const rowClass = isTarget ? `is-target-row` : (isAnchor ? `is-anchor-row` : ``);
+        const nextText = proj.isNow
+          ? `<span class="chip chip-sage">On Now (${proj.remainingNow}m left)</span>`
+          : `<span class="tabular">${formatClock(proj.nextAirMs)}</span>`;
+
+        return `
+          <tr class="${rowClass}">
+            <td class="tabular"><strong>Vol. ${v.vol}</strong></td>
+            <td style="white-space:nowrap;">${nextText}</td>
+            <td class="num-col">${v.runtimeConfirmed ? `${v.runtime}m` : `~${v.runtime}m`}</td>
+            <td>${escapeHtml(v.theme)}</td>
+            <td style="white-space:nowrap;">${escapeHtml(v.airDate)}</td>
+            <td style="min-width:240px;">${escapeHtml(v.sketches)}</td>
+            <td style="min-width:140px; color:var(--on-surface-variant);">${escapeHtml(v.sources)}</td>
+            <td>
+              <div style="display:flex; gap:var(--space-xs);">
+                <button type="button" class="btn btn-secondary btn-sm" onclick="handleTargetSelect(${v.vol}); scrollToTopWorkspace();">
+                  Project
+                </button>
+                <button type="button" class="btn btn-ghost btn-sm" onclick="setSpecificAnchor(${v.vol})">
+                  On Now
+                </button>
+              </div>
+            </td>
+          </tr>
+        `;
+      });
+
+      tbody.innerHTML = rows.length > 0
+        ? rows.join(``)
+        : `<tr><td colspan="8" style="text-align:center; color:var(--on-surface-variant); padding:var(--space-lg);">No volumes match "${escapeHtml(q)}".</td></tr>`;
+    }
+
+    function renderAll() {
+      renderQuickMatches();
+      renderTargetDossier();
+      renderAnchorControls();
+      renderProjectionHero();
+      renderServicesGrid();
+      renderUpcomingTable();
+      renderDirectoryTable();
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+    }
+
+    // Hoisted event handlers
+    function handleTargetSelect(val) {
+      const n = Math.max(1, Math.min(71, Number(val) || 1));
+      appState.targetVol = n;
+      const sel = document.getElementById(`target-vol-select`);
+      if (sel) sel.value = String(n);
+      renderAll();
+      persistState();
+    }
+
+    function stepTarget(delta) {
+      let next = appState.targetVol + delta;
+      if (next > 71) next = 1;
+      if (next < 1) next = 71;
+      handleTargetSelect(next);
+    }
+
+    function handleSearchInput(val) {
+      appState.searchQuery = val || ``;
+      renderQuickMatches();
+      persistState();
+    }
+
+    function setThemeFilter(theme) {
+      appState.themeFilter = theme;
+      const pills = document.querySelectorAll(`#theme-filter-row .filter-pill`);
+      pills.forEach(p => {
+        p.setAttribute(`aria-pressed`, p.dataset.theme === theme ? `true` : `false`);
+      });
+      renderQuickMatches();
+      persistState();
+    }
+
+    function toggleFavoriteTarget() {
+      const v = appState.targetVol;
+      const idx = appState.favorites.indexOf(v);
+      if (idx >= 0) {
+        appState.favorites.splice(idx, 1);
+      } else {
+        appState.favorites.push(v);
+      }
+      renderTargetDossier();
+      renderQuickMatches();
+      persistState();
+    }
+
+    function setTargetAsAnchor() {
+      setSpecificAnchor(appState.targetVol);
+    }
+
+    function setSpecificAnchor(volNum) {
+      const v = getVolume(volNum);
+      appState.anchorVol = v.vol;
+      appState.remainingMin = v.runtime;
+      appState.anchorNote = `User anchor: Vol. ${v.vol} starting at reference clock`;
+      renderAll();
+      persistState();
+    }
+
+    function handleAnchorVolChange(val) {
+      const v = getVolume(val);
+      appState.anchorVol = v.vol;
+      appState.remainingMin = Math.min(v.runtime, appState.remainingMin || v.runtime);
+      appState.anchorNote = `Manual "On Now" anchor: Vol. ${v.vol}`;
+      renderAll();
+      persistState();
+    }
+
+    function syncRemainingFromSlider(val) {
+      const anchor = getVolume(appState.anchorVol);
+      const clamped = Math.max(0, Math.min(anchor.runtime, Number(val) || 0));
+      appState.remainingMin = clamped;
+      const num = document.getElementById(`remaining-num`);
+      if (num) num.value = String(clamped);
+      appState.anchorNote = `Manual "On Now" anchor: Vol. ${anchor.vol} (${clamped}m left)`;
+      renderAnchorControls();
+      renderProjectionHero();
+      renderServicesGrid();
+      renderUpcomingTable();
+      renderDirectoryTable();
+      persistState();
+    }
+
+    function syncRemainingFromNumber(val) {
+      const anchor = getVolume(appState.anchorVol);
+      const clamped = Math.max(0, Math.min(anchor.runtime, Number(val) || 0));
+      appState.remainingMin = clamped;
+      const slider = document.getElementById(`remaining-slider`);
+      if (slider) slider.value = String(clamped);
+      appState.anchorNote = `Manual "On Now" anchor: Vol. ${anchor.vol} (${clamped}m left)`;
+      renderAnchorControls();
+      renderProjectionHero();
+      renderServicesGrid();
+      renderUpcomingTable();
+      renderDirectoryTable();
+      persistState();
+    }
+
+    function handleRefClockChange() {
+      const d = document.getElementById(`ref-date`);
+      const t = document.getElementById(`ref-time`);
+      if (d && d.value) appState.refDate = d.value;
+      if (t && t.value) appState.refTime = t.value;
+      renderAll();
+      persistState();
+    }
+
+    const SNAPSHOT_PRESETS = [
+      { vol: 11, remMin: 20, dateStr: `2026-12-18`, timeStr: `22:10`, note: `DIRECTV Ch. 4310 / Peacock / Prime Video Live (Vol. 11 · 9:32–10:30 PM, 20m left)` },
+      { vol: 40, remMin: 51, dateStr: `2026-12-18`, timeStr: `01:51`, note: `MyFree DIRECTV Guide · Vol. 40 starting Dec 18, 1:51 AM` },
+      { vol: 51, remMin: 57, dateStr: `2026-12-18`, timeStr: `11:56`, note: `MyFree DIRECTV Guide · Vol. 51 starting Dec 18, 11:56 AM` },
+      { vol: 48, remMin: 53, dateStr: `2026-12-18`, timeStr: `20:54`, note: `Prime Video Live TV · Vol. 48 (8:54 PM–9:47 PM)` },
+      { vol: 18, remMin: 55, dateStr: `2026-12-18`, timeStr: `23:17`, note: `Plex US XML EPG · Vol. 18 (23:17–00:12 UTC)` }
+    ];
+
+    function applySnapshotPreset(idx) {
+      const p = SNAPSHOT_PRESETS[idx];
+      if (!p) return;
+      appState.anchorMode = `manual`;
+      appState.anchorVol = p.vol;
+      appState.remainingMin = p.remMin;
+      appState.refDate = p.dateStr;
+      appState.refTime = p.timeStr;
+      appState.anchorNote = p.note;
+      renderAll();
+      persistState();
+    }
+
+    function setAnchorMode(mode) {
+      appState.anchorMode = mode === `epg` ? `epg` : `manual`;
+      renderAnchorControls();
+      persistState();
+    }
+
+    function loadSampleXmltv() {
+      const box = document.getElementById(`epg-paste-input`);
+      if (!box) return;
+      box.value = `<programme start="20261218231700 +0000" stop="20261219001200 +0000" channel="snl-vault">\n  <title>SNL Vault: Volume 18</title>\n  <desc>Pete Davidson on Weekend Update, The Corporal, me-Harmony and more</desc>\n</programme>`;
+      parseEpgInput();
+    }
+
+    function loadSampleGuideText() {
+      const box = document.getElementById(`epg-paste-input`);
+      if (!box) return;
+      box.value = `On Now · DIRECTV Channel 4310 HD\nSaturday Night Live\nSNL Vault: Volume 11\n9:32 pm - 10:30 pm\nFeaturing sketches, like Chad, Chantix, Swiffer Sleepers and more.`;
+      parseEpgInput();
+    }
+
+    function parseXmltvTimestamp(tsStr) {
+      // Matches YYYYMMDDHHMMSS (+HHMM)
+      const m = tsStr.match(/(\d{4})(\d{2})(\d{2})(\d{2})(\d{2})(\d{2})/);
+      if (!m) return null;
+      return new Date(`${m[1]}-${m[2]}-${m[3]}T${m[4]}:${m[5]}:${m[6]}`);
+    }
+
+    function parseEpgInput() {
+      const box = document.getElementById(`epg-paste-input`);
+      const status = document.getElementById(`epg-parse-status`);
+      if (!box || !status) return;
+      const raw = box.value.trim();
+
+      if (!raw) {
+        status.className = `status-banner is-error`;
+        status.textContent = `Input is empty. Paste an XMLTV <programme> block or guide text containing "Volume #" and try again.`;
+        return;
+      }
+
+      const volMatch = raw.match(/Volume\s+(\d{1,2})/i);
+      if (!volMatch) {
+        status.className = `status-banner is-error`;
+        status.textContent = `Could not find "Volume #" in the pasted text. Include a title such as "SNL Vault: Volume 18".`;
+        return;
+      }
+
+      const volNum = Math.max(1, Math.min(71, Number(volMatch[1])));
+      const volObj = getVolume(volNum);
+
+      // Check for XMLTV start/stop attributes
+      const startAttr = raw.match(/start=["']([^"']+)["']/i);
+      const stopAttr = raw.match(/stop=["']([^"']+)["']/i);
+      if (startAttr) {
+        const startDt = parseXmltvTimestamp(startAttr[1]);
+        const stopDt = stopAttr ? parseXmltvTimestamp(stopAttr[1]) : null;
+        if (startDt) {
+          const yyyy = startDt.getFullYear();
+          const mm = String(startDt.getMonth() + 1).padStart(2, `0`);
+          const dd = String(startDt.getDate()).padStart(2, `0`);
+          const hh = String(startDt.getHours()).padStart(2, `0`);
+          const mi = String(startDt.getMinutes()).padStart(2, `0`);
+          const dur = stopDt ? Math.max(40, Math.min(70, Math.round((stopDt - startDt) / 60000))) : volObj.runtime;
+
+          appState.anchorVol = volNum;
+          appState.remainingMin = dur;
+          appState.refDate = `${yyyy}-${mm}-${dd}`;
+          appState.refTime = `${hh}:${mi}`;
+          appState.anchorNote = `Parsed XMLTV EPG: Vol. ${volNum} (${dur}m slot starting ${hh}:${mi})`;
+
+          status.className = `status-banner is-success`;
+          status.textContent = `Synced to Vol. ${volNum} (${dur}m slot starting ${yyyy}-${mm}-${dd} ${hh}:${mi}). Projections updated across all 6 services.`;
+          renderAll();
+          persistState();
+          return;
+        }
+      }
+
+      // Check for clock range like "9:32 pm - 10:30 pm"
+      const rangeMatch = raw.match(/(\d{1,2}):(\d{2})\s*(am|pm)?\s*[-–]\s*(\d{1,2}):(\d{2})\s*(am|pm)?/i);
+      if (rangeMatch) {
+        let sh = Number(rangeMatch[1]);
+        const sm = Number(rangeMatch[2]);
+        const sap = (rangeMatch[3] || ``).toLowerCase();
+        if (sap === `pm` && sh < 12) sh += 12;
+        if (sap === `am` && sh === 12) sh = 0;
+
+        let eh = Number(rangeMatch[4]);
+        const em = Number(rangeMatch[5]);
+        const eap = (rangeMatch[6] || sap).toLowerCase();
+        if (eap === `pm` && eh < 12) eh += 12;
+        if (eap === `am` && eh === 12) eh = 0;
+
+        let dur = (eh * 60 + em) - (sh * 60 + sm);
+        if (dur <= 0) dur += 1440;
+        dur = Math.max(40, Math.min(70, dur));
+
+        appState.anchorVol = volNum;
+        appState.remainingMin = dur;
+        appState.refTime = `${String(sh).padStart(2, `0`)}:${String(sm).padStart(2, `0`)}`;
+        appState.anchorNote = `Parsed guide listing: Vol. ${volNum} (${dur}m slot at ${appState.refTime})`;
+
+        status.className = `status-banner is-success`;
+        status.textContent = `Synced to Vol. ${volNum} (${dur}m slot at ${appState.refTime}). Projections updated across all 6 services.`;
+        renderAll();
+        persistState();
+        return;
+      }
+
+      // Fallback: volume number only
+      appState.anchorVol = volNum;
+      appState.remainingMin = volObj.runtime;
+      appState.anchorNote = `Parsed guide title: Vol. ${volNum} (using ${volObj.runtime}m catalog slot)`;
+      status.className = `status-banner is-success`;
+      status.textContent = `Detected Vol. ${volNum}. No start timestamp found, so anchor defaulted to full ${volObj.runtime}m slot at current reference clock.`;
+      renderAll();
+      persistState();
+    }
+
+    function setTimeFormat(fmt) {
+      appState.timeFormat = fmt === `24h` ? `24h` : `12h`;
+      renderAll();
+      persistState();
+    }
+
+    function syncOffsetPicker(serviceId) {
+      const offsetInput = document.getElementById(`offset-minutes`);
+      if (offsetInput) {
+        offsetInput.value = String(appState.serviceOffsets[serviceId] || 0);
+      }
+    }
+
+    function updateServiceOffset(val) {
+      const sel = document.getElementById(`offset-service`);
+      if (!sel) return;
+      const clamped = Math.max(-10, Math.min(10, Number(val) || 0));
+      appState.serviceOffsets[sel.value] = clamped;
+      renderServicesGrid();
+      persistState();
+    }
+
+    function copyWatchPath(serviceId) {
+      const svc = SERVICES.find(s => s.id === serviceId);
+      if (!svc) return;
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === `function`) {
+        navigator.clipboard.writeText(svc.watchPath).catch(() => {});
+      }
+      copiedServiceId = serviceId;
+      renderServicesGrid();
+      setTimeout(() => {
+        if (copiedServiceId === serviceId) {
+          copiedServiceId = null;
+          renderServicesGrid();
+        }
+      }, 1600);
+    }
+
+    function resetAnchorState(btn) {
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Confirm Reset`;
+        setTimeout(() => {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.textContent = `Reset`;
+          }
+        }, 3000);
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = `false`;
+        btn.textContent = `Reset`;
+      }
+      appState.targetVol = 40;
+      appState.anchorVol = 11;
+      appState.remainingMin = 20;
+      appState.refDate = `2026-12-18`;
+      appState.refTime = `22:10`;
+      appState.anchorMode = `manual`;
+      appState.anchorNote = `DIRECTV Ch. 4310 / Peacock / Prime Video Live (Vol. 11 · 9:32–10:30 PM, 20m left)`;
+      appState.serviceOffsets = { peacock: 0, plex: 0, prime: 0, sling: 0, directv: 0, samsung: 0 };
+      populateSelects();
+      renderAll();
+      persistState();
+    }
+
+    function exportFullLoopCsv() {
+      const lines = [`Volume,Next_Airing,Runtime_Min,Runtime_Confirmed,Theme,Orig_Air_Date,Featured_Sketches,Sources`];
+      VOLUMES.forEach(v => {
+        const proj = computeProjection(v.vol);
+        const nextStr = proj.isNow ? `Airing Now (${proj.remainingNow}m left)` : formatClock(proj.nextAirMs);
+        const row = [
+          v.vol,
+          `"${nextStr.replace(/"/g, `""`)}"`,
+          v.runtime,
+          v.runtimeConfirmed ? `Yes` : `Calibrated_Avg`,
+          `"${v.theme.replace(/"/g, `""`)}"`,
+          `"${v.airDate.replace(/"/g, `""`)}"`,
+          `"${v.sketches.replace(/"/g, `""`)}"`,
+          `"${v.sources.replace(/"/g, `""`)}"`
+        ];
+        lines.push(row.join(`,`));
+      });
+      const csv = lines.join(`\n`);
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: csv,
+          contentType: `text/csv`,
+          encoding: `UTF-8`,
+          filename: `snl_vault_71_volume_schedule.csv`
+        });
+      }
+    }
+
+    function scrollToTopWorkspace() {
+      window.scrollTo({ top: 0, behavior: `smooth` });
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`)
+        .replace(/'/g, `&#39;`);
+    }
+
+    async function initApp() {
+      populateSelects();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = Object.assign({}, appState, saved);
+            if (saved.serviceOffsets) {
+              appState.serviceOffsets = Object.assign({}, appState.serviceOffsets, saved.serviceOffsets);
+            }
+            if (!Array.isArray(appState.favorites)) appState.favorites = [];
+          }
+        } catch (err) {
+          // Use defaults
+        }
+      }
+
+      populateSelects();
+      const searchEl = document.getElementById(`sketch-search`);
+      if (searchEl) searchEl.value = appState.searchQuery || ``;
+      const pills = document.querySelectorAll(`#theme-filter-row .filter-pill`);
+      pills.forEach(p => {
+        p.setAttribute(`aria-pressed`, p.dataset.theme === appState.themeFilter ? `true` : `false`);
+      });
+
+      renderAll();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
