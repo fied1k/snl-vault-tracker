@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SNL Vault Volume Directory (Volumes 1–71)</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Space Grotesk -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['"Space Grotesk"', 'sans-serif'],
+          },
+          colors: {
+            obsidian: '#0b0d12',
+            charcoal: '#141821',
+            borderDark: '#232a38',
+            amberGold: '#f5c518',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #0b0d12;
+      color: #f3f4f6;
+      background-image:
+        radial-gradient(circle at 15% 0%, rgba(245, 197, 24, 0.08), transparent 38%),
+        radial-gradient(circle at 85% 5%, rgba(6, 182, 212, 0.06), transparent 35%);
+      background-attachment: fixed;
+    }
+
+    /* Subtle scrollbar styling for horizontal pill strip and table */
+    .custom-scrollbar::-webkit-scrollbar {
+      height: 6px;
+      width: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: #0b0d12;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #232a38;
+      border-radius: 9999px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+      background: #374151;
+    }
+
+    /* Card hover glow */
+    .vault-card {
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .vault-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(245, 197, 24, 0.45);
+      box-shadow: 0 10px 28px -10px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(245, 197, 24, 0.15);
+    }
+
+    /* Modal animation */
+    @keyframes modalFadeIn {
+      from { opacity: 0; transform: scale(0.97) translateY(8px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .modal-animate {
+      animation: modalFadeIn 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen font-sans antialiased selection:bg-amberGold/30 selection:text-amber-100">
+
+  <!-- Main Container -->
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+
+    <!-- Header & Hero Stats -->
+    <header class="mb-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+        <div>
+          <div class="flex flex-wrap items-center gap-3 mb-2">
+            <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-amberGold/10 border border-amberGold/30 text-amberGold text-xs font-semibold tracking-wider uppercase">
+              <span class="w-1.5 h-1.5 rounded-full bg-amberGold animate-pulse"></span>
+              Studio 8H Broadcast Guide
+            </div>
+            <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-[#1a202c] border border-borderDark text-gray-300 text-xs font-semibold tracking-wide">
+              Volumes 1–71
+            </span>
+          </div>
+          <h1 class="font-display text-4xl sm:text-5xl font-bold tracking-tight text-white">
+            SNL <span class="text-amberGold">Vault</span>
+          </h1>
+          <p class="text-gray-400 text-sm sm:text-base mt-1.5">
+            Complete 71-Volume Streaming Channel Directory
+          </p>
+        </div>
+
+        <!-- Subtle Broadcast Lineup Indicator -->
+        <div class="flex items-center gap-2 text-xs text-gray-400 bg-charcoal border border-borderDark rounded-xl px-3.5 py-2 self-start md:self-auto">
+          <svg class="w-4 h-4 text-cyan-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+          </svg>
+          <span>Sources: Sling, DIRECTV, Prime Video, Xumo, Plex, Roku &amp; Fubo</span>
+        </div>
+      </div>
+
+      <!-- Compact Hero Stat Pills -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+        <div class="bg-charcoal border border-borderDark rounded-xl px-4 py-3 flex items-center gap-3">
+          <div class="w-9 h-9 rounded-lg bg-amberGold/10 border border-amberGold/25 flex items-center justify-center text-amberGold shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path>
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <div class="font-display font-bold text-white text-lg leading-tight">71 Volumes</div>
+            <div class="text-xs text-emerald-400 font-medium">100% Described</div>
+          </div>
+        </div>
+
+        <div class="bg-charcoal border border-borderDark rounded-xl px-4 py-3 flex items-center gap-3">
+          <div class="w-9 h-9 rounded-lg bg-cyan-500/10 border border-cyan-500/25 flex items-center justify-center text-cyan-400 shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <div class="font-display font-bold text-white text-lg leading-tight">~66.1 Hours</div>
+            <div class="text-xs text-gray-400">Total Runtime (3,966 min)</div>
+          </div>
+        </div>
+
+        <div class="bg-charcoal border border-borderDark rounded-xl px-4 py-3 flex items-center gap-3">
+          <div class="w-9 h-9 rounded-lg bg-fuchsia-500/10 border border-fuchsia-500/25 flex items-center justify-center text-fuchsia-400 shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <div class="font-display font-bold text-white text-lg leading-tight">55.9 min Avg</div>
+            <div class="text-xs text-gray-400">45–68 min range</div>
+          </div>
+        </div>
+
+        <div class="bg-charcoal border border-borderDark rounded-xl px-4 py-3 flex items-center gap-3">
+          <div class="w-9 h-9 rounded-lg bg-emerald-500/10 border border-emerald-500/25 flex items-center justify-center text-emerald-400 shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"></path>
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <div class="font-display font-bold text-white text-lg leading-tight">8 Themes</div>
+            <div class="text-xs text-gray-400">Programming Categories</div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Interactive Controls Bar -->
+    <section class="bg-charcoal/90 backdrop-blur-md border border-borderDark rounded-2xl p-4 mb-6 shadow-xl">
+      <div class="flex flex-col lg:flex-row lg:items-center gap-3 mb-4">
+        <!-- Live Search Bar -->
+        <div class="relative flex-1">
+          <svg class="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+          </svg>
+          <input
+            id="searchInput"
+            type="text"
+            placeholder="Search by Volume #, sketch title, cast member, source, or notes..."
+            class="w-full bg-obsidian border border-borderDark rounded-xl pl-10 pr-10 py-2.5 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-amberGold/60 focus:ring-1 focus:ring-amberGold/40 transition"
+          />
+          <button
+            id="clearSearchBtn"
+            title="Clear search"
+            class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 hover:text-white transition"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+            </svg>
+          </button>
+        </div>
+
+        <div class="flex flex-wrap sm:flex-nowrap items-center gap-3">
+          <!-- Sort Dropdown -->
+          <div class="relative flex-1 sm:flex-none">
+            <select
+              id="sortSelect"
+              aria-label="Sort volumes"
+              class="w-full sm:w-52 appearance-none bg-obsidian border border-borderDark rounded-xl pl-3.5 pr-9 py-2.5 text-sm text-gray-200 focus:outline-none focus:border-amberGold/60 cursor-pointer"
+            >
+              <option value="vol-asc">Sort: Volume # (Asc)</option>
+              <option value="vol-desc">Sort: Volume # (Desc)</option>
+              <option value="runtime-desc">Sort: Runtime (Longest)</option>
+              <option value="runtime-asc">Sort: Runtime (Shortest)</option>
+            </select>
+            <svg class="w-4 h-4 text-gray-400 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+            </svg>
+          </div>
+
+          <!-- View Toggle -->
+          <div class="inline-flex items-center bg-obsidian border border-borderDark rounded-xl p-1 shrink-0">
+            <button
+              id="gridViewBtn"
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition bg-amberGold text-obsidian"
+              aria-pressed="true"
+            >
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"></path>
+              </svg>
+              Cards
+            </button>
+            <button
+              id="tableViewBtn"
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition text-gray-400 hover:text-white"
+              aria-pressed="false"
+            >
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 10h16M4 14h16M4 18h16"></path>
+              </svg>
+              Table
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Horizontal Scrollable Theme Filter Pills -->
+      <div id="themeFilterBar" class="flex items-center gap-2 overflow-x-auto custom-scrollbar pb-1.5">
+        <!-- Populated by JavaScript -->
+      </div>
+    </section>
+
+    <!-- Result Counter -->
+    <div class="flex items-center justify-between mb-4 px-1">
+      <p id="resultCounter" class="text-sm text-gray-400">
+        Showing <span class="font-semibold text-white">71</span> of <span class="font-semibold text-white">71</span> volumes
+      </p>
+      <button id="resetFiltersBtn" class="hidden text-xs font-medium text-amberGold hover:text-amber-300 transition">
+        Reset all filters
+      </button>
+    </div>
+
+    <!-- Card Grid View -->
+    <main id="cardGridView" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+      <!-- Populated by JavaScript -->
+    </main>
+
+    <!-- Compact Table View -->
+    <div id="tableViewContainer" class="hidden bg-charcoal border border-borderDark rounded-2xl overflow-hidden shadow-xl">
+      <div class="overflow-x-auto custom-scrollbar max-h-[70vh]">
+        <table class="w-full text-left border-collapse">
+          <thead class="sticky top-0 z-10 bg-[#10141c] border-b border-borderDark text-[11px] uppercase tracking-wider text-gray-400 font-semibold">
+            <tr>
+              <th class="py-3.5 px-4 cursor-pointer hover:text-amberGold transition whitespace-nowrap" data-sort="vol">Vol # <span class="sort-indicator ml-1 text-amberGold"></span></th>
+              <th class="py-3.5 px-4 whitespace-nowrap">Title</th>
+              <th class="py-3.5 px-4 cursor-pointer hover:text-amberGold transition whitespace-nowrap" data-sort="runtime">Runtime <span class="sort-indicator ml-1 text-amberGold"></span></th>
+              <th class="py-3.5 px-4 whitespace-nowrap">Air Date</th>
+              <th class="py-3.5 px-4 whitespace-nowrap">Theme</th>
+              <th class="py-3.5 px-4 min-w-[260px]">Featured Sketches / Description</th>
+              <th class="py-3.5 px-4 whitespace-nowrap">Sources</th>
+              <th class="py-3.5 px-4 min-w-[180px]">Notes</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody" class="divide-y divide-borderDark/70 text-sm">
+            <!-- Populated by JavaScript -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Empty State -->
+    <div id="emptyState" class="hidden text-center py-16 bg-charcoal border border-borderDark rounded-2xl">
+      <svg class="w-12 h-12 text-gray-600 mx-auto mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+      </svg>
+      <h3 class="font-display text-lg font-semibold text-white mb-1">No matching volumes found</h3>
+      <p class="text-sm text-gray-400 mb-4">Try adjusting your search query or switching theme filters.</p>
+      <button onclick="resetFilters()" class="px-4 py-2 rounded-xl bg-amberGold text-obsidian text-sm font-semibold hover:bg-amber-400 transition">
+        Show All 71 Volumes
+      </button>
+    </div>
+
+    <!-- Footer -->
+    <footer class="mt-10 pt-6 border-t border-borderDark/70 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-gray-500">
+      <span>SNL Vault Volume Directory • 71 Volumes • 100% Described</span>
+      <span>Click any volume card or row to view full broadcast metadata</span>
+    </footer>
+  </div>
+
+  <!-- Detail Modal -->
+  <div id="detailModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-animate bg-charcoal border border-borderDark rounded-2xl max-w-2xl w-full shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
+      <!-- Modal Top Accent Bar -->
+      <div class="h-1.5 w-full bg-gradient-to-r from-amberGold via-cyan-400 to-fuchsia-500"></div>
+
+      <!-- Modal Header -->
+      <div class="p-6 pb-4 border-b border-borderDark flex items-start justify-between gap-4">
+        <div>
+          <div class="flex flex-wrap items-center gap-2 mb-2">
+            <span id="modalVolBadge" class="font-display text-xs font-bold tracking-wider uppercase px-2.5 py-1 rounded-md bg-amberGold text-obsidian">VOL 01</span>
+            <span id="modalThemeBadge" class="text-xs font-semibold px-2.5 py-1 rounded-full border">Theme</span>
+            <span class="text-xs font-medium px-2.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400">
+              100% Described
+            </span>
+          </div>
+          <h2 id="modalTitle" class="font-display text-2xl sm:text-3xl font-bold text-white">SNL Vault: Volume 1</h2>
+        </div>
+        <button id="closeModalBtn" class="p-2 rounded-lg text-gray-400 hover:text-white hover:bg-obsidian transition shrink-0" aria-label="Close modal">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="p-6 overflow-y-auto custom-scrollbar space-y-5">
+        <!-- Quick Metadata Grid -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+          <div class="bg-obsidian border border-borderDark rounded-xl p-3">
+            <div class="text-[11px] uppercase tracking-wider text-gray-500 font-semibold mb-1">Runtime</div>
+            <div id="modalRuntime" class="font-display text-lg font-bold text-white">63m</div>
+          </div>
+          <div class="bg-obsidian border border-borderDark rounded-xl p-3">
+            <div class="text-[11px] uppercase tracking-wider text-gray-500 font-semibold mb-1">Orig. Air Date</div>
+            <div id="modalDate" class="text-sm font-semibold text-gray-200 mt-1">2020</div>
+          </div>
+          <div class="bg-obsidian border border-borderDark rounded-xl p-3 col-span-2 sm:col-span-1">
+            <div class="text-[11px] uppercase tracking-wider text-gray-500 font-semibold mb-1">Status</div>
+            <div class="text-sm font-semibold text-emerald-400 mt-1">Complete Entry</div>
+          </div>
+        </div>
+
+        <!-- Featured Sketches -->
+        <div>
+          <h3 class="text-xs uppercase tracking-wider text-amberGold font-semibold mb-2">Featured Sketches / Description</h3>
+          <p id="modalDesc" class="text-gray-100 text-base leading-relaxed bg-obsidian/60 border border-borderDark rounded-xl p-4"></p>
+        </div>
+
+        <!-- Listing Sources -->
+        <div>
+          <h3 class="text-xs uppercase tracking-wider text-gray-400 font-semibold mb-2">Listing Source(s)</h3>
+          <div id="modalSources" class="flex flex-wrap gap-2"></div>
+        </div>
+
+        <!-- Notes (if present) -->
+        <div id="modalNotesSection">
+          <h3 class="text-xs uppercase tracking-wider text-gray-400 font-semibold mb-2">Research &amp; Broadcast Notes</h3>
+          <p id="modalNotes" class="text-sm text-gray-300 bg-amberGold/5 border border-amberGold/20 rounded-xl p-3.5"></p>
+        </div>
+      </div>
+
+      <!-- Modal Footer: Prev/Next Navigation -->
+      <div class="px-6 py-4 bg-obsidian/70 border-t border-borderDark flex items-center justify-between gap-3">
+        <button id="prevVolBtn" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-charcoal border border-borderDark text-sm font-medium text-gray-200 hover:border-amberGold/50 hover:text-white transition disabled:opacity-40 disabled:cursor-not-allowed">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+          </svg>
+          <span>Previous Volume</span>
+        </button>
+        <span id="modalNavIndicator" class="text-xs text-gray-500 hidden sm:inline">Use ← / → keys</span>
+        <button id="nextVolBtn" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-charcoal border border-borderDark text-sm font-medium text-gray-200 hover:border-amberGold/50 hover:text-white transition disabled:opacity-40 disabled:cursor-not-allowed">
+          <span>Next Volume</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Complete Exact Dataset (Volumes 1–71)
+    const VOLUMES = [
+      {"vol":1,"title":"SNL Vault: Volume 1","runtime":63,"date":"2020 (S2020:E106)","theme":"Flagship Classics","desc":"\"More Cowbell,\" \"James Brown's Celebrity Hot Tub Party\" and more","sources":"Sling, Roku, EPG, DIRECTV (Web Research)","notes":"Full title recovered from DIRECTV"},
+      {"vol":2,"title":"SNL Vault: Volume 2","runtime":63,"date":"Apr 15, 2020","theme":"Flagship Classics","desc":"\"Celebrity Jeopardy,\" \"D... in a Box,\" \"Stefon\" and more","sources":"Sling, DIRECTV","notes":"Runtime 1h 3m-1h 4m"},
+      {"vol":3,"title":"SNL Vault: Volume 3","runtime":66,"date":"Apr 15, 2020","theme":"Flagship Classics","desc":"\"Matt Foley,\" \"Eddie Murphy's White Like Me,\" \"Friendos\" and more","sources":"Sling","notes":""},
+      {"vol":4,"title":"SNL Vault: Volume 4","runtime":62,"date":"Apr 15, 2020","theme":"Flagship Classics","desc":"\"Debbie Downer,\" \"Chippendales Audition\" and more","sources":"Sling, DIRECTV","notes":""},
+      {"vol":5,"title":"SNL Vault: Volume 5","runtime":66,"date":"Apr 15, 2020","theme":"Flagship Classics","desc":"\"The Love-ahs,\" \"Gumby,\" \"David S. Pumpkins\" and more","sources":"Sling, EPG","notes":""},
+      {"vol":6,"title":"SNL Vault: Volume 6","runtime":68,"date":"Apr 15, 2020","theme":"Flagship Classics","desc":"\"Bronx Beat,\" \"Laser Cats,\" \"Farewell Mr. Bunting\" and more","sources":"Sling, DIRECTV","notes":"DIRECTV lists 1h 9m"},
+      {"vol":7,"title":"SNL Vault: Volume 7","runtime":55,"date":"Apr 15, 2020","theme":"Flagship Classics","desc":"\"MacGruber,\" \"SNL40: Celebrity Jeopardy,\" \"Shy Ronnie\" and more","sources":"Sling","notes":""},
+      {"vol":8,"title":"SNL Vault: Volume 8","runtime":57,"date":"2020","theme":"Flagship Classics","desc":"\"Mr. Robinson's Neighborhood,\" \"Hobbit Office,\" \"Lincoln Ad\" and more","sources":"DIRECTV (Web Research)","notes":"Recovered from DIRECTV Guide"},
+      {"vol":9,"title":"SNL Vault: Volume 9","runtime":59,"date":"2020","theme":"Flagship Classics","desc":"\"Black Jeopardy with Drake,\" \"Spartan Cheerleaders\" and more","sources":"DIRECTV (Web Research)","notes":"Recovered from DIRECTV Guide"},
+      {"vol":10,"title":"SNL Vault: Volume 10","runtime":63,"date":"2020","theme":"Mixed-Era Sketches","desc":"\"Coneheads Family Feud,\" \"Vincent Price,\" \"Garth and Kat\" and more","sources":"Xumo Play, DIRECTV","notes":"1h 3m (63m) runtime confirmed via DIRECTV Guide"},
+      {"vol":11,"title":"SNL Vault: Volume 11","runtime":58,"date":"2020","theme":"Mixed-Era Sketches","desc":"Chad, Chantix, Swiffer Sleepers and more","sources":"Xumo Play, DIRECTV, Peacock","notes":"58m slot confirmed via DIRECTV Ch. 4310 & Peacock live guide"},
+      {"vol":12,"title":"SNL Vault: Volume 12","runtime":51,"date":"2020","theme":"Mixed-Era Sketches","desc":"The Chris Farley Show, Toilet Death Ejector, Dissing Your Dog and more","sources":"DIRECTV","notes":""},
+      {"vol":13,"title":"SNL Vault: Volume 13","runtime":53,"date":"2020","theme":"Mixed-Era Sketches","desc":"Romano Tours, Colonel Angus Comes Home, Chandeliers and more","sources":"Fubo TV, DIRECTV","notes":"53m runtime confirmed via MyFree DIRECTV Guide"},
+      {"vol":14,"title":"SNL Vault: Volume 14","runtime":53,"date":"Aug 23, 2020","theme":"Mixed-Era Sketches","desc":"\"Chad,\" \"Jingleheimer Junction,\" \"Bern Your Enthusiasm\" and more","sources":"Sling","notes":""},
+      {"vol":15,"title":"SNL Vault: Volume 15","runtime":48,"date":"2020","theme":"Mixed-Era Sketches","desc":"\"MacGruber,\" \"The Love-ahs,\" \"Spelling Bee\" and more","sources":"DIRECTV","notes":""},
+      {"vol":16,"title":"SNL Vault: Volume 16","runtime":54,"date":"2020","theme":"Mixed-Era Sketches","desc":"\"Baby Toupee,\" \"Spartan Cheerleaders,\" \"Potato Chip,\" \"Surprise Home Makeover\" and more","sources":"Plex, DIRECTV","notes":"54m runtime & sketches confirmed via DIRECTV Guide"},
+      {"vol":17,"title":"SNL Vault: Volume 17","runtime":48,"date":"Aug 23, 2020","theme":"Mixed-Era Sketches","desc":"Leslie Jones on \"Weekend Update,\" \"Brian Fellow's Safari Planet,\" \"Wells for Boys\" and more","sources":"Sling, Prime Video","notes":""},
+      {"vol":18,"title":"SNL Vault: Volume 18","runtime":55,"date":"2020","theme":"Mixed-Era Sketches","desc":"Pete Davidson on Weekend Update, The Corporal, me-Harmony and more","sources":"Fubo TV, Plex XML","notes":"55m slot (23:17-00:12 UTC) confirmed in Plex XML EPG"},
+      {"vol":19,"title":"SNL Vault: Volume 19","runtime":53,"date":"2021","theme":"General Comedy","desc":"\"Happy Fun Ball,\" \"Doctor's Orders,\" \"Casablanca\" and more","sources":"Sling, Prime Video, DIRECTV (Web Research)","notes":"Description recovered from DIRECTV"},
+      {"vol":20,"title":"SNL Vault: Volume 20","runtime":54,"date":"2021","theme":"General Comedy","desc":"SNL Digital Short: J*** in My Pants, Stefon on Weekend Update, Chia Head and more","sources":"EPG (Plex XML), Prime Video","notes":"~54m runtime (5:05 PM-5:59 PM) confirmed via Prime Video Live TV"},
+      {"vol":21,"title":"SNL Vault: Volume 21","runtime":56,"date":"2021","theme":"General Comedy","desc":"\"Brian Fellow's Safari Planet,\" \"Biden Victory Cold Open\" and more","sources":"DIRECTV, Plex","notes":""},
+      {"vol":22,"title":"SNL Vault: Volume 22","runtime":54,"date":"2021","theme":"General Comedy","desc":"\"Eddie Murphy Monologue,\" \"Tracy's Back,\" \"The U.E.S.\" and more","sources":"Plex XML EPG, Prime Video","notes":"~54m runtime (8:48 PM-9:42 PM) confirmed via Prime Video Live TV"},
+      {"vol":23,"title":"SNL Vault: Volume 23","runtime":56,"date":"2021","theme":"General Comedy","desc":"\"Getting Freaky With CeeLo,\" \"Pimp Chat: Pretty Tony\" and more","sources":"Plex XML EPG","notes":"Full description recovered from Plex US XML EPG"},
+      {"vol":24,"title":"SNL Vault: Volume 24","runtime":53,"date":"Feb 1, 2021","theme":"General Comedy","desc":"\"Bronx Beat,\" \"Raheem,\" \"Love and Leslie,\" \"Maurice\" and more","sources":"Sling, Fubo TV, Prime Video","notes":"~53m runtime (10:00 PM-10:53 PM) confirmed via Prime Video Live TV"},
+      {"vol":25,"title":"SNL Vault: Volume 25","runtime":54,"date":"Jan 27, 2021","theme":"General Comedy","desc":"\"Good Times,\" \"Mister Robinson's Neighborhood: Ransom\" and more","sources":"Sling, Prime Video","notes":""},
+      {"vol":26,"title":"SNL Vault: Volume 26","runtime":64,"date":"2021","theme":"General Comedy","desc":"\"Weekend Update: Leslie Jones,\" \"Can I Play That?\" and more","sources":"DIRECTV","notes":""},
+      {"vol":27,"title":"SNL Vault: Volume 27","runtime":50,"date":"2021","theme":"General Comedy","desc":"\"Chris Rock Monologue,\" \"Buckwheat Jeans,\" \"Uncle Ben\" and more","sources":"Plex XML EPG, Prime Video","notes":"Full description recovered from Plex US XML EPG; ~50m via Prime Video"},
+      {"vol":28,"title":"SNL Vault: Volume 28","runtime":54,"date":"Jan 27, 2021","theme":"General Comedy","desc":"\"Weekend Update: Gumby Returns,\" \"Cha Cha Slide,\" \"Lunch Run\" and more","sources":"Sling, Prime Video","notes":""},
+      {"vol":29,"title":"SNL Vault: Volume 29","runtime":47,"date":"Jan 27, 2021","theme":"General Comedy","desc":"\"Thirsty Cops,\" \"Speaking Freely: James Brown\" and more","sources":"Sling, Prime Video","notes":""},
+      {"vol":30,"title":"SNL Vault: Volume 30","runtime":54,"date":"Jan 27, 2021","theme":"General Comedy","desc":"\"Them Trumps,\" \"I'm Chillin',\" \"Dionne Warwick Talk Show\" and more","sources":"Sling, Prime Video","notes":"Runtime 54-55m"},
+      {"vol":31,"title":"SNL Vault: Volume 31","runtime":52,"date":"2021","theme":"General Comedy","desc":"\"Kevin Hart's Son,\" \"Chris Rock Open,\" \"The Ladies Man\" and more","sources":"Prime Video, Plex XML EPG (Web Research)","notes":"Full description recovered from Plex US XML EPG; ~52m via Prime Video"},
+      {"vol":32,"title":"SNL Vault: Volume 32","runtime":57,"date":"2021","theme":"General Comedy","desc":"\"The Jay Pharoah Show,\" \"Kimye Talk Show,\" \"Zoom Church\" and more","sources":"Prime Video, Plex XML EPG","notes":"57m slot (13:48-14:45 UTC) & description recovered from Plex US XML EPG"},
+      {"vol":33,"title":"SNL Vault: Volume 33","runtime":62,"date":"Jan 27, 2021","theme":"General Comedy","desc":"\"Vlog With Taraji P. Henson,\" \"Weekend Update: Tyler Perry\" and more","sources":"Sling","notes":""},
+      {"vol":34,"title":"SNL Vault: Volume 34","runtime":60,"date":"2021","theme":"General Comedy","desc":"\"Principal Frey: Holiday Jam,\" \"Fresh Prince,\" \"Mr. H\" and more","sources":"Prime Video, DIRECTV (Web Research)","notes":"Description recovered from DIRECTV"},
+      {"vol":35,"title":"SNL Vault: Volume 35","runtime":61,"date":"Jan 27, 2021","theme":"General Comedy","desc":"\"How's He Doing With Chris Rock,\" \"Russell & Tate\" and more","sources":"Sling, Prime Video","notes":""},
+      {"vol":36,"title":"SNL Vault: Volume 36","runtime":58,"date":"2021","theme":"General Comedy","desc":"\"Come Back, Barack,\" \"The Katt Williams Show,\" \"Dance Vlog\" and more","sources":"Sling, Prime Video, Plex XML EPG (Web Research)","notes":"Description recovered from Plex US XML EPG"},
+      {"vol":37,"title":"SNL Vault: Volume 37","runtime":58,"date":"2021","theme":"General Comedy","desc":"\"Bill Swerski's Superfans,\" \"Romance Bookstore\" and more","sources":"Prime Video, DIRECTV (Web Research)","notes":"Description recovered from DIRECTV"},
+      {"vol":38,"title":"SNL Vault: Volume 38","runtime":51,"date":"2021","theme":"General Comedy","desc":"\"Pumping Up With Hans & Franz,\" \"Ladies' Darts\" and more","sources":"DIRECTV, Prime Video","notes":""},
+      {"vol":39,"title":"SNL Vault: Volume 39","runtime":56,"date":"Jul 22, 2021","theme":"Classic & Sports","desc":"\"Space Olympics,\" \"Football Taping,\" \"Swim Team Awards\" and more","sources":"Sling, DIRECTV","notes":"DIRECTV lists 57m"},
+      {"vol":40,"title":"SNL Vault: Volume 40","runtime":51,"date":"2021","theme":"Classic & Sports","desc":"\"Totino's,\" \"Cajun Man,\" \"What Is This?\" and more","sources":"DIRECTV","notes":"Recovered via DIRECTV Guide"},
+      {"vol":41,"title":"SNL Vault: Volume 41","runtime":55,"date":"Jul 22, 2021","theme":"Classic & Sports","desc":"\"Harry Caray,\" \"Spartan Cheerleaders,\" \"Church Chat\" and more","sources":"Sling, DIRECTV","notes":""},
+      {"vol":42,"title":"SNL Vault: Volume 42","runtime":58,"date":"Jul 22, 2021","theme":"Classic & Sports","desc":"\"Women's Curling,\" \"Cheer Squad,\" \"How Much Ya Bench?\" and more","sources":"Sling, Plex","notes":"Runtime 56-60m"},
+      {"vol":43,"title":"SNL Vault: Volume 43","runtime":54,"date":"2021","theme":"Unclassified / Transition","desc":"\"Get on the Bag, Brandon!,\" \"Totino's Activity Pack\" and more","sources":"Sling Freestream, Prime Video (Web Research)","notes":"Description & Jul 22, 2021 air date recovered from Sling Freestream"},
+      {"vol":44,"title":"SNL Vault: Volume 44","runtime":55,"date":"2021","theme":"Unclassified / Transition","desc":"SNL's funniest sketches, including \"Shana,\" \"Super Bowl XLVII,\" \"David Ortiz on Yankee Stadium\" and more.","sources":"Plex XML EPG","notes":"~55m runtime (3:44 AM-4:39 AM) confirmed via Prime Video Live TV"},
+      {"vol":45,"title":"SNL Vault: Volume 45","runtime":55,"date":"2021","theme":"Unclassified / Transition","desc":"\"Sports Talk,\" \"The Rock Obama,\" \"Ladies' Billiards\" and more","sources":"Prime Video, Plex, DIRECTV (Web Research)","notes":"Description recovered from DIRECTV"},
+      {"vol":46,"title":"SNL Vault: Volume 46","runtime":58,"date":"2021","theme":"Unclassified / Transition","desc":"\"Game Time With Randy and Greg,\" \"NFL Playoff Game\" and more","sources":"Prime Video, DIRECTV","notes":"58m runtime & sketches confirmed via DIRECTV Guide"},
+      {"vol":47,"title":"SNL Vault: Volume 47","runtime":57,"date":"Nov 26, 2021","theme":"Holiday Specials","desc":"Holiday: Jacob the Bar Mitzvah Boy, Debbie Downer, Gift Wrap and more","sources":"Sling, Prime Video","notes":""},
+      {"vol":48,"title":"SNL Vault: Volume 48","runtime":53,"date":"2021","theme":"Holiday Specials","desc":"SNL's funniest holiday sketches, including I Wish It Was Christmas Today, Steve Martin's Holiday Wish, Kissing Family and more.","sources":"Plex XML EPG","notes":"~53m slot (8:54 PM-9:47 PM) confirmed in Prime Video live rotation; description unpublished"},
+      {"vol":49,"title":"SNL Vault: Volume 49","runtime":54,"date":"Nov 26, 2021","theme":"Holiday Specials","desc":"Holiday: Rudolph's Big Night, Garth and Kat Sing Hanukkah Songs and more","sources":"Sling","notes":""},
+      {"vol":50,"title":"SNL Vault: Volume 50","runtime":56,"date":"Nov 26, 2021","theme":"Holiday Specials","desc":"Holiday: D... in a Box, Jingle Barack, Stefon on the Holidays' Hottest Tips and more","sources":"Sling","notes":""},
+      {"vol":51,"title":"SNL Vault: Volume 51","runtime":57,"date":"2021","theme":"Holiday Specials","desc":"Holiday: Drunk Uncle on Christmas, This You Call A Wonderful Life?!, White House Christmas Cold Open and more","sources":"Prime Video, WhatsOnFreeTV, DIRECTV Guide (Web Research)","notes":"Description recovered from DIRECTV Guide"},
+      {"vol":52,"title":"SNL Vault: Volume 52","runtime":55,"date":"2021","theme":"Holiday Specials","desc":"Holiday: I Wish It Was Christmas Today II, Ex-Convict Mall Santa, Sue: Christmas Surprise and more","sources":"Prime Video, WhatsOnFreeTV, DIRECTV (Web Research)","notes":"Description recovered from DIRECTV (~55-56m)"},
+      {"vol":53,"title":"SNL Vault: Volume 53","runtime":54,"date":"2021 (S2021:E333)","theme":"Holiday Specials","desc":"Holiday: Office Christmas Party, Visit With Santa Cold Open, 1920s Holiday Party and more","sources":"DIRECTV, Roku, Plex, Prime Video","notes":"Runtime 54-55m"},
+      {"vol":54,"title":"SNL Vault: Volume 54","runtime":56,"date":"2021","theme":"Holiday Specials","desc":"Holiday: Eddie Murphy on the Holidays' Hottest Dolls, President George H.W. Bush's Gift Ideas, Holiday Gig and more","sources":"DIRECTV, Prime Video, WhatsOnFreeTV","notes":"Runtime 56-57m"},
+      {"vol":55,"title":"SNL Vault: Volume 55","runtime":48,"date":"2021","theme":"Holiday Specials","desc":"Holiday: Tina Fey and Amy Poehler Christmas Mash-Up Monologue, Elf of the Shelf and more","sources":"Prime Video, WhatsOnFreeTV, DIRECTV (Web Research)","notes":"Description recovered from DIRECTV"},
+      {"vol":56,"title":"SNL Vault: Volume 56","runtime":55,"date":"Nov 26, 2021","theme":"Holiday Specials","desc":"Holiday: Christmas Special With Robert De Niro, A Burt Reynolds Christmas, Dad's New Girlfriend and more","sources":"Sling, Prime Video, WhatsOnFreeTV","notes":""},
+      {"vol":57,"title":"SNL Vault: Volume 57","runtime":56,"date":"Dec 6, 2021","theme":"Holiday Specials","desc":"Holiday: Wrappinville Cold Open, Holiday Baking Championship, Weezer and more","sources":"Sling, Prime Video","notes":""},
+      {"vol":58,"title":"SNL Vault: Volume 58","runtime":56,"date":"Dec 6, 2021","theme":"Holiday Specials","desc":"Holiday: A Christmas Song With The Muppets, Stefon on Christmas, Now That's What I Call Christmas and more","sources":"Sling, Prime Video","notes":""},
+      {"vol":59,"title":"SNL Vault: Volume 59","runtime":51,"date":"2021","theme":"Holiday Specials","desc":"Holiday: The Hanukkah Song, Waking Up with Kimye: Holiday Show, Holiday Gig and more","sources":"DIRECTV, Sling (Web Research)","notes":"Recovered from DIRECTV Guide"},
+      {"vol":60,"title":"SNL Vault: Volume 60","runtime":52,"date":"2021","theme":"Unclassified / Transition","desc":"SNL's funniest holiday sketches, including North Pole News Report, Christmas Toy Joke off With Seth, Amy, Jimmy and Tina.","sources":"Plex XML EPG","notes":"Approximate runtime (~52m)"},
+      {"vol":61,"title":"SNL Vault: Volume 61","runtime":45,"date":"2021","theme":"Holiday Specials","desc":"Holiday: Michael Buble Christmas Duets, Home Alone 2, Serial: The Christmas Surprise and more","sources":"Prime Video, DIRECTV (Web Research)","notes":"Description recovered from DIRECTV"},
+      {"vol":62,"title":"SNL Vault: Volume 62","runtime":62,"date":"Dec 16, 2021","theme":"MacGruber Sketches","desc":"Watch SNL's funniest MacGruber sketches, starring Will Forte, Kristen Wiig and more.","sources":"Prime Video, Sling Freestream","notes":"~62m runtime (9:07 PM-10:09 PM) confirmed via Prime Video Live TV; MacGruber synopsis & Dec 16, 2021 air date via Sling Freestream"},
+      {"vol":63,"title":"SNL Vault: Volume 63","runtime":56,"date":"2022","theme":"Female-Led Sketches","desc":"Female-Led: Palin Rap, Leslie Jones' Funeral Plans, and more","sources":"DIRECTV (Web Research)","notes":"Description recovered from DIRECTV"},
+      {"vol":64,"title":"SNL Vault: Volume 64","runtime":58,"date":"Mar 1, 2022","theme":"Female-Led Sketches","desc":"Female-Led: Target Lady: Meets Her First Lesbian, Singing Sisters, and more","sources":"Sling, DIRECTV","notes":""},
+      {"vol":65,"title":"SNL Vault: Volume 65","runtime":56,"date":"2022","theme":"Female-Led Sketches","desc":"Female-Led: Another Close Encounter, Bein' Quirky with Zooey Deschanel, and more","sources":"Sling, DIRECTV","notes":"56m runtime confirmed via MyFree DIRECTV Guide (46m left live in earlier Sling snapshot)"},
+      {"vol":66,"title":"SNL Vault: Volume 66","runtime":57,"date":"Mar 1, 2022","theme":"Female-Led Sketches","desc":"Female-Led: Tina & Amy's Dope Squad, Debbie Downer Wedding Reception, and more","sources":"Sling, DIRECTV","notes":""},
+      {"vol":67,"title":"SNL Vault: Volume 67","runtime":58,"date":"2022","theme":"Female-Led Sketches","desc":"Female-Led: Close Encounter, NPR, and more","sources":"Sling, DIRECTV (Web Research)","notes":"Description recovered from DIRECTV"},
+      {"vol":68,"title":"SNL Vault: Volume 68","runtime":54,"date":"Mar 1, 2022","theme":"Female-Led Sketches","desc":"Female-Led: The Bush Twins' Secret Language, Handmaids in the City, and more","sources":"Sling, DIRECTV","notes":"Runtime 54-55m"},
+      {"vol":69,"title":"SNL Vault: Volume 69","runtime":57,"date":"Mar 1, 2022","theme":"Female-Led Sketches","desc":"Female-Led: Totino's, Huge Jewelry, and more","sources":"Sling, Prime Video, DIRECTV","notes":""},
+      {"vol":70,"title":"SNL Vault: Volume 70","runtime":55,"date":"2022","theme":"Female-Led Sketches","desc":"Female-Led: Target Lady: Classic Peg, Ethel's Diner, and more","sources":"Sling, DIRECTV (Web Research)","notes":"Description recovered from DIRECTV"},
+      {"vol":71,"title":"SNL Vault: Volume 71","runtime":56,"date":"Mar 1, 2022","theme":"Female-Led Sketches","desc":"Female-Led: (Do It In My) Twin Bed, Tina Fey & Amy Poehler Christmas Mash-Up Monologue, and more","sources":"Sling, DIRECTV","notes":""}
+    ];
+
+    // Theme Color Palette Configuration
+    const THEME_STYLES = {
+      'Flagship Classics': 'bg-amber-500/10 text-amber-400 border-amber-500/30',
+      'General Comedy': 'bg-cyan-500/10 text-cyan-300 border-cyan-500/30',
+      'Holiday Specials': 'bg-emerald-500/10 text-emerald-400 border-emerald-500/30',
+      'Female-Led Sketches': 'bg-fuchsia-500/10 text-fuchsia-300 border-fuchsia-500/30',
+      'Mixed-Era Sketches': 'bg-indigo-500/10 text-indigo-300 border-indigo-500/30',
+      'Classic & Sports': 'bg-orange-500/10 text-orange-300 border-orange-500/30',
+      'Unclassified / Transition': 'bg-slate-500/15 text-slate-300 border-slate-500/30',
+      'MacGruber Sketches': 'bg-rose-500/10 text-rose-400 border-rose-500/30',
+    };
+
+    const THEME_ORDER = [
+      { name: 'All', count: 71 },
+      { name: 'General Comedy', count: 20 },
+      { name: 'Holiday Specials', count: 14 },
+      { name: 'Flagship Classics', count: 9 },
+      { name: 'Mixed-Era Sketches', count: 9 },
+      { name: 'Female-Led Sketches', count: 9 },
+      { name: 'Unclassified / Transition', count: 5 },
+      { name: 'Classic & Sports', count: 4 },
+      { name: 'MacGruber Sketches', count: 1 },
+    ];
+
+    // App State
+    let state = {
+      search: '',
+      theme: 'All',
+      sort: 'vol-asc',
+      view: 'grid', // 'grid' | 'table'
+      activeVol: null,
+    };
+
+    // DOM References
+    const searchInput = document.getElementById('searchInput');
+    const clearSearchBtn = document.getElementById('clearSearchBtn');
+    const sortSelect = document.getElementById('sortSelect');
+    const gridViewBtn = document.getElementById('gridViewBtn');
+    const tableViewBtn = document.getElementById('tableViewBtn');
+    const themeFilterBar = document.getElementById('themeFilterBar');
+    const resultCounter = document.getElementById('resultCounter');
+    const resetFiltersBtn = document.getElementById('resetFiltersBtn');
+    const cardGridView = document.getElementById('cardGridView');
+    const tableViewContainer = document.getElementById('tableViewContainer');
+    const tableBody = document.getElementById('tableBody');
+    const emptyState = document.getElementById('emptyState');
+
+    // Modal DOM References
+    const detailModal = document.getElementById('detailModal');
+    const closeModalBtn = document.getElementById('closeModalBtn');
+    const modalVolBadge = document.getElementById('modalVolBadge');
+    const modalThemeBadge = document.getElementById('modalThemeBadge');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalRuntime = document.getElementById('modalRuntime');
+    const modalDate = document.getElementById('modalDate');
+    const modalDesc = document.getElementById('modalDesc');
+    const modalSources = document.getElementById('modalSources');
+    const modalNotesSection = document.getElementById('modalNotesSection');
+    const modalNotes = document.getElementById('modalNotes');
+    const prevVolBtn = document.getElementById('prevVolBtn');
+    const nextVolBtn = document.getElementById('nextVolBtn');
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function formatVolNum(num) {
+      return String(num).padStart(2, '0');
+    }
+
+    function getFilteredAndSorted() {
+      const q = state.search.trim().toLowerCase();
+      let list = VOLUMES.filter((item) => {
+        if (state.theme !== 'All' && item.theme !== state.theme) return false;
+        if (!q) return true;
+        const haystack = [
+          `vol ${item.vol}`,
+          `volume ${item.vol}`,
+          item.title,
+          item.desc,
+          item.sources,
+          item.notes,
+          item.theme,
+          item.date,
+        ].join(' ').toLowerCase();
+        return haystack.includes(q);
+      });
+
+      list.sort((a, b) => {
+        switch (state.sort) {
+          case 'vol-desc': return b.vol - a.vol;
+          case 'runtime-desc': return b.runtime - a.runtime || a.vol - b.vol;
+          case 'runtime-asc': return a.runtime - b.runtime || a.vol - b.vol;
+          case 'vol-asc':
+          default: return a.vol - b.vol;
+        }
+      });
+
+      return list;
+    }
+
+    function renderThemePills() {
+      themeFilterBar.innerHTML = THEME_ORDER.map((t) => {
+        const isActive = state.theme === t.name;
+        const activeClasses = isActive
+          ? 'bg-amberGold text-obsidian border-amberGold shadow-sm'
+          : 'bg-obsidian text-gray-300 border-borderDark hover:border-gray-500 hover:text-white';
+        const countClasses = isActive
+          ? 'bg-obsidian/20 text-obsidian'
+          : 'bg-charcoal text-gray-400';
+
+        return `
+          <button
+            data-theme="${escapeHtml(t.name)}"
+            class="theme-pill shrink-0 inline-flex items-center gap-2 px-3 py-1.5 rounded-full border text-xs font-semibold transition cursor-pointer ${activeClasses}"
+          >
+            <span>${escapeHtml(t.name)}</span>
+            <span class="px-1.5 py-0.5 rounded-full text-[10px] font-bold ${countClasses}">${t.count}</span>
+          </button>
+        `;
+      }).join('');
+
+      themeFilterBar.querySelectorAll('.theme-pill').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.theme = btn.getAttribute('data-theme');
+          renderThemePills();
+          render();
+        });
+      });
+    }
+
+    function renderSourceTags(sourcesStr, limit = null) {
+      const parts = sourcesStr.split(',').map((s) => s.trim()).filter(Boolean);
+      const shown = limit ? parts.slice(0, limit) : parts;
+      const extra = limit && parts.length > limit ? parts.length - limit : 0;
+
+      let html = shown.map((s) =>
+        `<span class="inline-block px-2 py-0.5 rounded-md bg-obsidian border border-borderDark text-[11px] text-gray-400 font-medium">${escapeHtml(s)}</span>`
+      ).join('');
+
+      if (extra > 0) {
+        html += `<span class="inline-block px-2 py-0.5 rounded-md bg-obsidian border border-borderDark text-[11px] text-gray-500 font-medium">+${extra}</span>`;
+      }
+      return html;
+    }
+
+    function render() {
+      const filtered = getFilteredAndSorted();
+
+      // Update Result Counter
+      resultCounter.innerHTML = `Showing <span class="font-semibold text-white">${filtered.length}</span> of <span class="font-semibold text-white">71</span> volumes`;
+      const hasFilters = state.search.trim() !== '' || state.theme !== 'All';
+      resetFiltersBtn.classList.toggle('hidden', !hasFilters);
+      clearSearchBtn.classList.toggle('hidden', state.search === '');
+
+      // Update Table Header Sort Indicators
+      document.querySelectorAll('th[data-sort]').forEach((th) => {
+        const indicator = th.querySelector('.sort-indicator');
+        const col = th.getAttribute('data-sort');
+        if (col === 'vol' && state.sort === 'vol-asc') indicator.textContent = '▲';
+        else if (col === 'vol' && state.sort === 'vol-desc') indicator.textContent = '▼';
+        else if (col === 'runtime' && state.sort === 'runtime-asc') indicator.textContent = '▲';
+        else if (col === 'runtime' && state.sort === 'runtime-desc') indicator.textContent = '▼';
+        else indicator.textContent = '';
+      });
+
+      if (filtered.length === 0) {
+        cardGridView.classList.add('hidden');
+        tableViewContainer.classList.add('hidden');
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+
+      if (state.view === 'grid') {
+        cardGridView.classList.remove('hidden');
+        tableViewContainer.classList.add('hidden');
+        renderGrid(filtered);
+      } else {
+        cardGridView.classList.add('hidden');
+        tableViewContainer.classList.remove('hidden');
+        renderTable(filtered);
+      }
+    }
+
+    function renderGrid(list) {
+      cardGridView.innerHTML = list.map((item) => {
+        const themeStyle = THEME_STYLES[item.theme] || 'bg-gray-500/10 text-gray-300 border-gray-500/30';
+        return `
+          <article
+            onclick="openModal(${item.vol})"
+            class="vault-card bg-charcoal border border-borderDark rounded-2xl p-5 flex flex-col justify-between cursor-pointer group"
+          >
+            <div>
+              <!-- Top Badges: Vol # + Theme -->
+              <div class="flex items-start justify-between gap-2 mb-3">
+                <span class="font-display text-xs font-bold tracking-wider uppercase px-2.5 py-1 rounded-md bg-amberGold/15 text-amberGold border border-amberGold/30 shrink-0">
+                  VOL ${formatVolNum(item.vol)}
+                </span>
+                <span class="text-[11px] font-semibold px-2.5 py-1 rounded-full border text-right leading-tight ${themeStyle}">
+                  ${escapeHtml(item.theme)}
+                </span>
+              </div>
+
+              <!-- Title -->
+              <h2 class="font-display text-lg font-bold text-white group-hover:text-amberGold transition mb-2">
+                ${escapeHtml(item.title)}
+              </h2>
+
+              <!-- Runtime & Air Date -->
+              <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-gray-400 mb-3">
+                <span class="inline-flex items-center gap-1 font-semibold text-gray-200 bg-obsidian border border-borderDark px-2 py-0.5 rounded-md">
+                  <svg class="w-3.5 h-3.5 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                  </svg>
+                  ${item.runtime}m
+                </span>
+                <span class="inline-flex items-center gap-1">
+                  <svg class="w-3.5 h-3.5 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                  </svg>
+                  ${escapeHtml(item.date)}
+                </span>
+              </div>
+
+              <!-- Featured Sketches / Description -->
+              <p class="text-sm text-gray-200 leading-relaxed mb-4">
+                ${escapeHtml(item.desc)}
+              </p>
+            </div>
+
+            <!-- Footer: Sources & Optional Notes -->
+            <div class="pt-3 border-t border-borderDark/70 space-y-2">
+              <div class="flex flex-wrap gap-1.5">
+                ${renderSourceTags(item.sources, 3)}
+              </div>
+              ${item.notes ? `
+                <div class="flex items-start gap-1.5 text-[11px] text-amber-300/80 leading-snug" title="${escapeHtml(item.notes)}">
+                  <svg class="w-3.5 h-3.5 shrink-0 mt-0.5 text-amberGold/80" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                  </svg>
+                  <span class="line-clamp-1">${escapeHtml(item.notes)}</span>
+                </div>
+              ` : ''}
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function renderTable(list) {
+      tableBody.innerHTML = list.map((item) => {
+        const themeStyle = THEME_STYLES[item.theme] || 'bg-gray-500/10 text-gray-300 border-gray-500/30';
+        return `
+          <tr
+            onclick="openModal(${item.vol})"
+            class="hover:bg-[#1a202c]/80 transition cursor-pointer"
+          >
+            <td class="py-3 px-4 font-display font-bold text-amberGold whitespace-nowrap">VOL ${formatVolNum(item.vol)}</td>
+            <td class="py-3 px-4 font-medium text-white whitespace-nowrap">${escapeHtml(item.title)}</td>
+            <td class="py-3 px-4 text-gray-200 whitespace-nowrap font-medium">${item.runtime}m</td>
+            <td class="py-3 px-4 text-gray-400 whitespace-nowrap text-xs">${escapeHtml(item.date)}</td>
+            <td class="py-3 px-4 whitespace-nowrap">
+              <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full border ${themeStyle}">
+                ${escapeHtml(item.theme)}
+              </span>
+            </td>
+            <td class="py-3 px-4 text-gray-200 text-xs leading-relaxed">${escapeHtml(item.desc)}</td>
+            <td class="py-3 px-4 text-gray-400 text-xs whitespace-nowrap">${escapeHtml(item.sources)}</td>
+            <td class="py-3 px-4 text-amber-300/80 text-xs">${item.notes ? escapeHtml(item.notes) : '<span class="text-gray-600">—</span>'}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    // Modal Functions
+    function openModal(volNum) {
+      const item = VOLUMES.find((v) => v.vol === volNum);
+      if (!item) return;
+      state.activeVol = volNum;
+
+      modalVolBadge.textContent = `VOL ${formatVolNum(item.vol)}`;
+      modalTitle.textContent = item.title;
+      modalRuntime.textContent = `${item.runtime} min`;
+      modalDate.textContent = item.date;
+      modalDesc.textContent = item.desc;
+
+      const themeStyle = THEME_STYLES[item.theme] || 'bg-gray-500/10 text-gray-300 border-gray-500/30';
+      modalThemeBadge.className = `text-xs font-semibold px-2.5 py-1 rounded-full border ${themeStyle}`;
+      modalThemeBadge.textContent = item.theme;
+
+      modalSources.innerHTML = renderSourceTags(item.sources);
+
+      if (item.notes) {
+        modalNotesSection.classList.remove('hidden');
+        modalNotes.textContent = item.notes;
+      } else {
+        modalNotesSection.classList.add('hidden');
+      }
+
+      prevVolBtn.disabled = volNum <= 1;
+      nextVolBtn.disabled = volNum >= 71;
+
+      detailModal.classList.remove('hidden');
+      document.body.classList.add('overflow-hidden');
+    }
+
+    function closeModal() {
+      detailModal.classList.add('hidden');
+      document.body.classList.remove('overflow-hidden');
+      state.activeVol = null;
+    }
+
+    function resetFilters() {
+      state.search = '';
+      state.theme = 'All';
+      searchInput.value = '';
+      renderThemePills();
+      render();
+    }
+
+    // Event Listeners
+    searchInput.addEventListener('input', (e) => {
+      state.search = e.target.value;
+      render();
+    });
+
+    clearSearchBtn.addEventListener('click', () => {
+      state.search = '';
+      searchInput.value = '';
+      searchInput.focus();
+      render();
+    });
+
+    sortSelect.addEventListener('change', (e) => {
+      state.sort = e.target.value;
+      render();
+    });
+
+    gridViewBtn.addEventListener('click', () => {
+      state.view = 'grid';
+      gridViewBtn.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition bg-amberGold text-obsidian';
+      tableViewBtn.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition text-gray-400 hover:text-white';
+      gridViewBtn.setAttribute('aria-pressed', 'true');
+      tableViewBtn.setAttribute('aria-pressed', 'false');
+      render();
+    });
+
+    tableViewBtn.addEventListener('click', () => {
+      state.view = 'table';
+      tableViewBtn.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition bg-amberGold text-obsidian';
+      gridViewBtn.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition text-gray-400 hover:text-white';
+      tableViewBtn.setAttribute('aria-pressed', 'true');
+      gridViewBtn.setAttribute('aria-pressed', 'false');
+      render();
+    });
+
+    resetFiltersBtn.addEventListener('click', resetFilters);
+
+    // Table column click sorting
+    document.querySelectorAll('th[data-sort]').forEach((th) => {
+      th.addEventListener('click', () => {
+        const col = th.getAttribute('data-sort');
+        if (col === 'vol') {
+          state.sort = state.sort === 'vol-asc' ? 'vol-desc' : 'vol-asc';
+        } else if (col === 'runtime') {
+          state.sort = state.sort === 'runtime-desc' ? 'runtime-asc' : 'runtime-desc';
+        }
+        sortSelect.value = state.sort;
+        render();
+      });
+    });
+
+    // Modal controls
+    closeModalBtn.addEventListener('click', closeModal);
+    detailModal.addEventListener('click', (e) => {
+      if (e.target === detailModal) closeModal();
+    });
+    prevVolBtn.addEventListener('click', () => {
+      if (state.activeVol > 1) openModal(state.activeVol - 1);
+    });
+    nextVolBtn.addEventListener('click', () => {
+      if (state.activeVol < 71) openModal(state.activeVol + 1);
+    });
+
+    // Keyboard navigation for modal
+    document.addEventListener('keydown', (e) => {
+      if (state.activeVol === null) return;
+      if (e.key === 'Escape') closeModal();
+      else if (e.key === 'ArrowLeft' && state.activeVol > 1) openModal(state.activeVol - 1);
+      else if (e.key === 'ArrowRight' && state.activeVol < 71) openModal(state.activeVol + 1);
+    });
+
+    // Initial Render
+    renderThemePills();
+    render();
+  </script>
+</body>
+</html>
