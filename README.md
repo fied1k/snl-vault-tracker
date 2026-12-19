@@ -1,6 +1,6 @@
 # SNL Vault Complete 71-Volume Directory
 
-**[Browse the Live Searchable Directory →](https://fied1k.github.io/snl-vault-tracker/)**
+**[SNL Vault Episode Guide and Live Streams →](https://fied1k.github.io/snl-vault-tracker/)**
 
 A complete, 100% documented reference catalog of all **71 numbered volumes** broadcast on the **SNL Vault** 24/7 FAST streaming channel—compiled from live EPG feeds and streaming TV guides.
 
