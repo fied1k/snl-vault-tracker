@@ -1,3 +1,4 @@
+<img src="silouettes.jpg" alt="Screenshot" width="600">
 # SNL Vault Complete 71-Volume Directory
 
 **[SNL Vault Episode Guide and Live Streams →](https://fied1k.github.io/snl-vault-tracker/)**
