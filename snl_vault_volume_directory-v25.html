@@ -1,0 +1,1393 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SNL Vault Volume Directory (Volumes 1–71)</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Space Grotesk -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['"Space Grotesk"', 'sans-serif'],
+          },
+          colors: {
+            obsidian: '#0b0d12',
+            charcoal: '#141821',
+            borderDark: '#232a38',
+            amberGold: '#f5c518',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #0b0d12;
+      color: #f3f4f6;
+      background-image:
+        radial-gradient(circle at 15% 0%, rgba(245, 197, 24, 0.08), transparent 38%),
+        radial-gradient(circle at 85% 5%, rgba(6, 182, 212, 0.06), transparent 35%);
+      background-attachment: fixed;
+    }
+
+    /* Subtle scrollbar styling for horizontal pill strip and table */
+    .custom-scrollbar::-webkit-scrollbar {
+      height: 6px;
+      width: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: #0b0d12;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #232a38;
+      border-radius: 9999px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+      background: #374151;
+    }
+
+    /* Card hover glow */
+    .vault-card {
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .vault-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(245, 197, 24, 0.45);
+      box-shadow: 0 10px 28px -10px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(245, 197, 24, 0.15);
+    }
+
+    /* Modal animation */
+    @keyframes modalFadeIn {
+      from { opacity: 0; transform: scale(0.97) translateY(8px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .modal-animate {
+      animation: modalFadeIn 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen font-sans antialiased selection:bg-amberGold/30 selection:text-amber-100">
+
+  <!-- Main Container -->
+  <div class="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+    <!-- Header & Hero Stats -->
+    <header class="mb-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+        <div>
+          <div class="flex flex-wrap items-center gap-3 mb-2">
+            <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-amberGold/10 border border-amberGold/30 text-amberGold text-xs font-semibold tracking-wider uppercase">
+              <span class="w-1.5 h-1.5 rounded-full bg-amberGold animate-pulse"></span>
+              Studio 8H Broadcast Guide
+            </div>
+            <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-[#1a202c] border border-borderDark text-gray-300 text-xs font-semibold tracking-wide">
+              Volumes 1–71
+            </span>
+          </div>
+          <h1 class="font-display text-4xl sm:text-5xl font-bold tracking-tight text-white">
+            SNL <span class="text-amberGold">Vault</span>
+          </h1>
+          <p class="text-gray-400 text-sm sm:text-base mt-1.5">
+            Complete 71-Volume Streaming Channel Directory
+          </p>
+        </div>
+
+      </div>
+
+      <!-- Large Featured Now Playing + Watch Live Element -->
+      <section id="nowPlayingCard" class="bg-charcoal border border-emerald-500/35 rounded-2xl p-5 sm:p-6 shadow-xl mt-6 flex flex-col justify-between">
+        <!-- Top Row: Live Status + Metadata -->
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+          <div class="flex flex-wrap items-center gap-2.5">
+            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-500/15 border border-red-500/40 text-red-400 text-xs font-bold uppercase tracking-wider">
+              <span class="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span>
+              Now Playing Live
+            </span>
+            <span id="nowPlayingVolBadge" class="font-display text-xs font-bold tracking-wider uppercase px-2.5 py-1 rounded-md bg-amberGold text-obsidian">
+              VOL 11
+            </span>
+            <span id="nowPlayingThemeBadge" class="text-xs font-semibold px-2.5 py-1 rounded-full border bg-indigo-500/10 text-indigo-300 border-indigo-500/30">
+              Mixed-Era Sketches
+            </span>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <div id="nowPlayingMeta" class="text-xs sm:text-sm font-medium text-emerald-300">
+              58m · On Now
+            </div>
+            <button type="button" id="toggleResyncBtn" onclick="toggleResyncPanel()"
+                    class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-obsidian/80 border border-borderDark text-[11px] font-medium text-gray-300 hover:border-amberGold hover:text-amberGold transition cursor-pointer"
+                    title="Manually adjust if the stream has drifted">
+              <span>Wrong episode? Re-sync</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Inline Manual Re-Sync & External Guide Check Panel -->
+        <div id="resyncPanel" class="hidden mb-4 p-3.5 rounded-xl bg-obsidian/90 border border-amberGold/30 text-xs">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+            <span class="font-semibold text-amberGold">Re-Sync Live Rotation</span>
+            <button type="button" onclick="resetAnchorToDefault()"
+                    class="text-[11px] text-gray-400 hover:text-white underline cursor-pointer">
+              Reset to default anchor (Vol. 55)
+            </button>
+          </div>
+          <div class="flex flex-wrap items-end gap-2.5">
+            <label class="flex flex-col gap-1">
+              <span class="text-[10px] uppercase tracking-wider text-gray-400">Volume on screen now</span>
+              <select id="resyncVolSelect"
+                      class="bg-charcoal border border-borderDark rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-amberGold">
+              </select>
+            </label>
+            <label class="flex flex-col gap-1">
+              <span class="text-[10px] uppercase tracking-wider text-gray-400">Started at (your local time)</span>
+              <input id="resyncTimeInput" type="time"
+                     class="bg-charcoal border border-borderDark rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-amberGold" />
+            </label>
+            <button type="button" onclick="applyManualResync()"
+                    class="px-3 py-1.5 rounded-lg bg-amberGold text-obsidian font-bold hover:bg-amber-400 transition cursor-pointer">
+              Save &amp; Sync
+            </button>
+            <button type="button" onclick="toggleResyncPanel()"
+                    class="px-2.5 py-1.5 rounded-lg border border-borderDark text-gray-300 hover:text-white transition cursor-pointer">
+              Cancel
+            </button>
+          </div>
+          <div id="resyncSavedNotice" class="hidden mt-2 text-[11px] text-emerald-400">
+            Saved to your browser — rotation is now synced to your local anchor.
+          </div>
+          <!-- External Guide Verification Links (#2) -->
+          <div class="mt-3 pt-2.5 border-t border-borderDark/70 flex flex-wrap items-center gap-2 text-[11px]">
+            <span class="text-gray-400">Double-check live guide:</span>
+            <a href="https://play.xumo.com/networks/snl-vault/99951236" target="_blank" rel="noopener noreferrer"
+               class="text-cyan-300 hover:text-amberGold underline">Xumo Play</a>
+            <span class="text-gray-600">·</span>
+            <a href="https://watch.plex.tv/live-tv/channel/snl-vault" target="_blank" rel="noopener noreferrer"
+               class="text-cyan-300 hover:text-amberGold underline">Plex</a>
+            <span class="text-gray-600">·</span>
+            <a href="https://watch.sling.com/1/channel/6dc29d6b54a24e3594a68443f7285092/browse" target="_blank" rel="noopener noreferrer"
+               class="text-cyan-300 hover:text-amberGold underline">Sling Channel</a>
+            <span class="text-gray-600">·</span>
+            <a href="https://streamtv.directv.com/" target="_blank" rel="noopener noreferrer"
+               class="text-cyan-300 hover:text-amberGold underline">DIRECTV Guide</a>
+          </div>
+        </div>
+
+        <!-- Episode Title & Full Description -->
+        <button id="nowPlayingBtn" type="button" onclick="openModal(state.liveVol || getLiveVolumeNow().vol)" class="text-left w-full group cursor-pointer mb-5">
+          <h2 id="nowPlayingTitle" class="font-display text-2xl sm:text-3xl font-bold text-white group-hover:text-amberGold transition mb-2">
+            SNL Vault: Volume 11
+          </h2>
+          <p id="nowPlayingDesc" class="text-base sm:text-lg text-gray-200 leading-relaxed">
+            Chad, Chantix, Swiffer Sleepers and more
+          </p>
+        </button>
+
+        <!-- Watch Live Buttons Row (Below Now Playing) -->
+        <div class="pt-4 border-t border-borderDark/80">
+          <div class="flex flex-wrap items-start justify-between gap-2 mb-3">
+            <div>
+              <div class="text-[11px] uppercase tracking-wider text-gray-400 font-semibold">
+                Watch Live On Free Streaming Services · No Sign-Up Required
+              </div>
+              <p class="text-xs text-gray-300 mt-1">
+                Official, legal free-TV apps—just normal commercial breaks like regular TV. No sketchy pop-ups, no fake download buttons, and no account needed.
+              </p>
+            </div>
+            <div class="inline-flex items-center bg-obsidian border border-borderDark rounded-lg p-0.5 text-[11px] shrink-0">
+              <button type="button" id="openModePopupBtn" onclick="setStreamOpenMode('popup')"
+                      class="px-2.5 py-1 rounded-md font-semibold transition bg-amberGold text-obsidian cursor-pointer">
+                Popup Player
+              </button>
+              <button type="button" id="openModeTabBtn" onclick="setStreamOpenMode('tab')"
+                      class="px-2.5 py-1 rounded-md font-semibold transition text-gray-400 hover:text-white cursor-pointer">
+                New Tab
+              </button>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+            <a href="https://watch.sling.com/1/channel/6dc29d6b54a24e3594a68443f7285092/browse" target="_blank" rel="noopener noreferrer"
+               aria-label="Watch live on Sling Freestream"
+               onclick="return handleStreamClick(event, this.href, 'SNL_Vault_Sling')"
+               class="inline-flex items-center justify-center gap-2.5 px-4 py-2.5 h-12 rounded-xl bg-obsidian border border-borderDark hover:border-[#14ABE0] hover:bg-[#14ABE0]/5 transition group">
+              <img src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4KPCEtLSBHZW5lcmF0b3I6IEFkb2JlIElsbHVzdHJhdG9yIDIzLjAuMSwgU1ZHIEV4cG9ydCBQbHVnLUluIC4gU1ZHIFZlcnNpb246IDYuMDAgQnVpbGQgMCkgIC0tPgo8c3ZnIHZlcnNpb249IjEuMSIgaWQ9IkxheWVyXzEiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgeG1sbnM6eGxpbms9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGxpbmsiIHg9IjBweCIgeT0iMHB4IgoJIHZpZXdCb3g9IjAgMCAxMDIzLjQgNTUzLjUiIHN0eWxlPSJlbmFibGUtYmFja2dyb3VuZDpuZXcgMCAwIDEwMjMuNCA1NTMuNTsiIHhtbDpzcGFjZT0icHJlc2VydmUiPgo8c3R5bGUgdHlwZT0idGV4dC9jc3MiPgoJLnN0MHtmaWxsOiMxNEFCRTA7fQoJLnN0MXtmaWxsOiNGQUE3MUI7fQo8L3N0eWxlPgo8cGF0aCBjbGFzcz0ic3QwIiBkPSJNMjU3LjEsOTAuM3YzNTAuMWMwLDIuNCwxLjksNC4zLDQuMyw0LjNoNTkuMWMyLjQsMCw0LjMtMS45LDQuMy00LjNWOTAuM2MwLTIuNC0xLjktNC4zLTQuMy00LjNoLTU5LjEKCUMyNTksODYsMjU3LjEsODcuOSwyNTcuMSw5MC4zeiBNNzIuMiwyNTcuOWMwLTExLjQsMTYtMTkuNiw0MC41LTE5LjZjMjcuOSwwLDU0LjIsOS45LDcwLjUsMjMuOWMzLDIuNiw3LjcsMS44LDkuNy0xLjdsMTkuOS0zOS43CgljMS41LTIuNywwLjgtNi4xLTEuNi03LjljLTI0LjYtMTguNS01Ny44LTMxLjgtOTktMzEuOGMtNjcuNiwwLTEwNS41LDM3LjgtMTA1LjUsODFjMCwxMDAuNywxNTIuOSw2NS45LDE1Mi45LDExMC4yCgljMCwxMi4xLTEzLjgsMjIuNC00My4xLDIyLjRjLTI5LjEsMC02My41LTExLjUtODMuNS0yNy40Yy0zLTIuNC03LjQtMS42LTkuNCwxLjdMMC45LDQwNi43Yy0xLjYsMi42LTEuMSw1LjksMS4yLDcuOQoJYzI3LjMsMjIuOSw2OC41LDM2LjUsMTExLjEsMzYuNWM3MS40LDAsMTExLjMtMzUuMiwxMTEuMy04Mi41QzIyNC42LDI2Nyw3Mi4yLDI5OC40LDcyLjIsMjU3Ljl6IE0zNzEuNywxODUuM3YyNTQuOQoJYzAsMi40LDEuOSw0LjMsNC4zLDQuM2g1OS4xYzIuNCwwLDQuMy0xLjksNC4zLTQuM1YxODUuM2MwLTIuNC0xLjktNC4zLTQuMy00LjNIMzc2QzM3My43LDE4MS4xLDM3MS43LDE4MywzNzEuNywxODUuM3oKCSBNNjU5LjcsNDQwLjJjMCwyLjQsMS45LDQuMyw0LjMsNC4zaDU5LjFjMi40LDAsNC4zLTEuOSw0LjMtNC4zVjI3My40YzAtNTAuMS0zNi42LTkyLjgtOTMuMS05Mi44Yy00Mi4xLDAtNzAuNSwyMS4yLTgwLjcsNDB2LTM1LjMKCWMwLTIuNC0xLjktNC4zLTQuMy00LjNoLTU5LjFjLTIuNCwwLTQuMywxLjktNC4zLDQuM3YyNTQuOWMwLDIuNCwxLjksNC4zLDQuMyw0LjNoNTkuMWMyLjQsMCw0LjMtMS45LDQuMy00LjNWMzAwLjMKCWMwLTMxLjIsMjIuOS01OS4zLDU1LjMtNTkuM2MyNy42LDAsNTAuNywxNC4zLDUwLjcsNTBWNDQwLjJ6IE03NzUuMyw1MTJjLTEuMSwxLjgtMC44LDQuMSwwLjgsNS41YzMxLjIsMjYuNCw2NS4xLDM2LDEwOC4xLDM2CgljNjMuNCwwLDEzOS4xLTI4LjUsMTM5LjEtMTI2LjZWMTkxLjNjMC0yLjQtMS45LTQuMy00LjMtNC4zaC01OS43Yy0yLjQsMC00LjMsMS45LTQuMyw0LjN2MjguOGMtMTYuNy0yNy4yLTQ1LjUtMzkuNC03Ni40LTM5LjQKCWMtNjUsMC0xMTYuNiw1NS4xLTExNi42LDEzOS4zYzAsNzAsNDkuMSwxMzEuMSwxMTYuNiwxMzEuMWMzMS45LDAsNTYuMS0xNC45LDc2LjQtNDAuNXYxOGMwLDUwLjYtMzguNCw2OS42LTcwLjksNjkuNgoJYy0zMC42LDAtNTYuNS04LTc2LjgtMjguMWMtMS45LTEuOS01LjItMS41LTYuNiwwLjhMNzc1LjMsNTEyeiBNODk3LDM4Mi43Yy0zOC40LDAtNjUtMjUuOS02NS03MC4xYzAtNDQuMiwyNi43LTcxLjcsNjUtNzEuNwoJYzM1LjEsMCw1OC4xLDMzLjIsNTguMSw3MS43UzkzMi4yLDM4Mi43LDg5NywzODIuN3ogTTk5NC43LDU1My41aDMuNXYtMTMuM2g0Ljd2LTMuMWgtMTN2My4xaDQuOFY1NTMuNXogTTEwMTcuOCw1NDdsMi01LjJ2MTEuNwoJaDMuNXYtMTYuM2gtNC45bC00LDEwLjJsLTQtMTAuMmgtNC45djE2LjNoMy41di0xMS43bDQuNiwxMS43aDEuNUwxMDE3LjgsNTQ3Ii8+CjxnPgoJPHBhdGggY2xhc3M9InN0MSIgZD0iTTM2NS4zLDc5LjNjMC4yLTIyLjcsMTguOC00MC44LDQxLjUtNDAuNmMyMi43LDAuMiw0MC44LDE4LjgsNDAuNiw0MS41Yy0wLjIsMjIuMS0xOC44LDQwLjgtNDEuNSw0MC42CgkJQzM4My4yLDEyMC42LDM2NS4xLDEwMS41LDM2NS4zLDc5LjN6Ii8+Cgk8cGF0aCBjbGFzcz0ic3QxIiBkPSJNNDkyLjYsMTIzLjVjMjAuNS00LjgsMzUuOS0yMi41LDM2LjItNDMuOWwwLTAuM2MwLjEtMjEuNC0xNC45LTM5LjUtMzUuMy00NC43Yy0yLTAuNS00LjQsMC43LTMuMSwzLjIKCQljOC40LDE0LjgsMTAuNCwzMC41LDEwLjMsNDEuNGMtMC4xLDEwLjgtMi41LDI2LjUtMTEuMiw0MS4xQzQ4OC4yLDEyMi43LDQ5MC41LDEyNCw0OTIuNiwxMjMuNXoiLz4KCTxwYXRoIGNsYXNzPSJzdDEiIGQ9Ik01NjkuOCwxNDAuOWMyOC43LTYuNiw1MC4xLTMxLjQsNTAuNi02MS4zbDAtMC40YzAuMS0yOS45LTIwLjgtNTUuMS00OS4zLTYyLjRjLTIuOS0wLjctNi4yLDEtNC4zLDQuNAoJCWMxMS43LDIwLjYsMTQuNiw0Mi42LDE0LjQsNTcuN2MtMC4yLDE1LjEtMy42LDM3LjEtMTUuNyw1Ny40QzU2My43LDEzOS44LDU2Ni45LDE0MS42LDU2OS44LDE0MC45eiIvPgoJPHBhdGggY2xhc3M9InN0MSIgZD0iTTY1Mi4zLDUuOGMxNC44LDI2LjEsMTguNSw1NCwxOC4zLDczLjFjLTAuMiwxOS4yLTQuNSw0Ni45LTE5LjksNzIuN2MtMi40LDQuMiwxLjcsNy43LDUuMyw2LjkKCQljMzYuMy04LjQsNjMuNS00MSw2NC4xLTc4LjhsMC0wLjVjMC4yLTM3LjgtMjYuMy02OS44LTYyLjQtNzlDNjU0LjItMC43LDY1MCwxLjUsNjUyLjMsNS44eiIvPgo8L2c+Cjwvc3ZnPgo=" alt="Sling Freestream" class="h-7 w-auto object-contain select-none" />
+              <svg class="w-3.5 h-3.5 text-gray-500 group-hover:text-[#14ABE0] shrink-0 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+            </a>
+            <a href="https://play.xumo.com/networks/snl-vault/99951236" target="_blank" rel="noopener noreferrer"
+               aria-label="Watch live on Xumo Play"
+               onclick="return handleStreamClick(event, this.href, 'SNL_Vault_Xumo')"
+               class="inline-flex items-center justify-center gap-2.5 px-4 py-2.5 h-12 rounded-xl bg-obsidian border border-borderDark hover:border-[#05B2B6] hover:bg-[#05B2B6]/5 transition group">
+              <img src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiIHN0YW5kYWxvbmU9Im5vIj8+CjwhRE9DVFlQRSBzdmcgUFVCTElDICItLy9XM0MvL0RURCBTVkcgMS4xLy9FTiIgImh0dHA6Ly93d3cudzMub3JnL0dyYXBoaWNzL1NWRy8xLjEvRFREL3N2ZzExLmR0ZCI+Cjxzdmcgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgdmlld0JveD0iMCAwIDg5MCAyMjAiIHZlcnNpb249IjEuMSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB4bWxuczp4bGluaz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94bGluayIgeG1sOnNwYWNlPSJwcmVzZXJ2ZSIgeG1sbnM6c2VyaWY9Imh0dHA6Ly93d3cuc2VyaWYuY29tLyIgc3R5bGU9ImZpbGw6I0YzRjRGNjtmaWxsLXJ1bGU6ZXZlbm9kZDtjbGlwLXJ1bGU6ZXZlbm9kZDtzdHJva2UtbGluZWpvaW46cm91bmQ7c3Ryb2tlLW1pdGVybGltaXQ6MjsiPgogICAgPGcgdHJhbnNmb3JtPSJtYXRyaXgoMTAsMCwwLDEwLDAsMCkiPgogICAgICAgIDxnIGlkPSJhIj4KICAgICAgICAgICAgPGcgdHJhbnNmb3JtPSJtYXRyaXgoMSwwLDAsMSwtNTAyLjEzMywtNTAyLjQ1MSkiPgogICAgICAgICAgICAgICAgPGcgdHJhbnNmb3JtPSJtYXRyaXgoMSwwLDAsMSwtNDI4Ni45LDE4NjcpIj4KICAgICAgICAgICAgICAgICAgICA8cGF0aCBkPSJNNDg1Ni41NywtMTM1My41MUM0ODU2LjU3LC0xMzUzLjYyIDQ4NTYuNTcsLTEzNTMuNzQgNDg1Ni41NywtMTM1My44NUM0ODU2LjU3LC0xMzU5LjY3IDQ4NjEuMzEsLTEzNjQuNDcgNDg2Ny4xMiwtMTM2NC41NUM0ODcyLjk2LC0xMzY0LjQ4IDQ4NzcuNzIsLTEzNTkuNjYgNDg3Ny43MiwtMTM1My44MkM0ODc3LjcyLC0xMzUzLjcyIDQ4NzcuNzIsLTEzNTMuNjEgNDg3Ny43MiwtMTM1My41MUM0ODc3LjcyLC0xMzUzLjQxIDQ4NzcuNzIsLTEzNTMuMzEgNDg3Ny43MiwtMTM1My4yMUM0ODc3LjcyLC0xMzQ3LjM4IDQ4NzIuOTUsLTEzNDIuNTggNDg2Ny4xMiwtMTM0Mi41NUM0ODYxLjMyLC0xMzQyLjU5IDQ4NTYuNTcsLTEzNDcuMzcgNDg1Ni41NywtMTM1My4xN0M0ODU2LjU3LC0xMzUzLjI5IDQ4NTYuNTcsLTEzNTMuNCA0ODU2LjU3LC0xMzUzLjUxWk00ODYxLjk1LC0xMzUzLjQ3QzQ4NjEuOTUsLTEzNDkuOTIgNDg2NC4yNywtMTM0Ny40OCA0ODY3LjEyLC0xMzQ3LjQ4QzQ4NjkuOTcsLTEzNDcuNDggNDg3Mi4zLC0xMzQ5LjkyIDQ4NzIuMywtMTM1My40N0M0ODcyLjMsLTEzNTcuMDkgNDg2OS45NywtMTM1OS42MiA0ODY3LjEyLC0xMzU5LjYyQzQ4NjQuMjcsLTEzNTkuNjIgNDg2MS45NSwtMTM1Ny4wOSA0ODYxLjk1LC0xMzUzLjQ3TDQ4NjEuOTUsLTEzNTMuNDdaTTQ4MTEuMSwtMTM1MS43Nkw0ODExLjEsLTEzNjQuMDJMNDgwMy41LC0xMzUzLjg0TDQ4MDAuNDUsLTEzNTcuOTNMNDgwNC45OSwtMTM2NC4wMkw0ODE2LjQ4LC0xMzY0LjAyTDQ4MTYuNDgsLTEzNTEuNzZDNDgxNi40OCwtMTM1MC41NyA0ODE2Ljg5LC0xMzQ3LjY0IDQ4MjAuMzksLTEzNDcuNjRDNDgyMC40MywtMTM0Ny42NCA0ODIwLjQ2LC0xMzQ3LjY0IDQ4MjAuNSwtMTM0Ny42NEM0ODIyLjY4LC0xMzQ3LjY0IDQ4MjQuNDcsLTEzNDkuNDMgNDgyNC40NywtMTM1MS42MUM0ODI0LjQ3LC0xMzUxLjY2IDQ4MjQuNDcsLTEzNTEuNzEgNDgyNC40NywtMTM1MS43Nkw0ODI0LjQ3LC0xMzY0LjAyTDQ4MjkuODQsLTEzNjQuMDJMNDgyOS44NCwtMTM2Mi4yNkM0ODMxLjE1LC0xMzYzLjc0IDQ4MzMuMDQsLTEzNjQuNTggNDgzNS4wMiwtMTM2NC41NUM0ODM3LjQ2LC0xMzY0LjYgNDgzOS43OSwtMTM2My40OSA0ODQxLjI5LC0xMzYxLjU3QzQ4NDIuODYsLTEzNjMuNDkgNDg0NS4yMiwtMTM2NC41OSA0ODQ3LjY5LC0xMzY0LjU1QzQ4NTMuMzEsLTEzNjQuNTUgNDg1Ni41NywtMTM2MC44IDQ4NTYuNTcsLTEzNTUuM0w0ODU2LjU3LC0xMzQzLjA0TDQ4NTEuMiwtMTM0My4wNEw0ODUxLjIsLTEzNTUuM0M0ODUxLjIsLTEzNTYuNTIgNDg1MC43OSwtMTM1OS40NiA0ODQ3LjI4LC0xMzU5LjQ2QzQ4NDcuMjUsLTEzNTkuNDYgNDg0Ny4yMiwtMTM1OS40NiA0ODQ3LjE5LC0xMzU5LjQ2QzQ4NDUsLTEzNTkuNDYgNDg0My4yMSwtMTM1Ny42NiA0ODQzLjIxLC0xMzU1LjQ4QzQ4NDMuMjEsLTEzNTUuNDIgNDg0My4yMSwtMTM1NS4zNiA0ODQzLjIxLC0xMzU1LjNMNDg0My4yMSwtMTM0My4wNEw0ODM3Ljc5LC0xMzQzLjA0TDQ4MzcuNzksLTEzNTUuM0M0ODM3Ljc5LC0xMzU2LjUyIDQ4MzcuNDMsLTEzNTkuNDYgNDgzMy44OCwtMTM1OS40NkM0ODMzLjg2LC0xMzU5LjQ2IDQ4MzMuODQsLTEzNTkuNDYgNDgzMy44MiwtMTM1OS40NkM0ODMxLjY0LC0xMzU5LjQ2IDQ4MjkuODQsLTEzNTcuNjYgNDgyOS44NCwtMTM1NS40OUM0ODI5Ljg0LC0xMzU1LjQyIDQ4MjkuODUsLTEzNTUuMzYgNDgyOS44NSwtMTM1NS4zTDQ4MjkuODUsLTEzNDMuMDRMNDgyNC43MiwtMTM0My4wNEw0ODI0LjcyLC0xMzQ0Ljk1QzQ4MjMuMzgsLTEzNDMuNCA0ODIxLjQyLC0xMzQyLjUyIDQ4MTkuMzgsLTEzNDIuNTVDNDgxNC40LC0xMzQyLjU1IDQ4MTEuMSwtMTM0Ni4yNiA0ODExLjEsLTEzNTEuNzZMNDgxMS4xLC0xMzUxLjc2Wk00ODA1LjQ4LC0xMzQzLjAzTDQ4MDAuNDUsLTEzNDkuNzZMNDgwMy41LC0xMzUzLjg0TDQ4MTEuNTUsLTEzNDMuMDNMNDgwNS40OCwtMTM0My4wM1oiIHN0eWxlPSJmaWxsLXJ1bGU6bm9uemVybzsiLz4KICAgICAgICAgICAgICAgIDwvZz4KICAgICAgICAgICAgICAgIDxnIHRyYW5zZm9ybT0ibWF0cml4KDEsMCwwLDEsLTkuNjM2LC0xMS40NTcpIj4KICAgICAgICAgICAgICAgICAgICA8cGF0aCBkPSJNNTIzLjE4NSw1MjAuNTNMNTE4LjY0NCw1MTQuNDM4TDUxMi41MzIsNTE0LjQzOEw1MjAuMTM5LDUyNC42MThMNTI2LjIzMSw1MjQuNjE4TDUyMy4xODUsNTIwLjUzWiIgc3R5bGU9ImZpbGw6cmdiKDE4Nyw0NiwxMTgpO2ZpbGwtcnVsZTpub256ZXJvOyIvPgogICAgICAgICAgICAgICAgPC9nPgogICAgICAgICAgICAgICAgPGcgdHJhbnNmb3JtPSJtYXRyaXgoMSwwLDAsMSwwLC0yMzEuNjg1KSI+CiAgICAgICAgICAgICAgICAgICAgPHBhdGggZD0iTTUxNi42LDc0NC44NDVMNTEwLjUsNzQ0Ljg0NUw1MDIuNDQ4LDc1NS42NTFMNTA4LjUxOSw3NTUuNjUxTDUxMy41NDcsNzQ4LjkyMkw1MTYuNTkzLDc0NC44NDVMNTE2LjYsNzQ0Ljg0NVoiIHN0eWxlPSJmaWxsOnJnYig1LDE3OCwxODIpO2ZpbGwtcnVsZTpub256ZXJvOyIvPgogICAgICAgICAgICAgICAgPC9nPgogICAgICAgICAgICA8L2c+CiAgICAgICAgPC9nPgogICAgPC9nPgo8L3N2Zz4K" alt="Xumo Play" class="h-5 w-auto object-contain select-none" />
+              <svg class="w-3.5 h-3.5 text-gray-500 group-hover:text-[#05B2B6] shrink-0 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+            </a>
+            <a href="https://watch.plex.tv/live-tv/channel/snl-vault" target="_blank" rel="noopener noreferrer"
+               aria-label="Watch live on Plex"
+               onclick="return handleStreamClick(event, this.href, 'SNL_Vault_Plex')"
+               class="inline-flex items-center justify-center gap-2.5 px-4 py-2.5 h-12 rounded-xl bg-obsidian border border-borderDark hover:border-[#EBAF00] hover:bg-[#EBAF00]/5 transition group">
+              <img src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiIHN0YW5kYWxvbmU9Im5vIj8+CjwhLS0gR2VuZXJhdG9yOiBBZG9iZSBJbGx1c3RyYXRvciAyNi4yLjEsIFNWRyBFeHBvcnQgUGx1Zy1JbiAuIFNWRyBWZXJzaW9uOiA2LjAwIEJ1aWxkIDApICAtLT4KCjxzdmcKICAgeG1sbnM6ZGM9Imh0dHA6Ly9wdXJsLm9yZy9kYy9lbGVtZW50cy8xLjEvIgogICB4bWxuczpjYz0iaHR0cDovL2NyZWF0aXZlY29tbW9ucy5vcmcvbnMjIgogICB4bWxuczpyZGY9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkvMDIvMjItcmRmLXN5bnRheC1ucyMiCiAgIHhtbG5zOnN2Zz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciCiAgIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIKICAgeG1sbnM6c29kaXBvZGk9Imh0dHA6Ly9zb2RpcG9kaS5zb3VyY2Vmb3JnZS5uZXQvRFREL3NvZGlwb2RpLTAuZHRkIgogICB4bWxuczppbmtzY2FwZT0iaHR0cDovL3d3dy5pbmtzY2FwZS5vcmcvbmFtZXNwYWNlcy9pbmtzY2FwZSIKICAgdmVyc2lvbj0iMS4xIgogICBpZD0icGxleC1sb2dvIgogICB4PSIwcHgiCiAgIHk9IjBweCIKICAgdmlld0JveD0iMCAwIDEwMDAgNDYwLjg5NzI3IgogICB4bWw6c3BhY2U9InByZXNlcnZlIgogICBzb2RpcG9kaTpkb2NuYW1lPSJwbGV4LWxvZ28uc3ZnIgogICB3aWR0aD0iMTAwMCIKICAgaGVpZ2h0PSI0NjAuODk3MjUiCiAgIGlua3NjYXBlOnZlcnNpb249IjAuOTIuNCAoNWRhNjg5YzMxMywgMjAxOS0wMS0xNCkiPjxtZXRhZGF0YQogICBpZD0ibWV0YWRhdGEyNSI+PHJkZjpSREY+PGNjOldvcmsKICAgICAgIHJkZjphYm91dD0iIj48ZGM6Zm9ybWF0PmltYWdlL3N2Zyt4bWw8L2RjOmZvcm1hdD48ZGM6dHlwZQogICAgICAgICByZGY6cmVzb3VyY2U9Imh0dHA6Ly9wdXJsLm9yZy9kYy9kY21pdHlwZS9TdGlsbEltYWdlIiAvPjxkYzp0aXRsZT48L2RjOnRpdGxlPjwvY2M6V29yaz48L3JkZjpSREY+PC9tZXRhZGF0YT48ZGVmcwogICBpZD0iZGVmczIzIj4KCQoJCgoJCQoJCQoJCQoJCQoJCQoJPC9kZWZzPjxzb2RpcG9kaTpuYW1lZHZpZXcKICAgcGFnZWNvbG9yPSIjZmZmZmZmIgogICBib3JkZXJjb2xvcj0iIzExMTExMSIKICAgYm9yZGVyb3BhY2l0eT0iMSIKICAgb2JqZWN0dG9sZXJhbmNlPSIxMCIKICAgZ3JpZHRvbGVyYW5jZT0iMTAiCiAgIGd1aWRldG9sZXJhbmNlPSIxMCIKICAgaW5rc2NhcGU6cGFnZW9wYWNpdHk9IjAiCiAgIGlua3NjYXBlOnBhZ2VzaGFkb3c9IjIiCiAgIGlua3NjYXBlOndpbmRvdy13aWR0aD0iMTkyMCIKICAgaW5rc2NhcGU6d2luZG93LWhlaWdodD0iMTAxNyIKICAgaWQ9Im5hbWVkdmlldzIxIgogICBzaG93Z3JpZD0iZmFsc2UiCiAgIGZpdC1tYXJnaW4tdG9wPSIwIgogICBmaXQtbWFyZ2luLWxlZnQ9IjAiCiAgIGZpdC1tYXJnaW4tcmlnaHQ9IjAiCiAgIGZpdC1tYXJnaW4tYm90dG9tPSIwIgogICBpbmtzY2FwZTp6b29tPSIwLjI3OTU2MDgxIgogICBpbmtzY2FwZTpjeD0iNzgzLjA2OTEyIgogICBpbmtzY2FwZTpjeT0iLTEzMi44NTcwMSIKICAgaW5rc2NhcGU6d2luZG93LXg9IjE5MTIiCiAgIGlua3NjYXBlOndpbmRvdy15PSItOCIKICAgaW5rc2NhcGU6d2luZG93LW1heGltaXplZD0iMSIKICAgaW5rc2NhcGU6Y3VycmVudC1sYXllcj0icGxleC1sb2dvIiAvPgo8c3R5bGUKICAgdHlwZT0idGV4dC9jc3MiCiAgIGlkPSJzdHlsZTIiPgoJLnN0MHtmaWxsOiNGRkZGRkY7fQoJLnN0MXtmaWxsOiNFQkFGMDA7fQo8L3N0eWxlPgo8cGF0aAogICBjbGFzcz0ic3QwIgogICBkPSJtIDE2NC4xODkxOSw4Mi40MzI0MyBjIC0zOS44NjQ4NywwIC02NS41NDA1NDMsMTEuNDg2NDggLTg3LjE2MjE2MywzOC41MTM1MSBWIDkxLjIxNjIxIEggMCB2IDM2Ni4yMTYyMSBjIDAsMCAxLjM1MTM1MTQsMC42NzU2NyA1LjQwNTQwNTMsMS4zNTEzNSA1LjQwNTQwNTcsMS4zNTEzNSAzMy43ODM3ODI3LDcuNDMyNDMgNTQuNzI5NzI4NywtMTAuMTM1MTQgMTguMjQzMjQ0LC0xNS41NDA1NCAyMi4yOTcyOTUsLTMzLjc4Mzc4IDIyLjI5NzI5NSwtNTQuMDU0MDUgdiAtNTIuNzAyNyBjIDIyLjI5NzMwMSwyMy42NDg2NCA0Ny4yOTczMDEsMzMuNzgzNzggODIuNDMyNDMxLDMzLjc4Mzc4IDc1LjY3NTY3LDAgMTMzLjc4Mzc4LC02MS40ODY0OCAxMzMuNzgzNzgsLTE0My4yNDMyMyAwLC04OC41MTM1MiAtNTYuMDgxMDgsLTE1MCAtMTM0LjQ1OTQ1LC0xNTAgeiBtIC0xNC44NjQ4NywyMjMuNjQ4NjQgYyAtNDIuNTY3NTYsMCAtNzYuMzUxMzUxLC0zNS4xMzUxMyAtNzYuMzUxMzUxLC03Ny43MDI3IDAsLTQxLjg5MTg5IDM5Ljg2NDg3MSwtNzUuNjc1NjcgNzYuMzUxMzUxLC03NS42NzU2NyA0My4yNDMyNCwwIDc2LjM1MTM1LDMzLjEwODEgNzYuMzUxMzUsNzYuMzUxMzUgMCw0My4yNDMyNCAtMzMuNzgzNzgsNzcuMDI3MDIgLTc2LjM1MTM1LDc3LjAyNzAyIHoiCiAgIGlkPSJwYXRoNCIKICAgaW5rc2NhcGU6Y29ubmVjdG9yLWN1cnZhdHVyZT0iMCIKICAgc3R5bGU9ImZpbGw6I0YzRjRGNjtzdHJva2Utd2lkdGg6Ni43NTY3NTY3OCIgLz48cGF0aAogICBjbGFzcz0ic3QwIgogICBkPSJtIDQwOC4xMDgxLDIyMy42NDg2NCBjIDAsMzEuNzU2NzYgMy4zNzgzOCw3MC4yNzAyNyAzNC40NTk0NiwxMTIuMTYyMTYgMC42NzU2NywwLjY3NTY3IDIuMDI3MDIsMi43MDI3IDIuMDI3MDIsMi43MDI3IC0xMi44Mzc4MywyMS42MjE2MiAtMjguMzc4MzcsMzYuNDg2NDggLTQ5LjMyNDMyLDM2LjQ4NjQ4IC0xNi4yMTYyMiwwIC0zMi40MzI0MywtOC43ODM3OCAtNDUuOTQ1OTUsLTIzLjY0ODY0IC0xNC4xODkxOCwtMTYuMjE2MjIgLTIwLjk0NTk0LC0zNy4xNjIxNiAtMjAuOTQ1OTQsLTU5LjQ1OTQ2IFYgMCBoIDc5LjA1NDA1IHoiCiAgIGlkPSJwYXRoNiIKICAgaW5rc2NhcGU6Y29ubmVjdG9yLWN1cnZhdHVyZT0iMCIKICAgc3R5bGU9ImZpbGw6I0YzRjRGNjtzdHJva2Utd2lkdGg6Ni43NTY3NTY3OCIgLz48cG9seWdvbgogICBjbGFzcz0ic3QxIgogICBwb2ludHM9IjExNy45LDMzLjkgMTA0LjEsMTMuNSAxMTguMywxMy41IDEzMiwzMy45IDExOC4zLDU0LjIgMTA0LjEsNTQuMiAiCiAgIGlkPSJwb2x5Z29uOCIKICAgc3R5bGU9ImZpbGw6I2ViYWYwMCIKICAgdHJhbnNmb3JtPSJzY2FsZSg2Ljc1Njc1NjgpIiAvPjxwb2x5Z29uCiAgIGNsYXNzPSJzdDAiCiAgIHBvaW50cz0iMTM1LjcsMzEuNiAxNDgsMTMuNSAxMzMuOCwxMy41IDEyOC43LDIxICIKICAgaWQ9InBvbHlnb24xMCIKICAgc3R5bGU9ImZpbGw6I0YzRjRGNiIKICAgdHJhbnNmb3JtPSJzY2FsZSg2Ljc1Njc1NjgpIiAvPjxwYXRoCiAgIGNsYXNzPSJzdDAiCiAgIGQ9Im0gODY5LjU5NDU4LDMxNi4yMTYyIGMgMCwwIDE2LjIxNjIsMjIuMjk3MyAxNi4yMTYyLDIyLjI5NzMgMTUuNTQwNTgsMjQuMzI0MzIgMzUuODEwOCwzNi40ODY0OCA1OS40NTk0OSwzNi40ODY0OCAyNSwtMC42NzU2NyA0Mi41Njc1MiwtMjIuMjk3MjkgNDkuMzI0MywtMzAuNDA1NCAwLDAgLTEyLjE2MjE4LC0xMC44MTA4MSAtMjcuNzAyNywtMjkuMDU0MDUgLTIwLjk0NTk4LC0yNC4zMjQzMiAtNDguNjQ4NjgsLTY4LjkxODkyIC00OS4zMjQzLC03MC45NDU5NCB6IgogICBpZD0icGF0aDEyIgogICBpbmtzY2FwZTpjb25uZWN0b3ItY3VydmF0dXJlPSIwIgogICBzdHlsZT0iZmlsbDojRjNGNEY2O3N0cm9rZS13aWR0aDo2Ljc1Njc1Njc4IiAvPjxwYXRoCiAgIHN0eWxlPSJmaWxsOiNGM0Y0RjY7c3Ryb2tlLXdpZHRoOjYuNzU2NzU2NzgiCiAgIGlua3NjYXBlOmNvbm5lY3Rvci1jdXJ2YXR1cmU9IjAiCiAgIGlkPSJwYXRoMTYiCiAgIGQ9Im0gNjMyLjQzMjQyLDI4Ny4xNjIxNSBjIC0xNi4yMTYyMiwxNC44NjQ4NiAtMjcuMDI3MDMsMjIuOTcyOTcgLTQ5LjMyNDMyLDIyLjk3Mjk3IC0zOS44NjQ4NywwIC02Mi44Mzc4NCwtMjguMzc4MzcgLTY2LjIxNjIyLC01OS40NTk0NSBoIDIxMS40ODY1IGMgMS4zNTEzMSwtNC4wNTQwNiAyLjAyNywtOS40NTk0NiAyLjAyNywtMTguMjQzMjQgMCwtODUuODEwODIgLTYyLjgzNzgzLC0xNTAgLTE0NS4yNzAyNiwtMTUwIC03OC4zNzgzNywwIC0xNDIuNTY3NTYsNjUuNTQwNTQgLTE0Mi41Njc1NiwxNDcuMjk3MjkgMCw4MS4wODEwOCA2NC4xODkxOSwxNDUuMjcwMjYgMTQ0LjU5NDU5LDE0NS4yNzAyNiA1Ni4wODEwOCwwIDEwNC43Mjk3MywtMzEuNzU2NzUgMTMxLjA4MTA1LC04Ny44Mzc4MyB6IE0gNTg1LjgxMDgsMTQ3LjI5NzI5IGMgMzUuMTM1MTMsMCA2MS40ODY0OCwyMi45NzI5NyA2Ny41Njc1Niw1My4zNzgzOCBIIDUxOS41OTQ1OCBjIDYuNzU2NzYsLTMxLjc1Njc2IDMxLjc1Njc2LC01My4zNzgzOCA2Ni4yMTYyMiwtNTMuMzc4MzggeiIKICAgY2xhc3M9InN0MCIgLz4KPC9zdmc+" alt="Plex" class="h-6 w-auto object-contain select-none" />
+              <svg class="w-3.5 h-3.5 text-gray-500 group-hover:text-[#EBAF00] shrink-0 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+            </a>
+            <a href="https://app.roku.com/watch/9349c516ca6456b9b5ed7e20cb1c1384" target="_blank" rel="noopener noreferrer"
+               aria-label="Watch live on The Roku Channel"
+               onclick="return handleStreamClick(event, this.href, 'SNL_Vault_Roku')"
+               class="inline-flex items-center justify-center gap-2.5 px-4 py-2.5 h-12 rounded-xl bg-obsidian border border-borderDark hover:border-[#9b59b6] hover:bg-[#9b59b6]/5 transition group">
+              <img src="data:image/png;base64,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" alt="The Roku Channel" class="h-5 w-auto object-contain select-none" />
+              <svg class="w-3.5 h-3.5 text-gray-500 group-hover:text-[#9b59b6] shrink-0 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+            </a>
+          </div>
+        </div>
+      </section>
+
+    </header>
+
+    <!-- Result Counter & Sort Controls -->
+    <div class="flex flex-wrap items-center justify-between gap-3 mb-4 px-1">
+      <p id="resultCounter" class="text-sm text-gray-400">
+        Showing <span class="font-semibold text-white">71</span> of <span class="font-semibold text-white">71</span> volumes
+      </p>
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="text-xs text-gray-500 font-medium">Sort:</span>
+        <div class="inline-flex items-center bg-charcoal border border-borderDark rounded-xl p-1">
+          <button id="sortVolBtn" type="button" data-sort-btn="vol-asc"
+                  class="px-2.5 py-1 rounded-lg text-xs font-semibold transition bg-amberGold text-obsidian cursor-pointer">
+            Volume #
+          </button>
+          <button id="sortNextAirBtn" type="button" data-sort-btn="next-airing"
+                  class="px-2.5 py-1 rounded-lg text-xs font-semibold transition text-gray-400 hover:text-white cursor-pointer">
+            Next Air Date (Soonest)
+          </button>
+        </div>
+        <button id="resetFiltersBtn" class="hidden text-xs font-medium text-amberGold hover:text-amber-300 transition">
+          Reset all filters
+        </button>
+      </div>
+    </div>
+
+    <!-- Card Grid View -->
+    <main id="cardGridView" class="grid grid-cols-1 xl:grid-cols-2 gap-2.5">
+      <!-- Populated by JavaScript -->
+    </main>
+
+    <!-- Compact Table View -->
+    <div id="tableViewContainer" class="hidden bg-charcoal border border-borderDark rounded-2xl overflow-hidden shadow-xl">
+      <div class="overflow-x-auto custom-scrollbar max-h-[70vh]">
+        <table class="w-full text-left border-collapse">
+          <thead class="sticky top-0 z-10 bg-[#10141c] border-b border-borderDark text-[11px] uppercase tracking-wider text-gray-400 font-semibold">
+            <tr>
+              <th class="py-3.5 px-4 cursor-pointer hover:text-amberGold transition whitespace-nowrap" data-sort="vol">Vol # <span class="sort-indicator ml-1 text-amberGold"></span></th>
+              <th class="py-3.5 px-4 whitespace-nowrap">Title</th>
+              <th class="py-3.5 px-4 cursor-pointer hover:text-amberGold transition whitespace-nowrap" data-sort="runtime">Runtime <span class="sort-indicator ml-1 text-amberGold"></span></th>
+              <th class="py-3.5 px-4 whitespace-nowrap">Orig. Date</th>
+              <th class="py-3.5 px-4 cursor-pointer hover:text-amberGold transition whitespace-nowrap" data-sort="airing">Next Airing <span class="sort-indicator ml-1 text-amberGold"></span></th>
+              <th class="py-3.5 px-4 whitespace-nowrap">Theme</th>
+              <th class="py-3.5 px-4 min-w-[260px]">Featured Sketches / Description</th>
+              <th class="py-3.5 px-4 whitespace-nowrap">Sources</th>
+              <th class="py-3.5 px-4 min-w-[180px]">Notes</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody" class="divide-y divide-borderDark/70 text-sm">
+            <!-- Populated by JavaScript -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Empty State -->
+    <div id="emptyState" class="hidden text-center py-16 bg-charcoal border border-borderDark rounded-2xl">
+      <svg class="w-12 h-12 text-gray-600 mx-auto mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+      </svg>
+      <h3 class="font-display text-lg font-semibold text-white mb-1">No matching volumes found</h3>
+      <p class="text-sm text-gray-400 mb-4">Try adjusting your search query or switching theme filters.</p>
+      <button onclick="resetFilters()" class="px-4 py-2 rounded-xl bg-amberGold text-obsidian text-sm font-semibold hover:bg-amber-400 transition">
+        Show All 71 Volumes
+      </button>
+    </div>
+
+    <!-- Footer -->
+    <footer class="mt-10 pt-6 border-t border-borderDark/70 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-gray-500">
+      <span>SNL Vault Volume Directory • 71 Volumes</span>
+      <span>Click any volume card or row to view full broadcast metadata</span>
+    </footer>
+  </div>
+
+  <!-- Detail Modal -->
+  <div id="detailModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-animate bg-charcoal border border-borderDark rounded-2xl max-w-2xl w-full shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
+      <!-- Modal Top Accent Bar -->
+      <div class="h-1.5 w-full bg-gradient-to-r from-amberGold via-cyan-400 to-fuchsia-500"></div>
+
+      <!-- Modal Header -->
+      <div class="p-6 pb-4 border-b border-borderDark flex items-start justify-between gap-4">
+        <div>
+          <div class="flex flex-wrap items-center gap-2 mb-2">
+            <span id="modalVolBadge" class="font-display text-xs font-bold tracking-wider uppercase px-2.5 py-1 rounded-md bg-amberGold text-obsidian">VOL 01</span>
+            <span id="modalThemeBadge" class="text-xs font-semibold px-2.5 py-1 rounded-full border">Theme</span>
+
+          </div>
+          <h2 id="modalTitle" class="font-display text-2xl sm:text-3xl font-bold text-white">SNL Vault: Volume 1</h2>
+        </div>
+        <button id="closeModalBtn" class="p-2 rounded-lg text-gray-400 hover:text-white hover:bg-obsidian transition shrink-0" aria-label="Close modal">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="p-6 overflow-y-auto custom-scrollbar space-y-5">
+        <!-- Quick Metadata Grid -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div class="bg-obsidian border border-borderDark rounded-xl p-3">
+            <div class="text-[11px] uppercase tracking-wider text-gray-500 font-semibold mb-1">Runtime</div>
+            <div id="modalRuntime" class="font-display text-lg font-bold text-white">63m</div>
+          </div>
+          <div class="bg-obsidian border border-borderDark rounded-xl p-3">
+            <div class="text-[11px] uppercase tracking-wider text-gray-500 font-semibold mb-1">Orig. Air Date</div>
+            <div id="modalDate" class="text-sm font-semibold text-gray-200 mt-1">2020</div>
+          </div>
+          <div class="bg-obsidian border border-cyan-500/30 rounded-xl p-3 col-span-2">
+            <div class="text-[11px] uppercase tracking-wider text-cyan-400 font-semibold mb-1">Next Projected Airing</div>
+            <div id="modalNextAiring" class="font-display text-base font-bold text-amberGold">Sat, Dec 19 · 11:48 PM</div>
+            <div id="modalNextWindow" class="text-xs text-gray-400 mt-0.5">Window: 11:48 PM – 12:39 AM (+29 vols)</div>
+          </div>
+        </div>
+
+        <!-- Featured Sketches -->
+        <div>
+          <h3 class="text-xs uppercase tracking-wider text-amberGold font-semibold mb-2">Featured Sketches / Description</h3>
+          <p id="modalDesc" class="text-gray-100 text-base leading-relaxed bg-obsidian/60 border border-borderDark rounded-xl p-4"></p>
+        </div>
+
+        <!-- Set Reminder Section -->
+        <div class="pt-1">
+          <h3 class="text-xs uppercase tracking-wider text-cyan-400 font-semibold mb-2">Set a Reminder</h3>
+          <div class="flex flex-wrap items-center gap-2.5">
+            <a id="modalGcalBtn" href="#" target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-obsidian border border-borderDark text-xs sm:text-sm font-semibold text-gray-100 hover:border-amberGold hover:text-amberGold transition">
+              <svg class="w-4 h-4 opacity-80" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+              </svg>
+              <span>Add to Google Calendar</span>
+            </a>
+            <button id="modalIcsBtn" type="button" onclick="downloadIcsReminder()"
+                    class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-obsidian border border-borderDark text-xs sm:text-sm font-semibold text-gray-100 hover:border-cyan-400 hover:text-cyan-300 transition cursor-pointer">
+              <svg class="w-4 h-4 opacity-80" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"></path>
+              </svg>
+              <span>Download Reminder (.ics)</span>
+            </button>
+          </div>
+          <p class="text-[11px] text-gray-500 mt-1.5">
+            The .ics file works with Apple Calendar, Outlook, and mobile apps (includes a 5-minute alert).
+          </p>
+        </div>
+
+
+      </div>
+
+      <!-- Modal Footer: Prev/Next Navigation -->
+      <div class="px-6 py-4 bg-obsidian/70 border-t border-borderDark flex items-center justify-between gap-3">
+        <button id="prevVolBtn" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-charcoal border border-borderDark text-sm font-medium text-gray-200 hover:border-amberGold/50 hover:text-white transition disabled:opacity-40 disabled:cursor-not-allowed">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+          </svg>
+          <span>Previous Volume</span>
+        </button>
+        <span id="modalNavIndicator" class="text-xs text-gray-500 hidden sm:inline">Use ← / → keys</span>
+        <button id="nextVolBtn" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-charcoal border border-borderDark text-sm font-medium text-gray-200 hover:border-amberGold/50 hover:text-white transition disabled:opacity-40 disabled:cursor-not-allowed">
+          <span>Next Volume</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Complete Exact Dataset (Volumes 1–71)
+    const VOLUMES = [
+      {"vol":1,"title":"SNL Vault: Volume 1","runtime":63,"date":"2020 (S2020:E106)","theme":"Flagship Classics","desc":"\"More Cowbell,\" \"James Brown's Celebrity Hot Tub Party\" and more","sources":"Sling, Roku, EPG, DIRECTV (Web Research)","notes":"Full title recovered from DIRECTV"},
+      {"vol":2,"title":"SNL Vault: Volume 2","runtime":63,"date":"Apr 15, 2020","theme":"Flagship Classics","desc":"\"Celebrity Jeopardy,\" \"D... in a Box,\" \"Stefon\" and more","sources":"Sling, DIRECTV","notes":"Runtime 1h 3m-1h 4m"},
+      {"vol":3,"title":"SNL Vault: Volume 3","runtime":66,"date":"Apr 15, 2020","theme":"Flagship Classics","desc":"\"Matt Foley,\" \"Eddie Murphy's White Like Me,\" \"Friendos\" and more","sources":"Sling","notes":""},
+      {"vol":4,"title":"SNL Vault: Volume 4","runtime":62,"date":"Apr 15, 2020","theme":"Flagship Classics","desc":"\"Debbie Downer,\" \"Chippendales Audition\" and more","sources":"Sling, DIRECTV","notes":""},
+      {"vol":5,"title":"SNL Vault: Volume 5","runtime":66,"date":"Apr 15, 2020","theme":"Flagship Classics","desc":"\"The Love-ahs,\" \"Gumby,\" \"David S. Pumpkins\" and more","sources":"Sling, EPG","notes":""},
+      {"vol":6,"title":"SNL Vault: Volume 6","runtime":68,"date":"Apr 15, 2020","theme":"Flagship Classics","desc":"\"Bronx Beat,\" \"Laser Cats,\" \"Farewell Mr. Bunting\" and more","sources":"Sling, DIRECTV","notes":"DIRECTV lists 1h 9m"},
+      {"vol":7,"title":"SNL Vault: Volume 7","runtime":55,"date":"Apr 15, 2020","theme":"Flagship Classics","desc":"\"MacGruber,\" \"SNL40: Celebrity Jeopardy,\" \"Shy Ronnie\" and more","sources":"Sling","notes":""},
+      {"vol":8,"title":"SNL Vault: Volume 8","runtime":57,"date":"2020","theme":"Flagship Classics","desc":"\"Mr. Robinson's Neighborhood,\" \"Hobbit Office,\" \"Lincoln Ad\" and more","sources":"DIRECTV (Web Research)","notes":"Recovered from DIRECTV Guide"},
+      {"vol":9,"title":"SNL Vault: Volume 9","runtime":59,"date":"2020","theme":"Flagship Classics","desc":"\"Black Jeopardy with Drake,\" \"Spartan Cheerleaders\" and more","sources":"DIRECTV (Web Research)","notes":"Recovered from DIRECTV Guide"},
+      {"vol":10,"title":"SNL Vault: Volume 10","runtime":63,"date":"2020","theme":"Mixed-Era Sketches","desc":"\"Coneheads Family Feud,\" \"Vincent Price,\" \"Garth and Kat\" and more","sources":"Xumo Play, DIRECTV","notes":"1h 3m (63m) runtime confirmed via DIRECTV Guide"},
+      {"vol":11,"title":"SNL Vault: Volume 11","runtime":58,"date":"2020","theme":"Mixed-Era Sketches","desc":"Chad, Chantix, Swiffer Sleepers and more","sources":"Xumo Play, DIRECTV, Peacock","notes":"58m slot confirmed via DIRECTV Ch. 4310 & Peacock live guide"},
+      {"vol":12,"title":"SNL Vault: Volume 12","runtime":51,"date":"2020","theme":"Mixed-Era Sketches","desc":"The Chris Farley Show, Toilet Death Ejector, Dissing Your Dog and more","sources":"DIRECTV","notes":""},
+      {"vol":13,"title":"SNL Vault: Volume 13","runtime":53,"date":"2020","theme":"Mixed-Era Sketches","desc":"Romano Tours, Colonel Angus Comes Home, Chandeliers and more","sources":"Fubo TV, DIRECTV","notes":"53m runtime confirmed via MyFree DIRECTV Guide"},
+      {"vol":14,"title":"SNL Vault: Volume 14","runtime":53,"date":"Aug 23, 2020","theme":"Mixed-Era Sketches","desc":"\"Chad,\" \"Jingleheimer Junction,\" \"Bern Your Enthusiasm\" and more","sources":"Sling","notes":""},
+      {"vol":15,"title":"SNL Vault: Volume 15","runtime":48,"date":"2020","theme":"Mixed-Era Sketches","desc":"\"MacGruber,\" \"The Love-ahs,\" \"Spelling Bee\" and more","sources":"DIRECTV","notes":""},
+      {"vol":16,"title":"SNL Vault: Volume 16","runtime":54,"date":"2020","theme":"Mixed-Era Sketches","desc":"\"Baby Toupee,\" \"Spartan Cheerleaders,\" \"Potato Chip,\" \"Surprise Home Makeover\" and more","sources":"Plex, DIRECTV","notes":"54m runtime & sketches confirmed via DIRECTV Guide"},
+      {"vol":17,"title":"SNL Vault: Volume 17","runtime":48,"date":"Aug 23, 2020","theme":"Mixed-Era Sketches","desc":"Leslie Jones on \"Weekend Update,\" \"Brian Fellow's Safari Planet,\" \"Wells for Boys\" and more","sources":"Sling, Prime Video","notes":""},
+      {"vol":18,"title":"SNL Vault: Volume 18","runtime":55,"date":"2020","theme":"Mixed-Era Sketches","desc":"Pete Davidson on Weekend Update, The Corporal, me-Harmony and more","sources":"Fubo TV, Plex XML","notes":"55m slot (23:17-00:12 UTC) confirmed in Plex XML EPG"},
+      {"vol":19,"title":"SNL Vault: Volume 19","runtime":53,"date":"2021","theme":"General Comedy","desc":"\"Happy Fun Ball,\" \"Doctor's Orders,\" \"Casablanca\" and more","sources":"Sling, Prime Video, DIRECTV (Web Research)","notes":"Description recovered from DIRECTV"},
+      {"vol":20,"title":"SNL Vault: Volume 20","runtime":54,"date":"2021","theme":"General Comedy","desc":"SNL Digital Short: J*** in My Pants, Stefon on Weekend Update, Chia Head and more","sources":"EPG (Plex XML), Prime Video","notes":"~54m runtime (5:05 PM-5:59 PM) confirmed via Prime Video Live TV"},
+      {"vol":21,"title":"SNL Vault: Volume 21","runtime":56,"date":"2021","theme":"General Comedy","desc":"\"Brian Fellow's Safari Planet,\" \"Biden Victory Cold Open\" and more","sources":"DIRECTV, Plex","notes":""},
+      {"vol":22,"title":"SNL Vault: Volume 22","runtime":54,"date":"2021","theme":"General Comedy","desc":"\"Eddie Murphy Monologue,\" \"Tracy's Back,\" \"The U.E.S.\" and more","sources":"Plex XML EPG, Prime Video","notes":"~54m runtime (8:48 PM-9:42 PM) confirmed via Prime Video Live TV"},
+      {"vol":23,"title":"SNL Vault: Volume 23","runtime":56,"date":"2021","theme":"General Comedy","desc":"\"Getting Freaky With CeeLo,\" \"Pimp Chat: Pretty Tony\" and more","sources":"Plex XML EPG","notes":"Full description recovered from Plex US XML EPG"},
+      {"vol":24,"title":"SNL Vault: Volume 24","runtime":53,"date":"Feb 1, 2021","theme":"General Comedy","desc":"\"Bronx Beat,\" \"Raheem,\" \"Love and Leslie,\" \"Maurice\" and more","sources":"Sling, Fubo TV, Prime Video","notes":"~53m runtime (10:00 PM-10:53 PM) confirmed via Prime Video Live TV"},
+      {"vol":25,"title":"SNL Vault: Volume 25","runtime":54,"date":"Jan 27, 2021","theme":"General Comedy","desc":"\"Good Times,\" \"Mister Robinson's Neighborhood: Ransom\" and more","sources":"Sling, Prime Video","notes":""},
+      {"vol":26,"title":"SNL Vault: Volume 26","runtime":64,"date":"2021","theme":"General Comedy","desc":"\"Weekend Update: Leslie Jones,\" \"Can I Play That?\" and more","sources":"DIRECTV","notes":""},
+      {"vol":27,"title":"SNL Vault: Volume 27","runtime":50,"date":"2021","theme":"General Comedy","desc":"\"Chris Rock Monologue,\" \"Buckwheat Jeans,\" \"Uncle Ben\" and more","sources":"Plex XML EPG, Prime Video","notes":"Full description recovered from Plex US XML EPG; ~50m via Prime Video"},
+      {"vol":28,"title":"SNL Vault: Volume 28","runtime":54,"date":"Jan 27, 2021","theme":"General Comedy","desc":"\"Weekend Update: Gumby Returns,\" \"Cha Cha Slide,\" \"Lunch Run\" and more","sources":"Sling, Prime Video","notes":""},
+      {"vol":29,"title":"SNL Vault: Volume 29","runtime":47,"date":"Jan 27, 2021","theme":"General Comedy","desc":"\"Thirsty Cops,\" \"Speaking Freely: James Brown\" and more","sources":"Sling, Prime Video","notes":""},
+      {"vol":30,"title":"SNL Vault: Volume 30","runtime":54,"date":"Jan 27, 2021","theme":"General Comedy","desc":"\"Them Trumps,\" \"I'm Chillin',\" \"Dionne Warwick Talk Show\" and more","sources":"Sling, Prime Video","notes":"Runtime 54-55m"},
+      {"vol":31,"title":"SNL Vault: Volume 31","runtime":52,"date":"2021","theme":"General Comedy","desc":"\"Kevin Hart's Son,\" \"Chris Rock Open,\" \"The Ladies Man\" and more","sources":"Prime Video, Plex XML EPG (Web Research)","notes":"Full description recovered from Plex US XML EPG; ~52m via Prime Video"},
+      {"vol":32,"title":"SNL Vault: Volume 32","runtime":57,"date":"2021","theme":"General Comedy","desc":"\"The Jay Pharoah Show,\" \"Kimye Talk Show,\" \"Zoom Church\" and more","sources":"Prime Video, Plex XML EPG","notes":"57m slot (13:48-14:45 UTC) & description recovered from Plex US XML EPG"},
+      {"vol":33,"title":"SNL Vault: Volume 33","runtime":62,"date":"Jan 27, 2021","theme":"General Comedy","desc":"\"Vlog With Taraji P. Henson,\" \"Weekend Update: Tyler Perry\" and more","sources":"Sling","notes":""},
+      {"vol":34,"title":"SNL Vault: Volume 34","runtime":60,"date":"2021","theme":"General Comedy","desc":"\"Principal Frey: Holiday Jam,\" \"Fresh Prince,\" \"Mr. H\" and more","sources":"Prime Video, DIRECTV (Web Research)","notes":"Description recovered from DIRECTV"},
+      {"vol":35,"title":"SNL Vault: Volume 35","runtime":61,"date":"Jan 27, 2021","theme":"General Comedy","desc":"\"How's He Doing With Chris Rock,\" \"Russell & Tate\" and more","sources":"Sling, Prime Video","notes":""},
+      {"vol":36,"title":"SNL Vault: Volume 36","runtime":58,"date":"2021","theme":"General Comedy","desc":"\"Come Back, Barack,\" \"The Katt Williams Show,\" \"Dance Vlog\" and more","sources":"Sling, Prime Video, Plex XML EPG (Web Research)","notes":"Description recovered from Plex US XML EPG"},
+      {"vol":37,"title":"SNL Vault: Volume 37","runtime":58,"date":"2021","theme":"General Comedy","desc":"\"Bill Swerski's Superfans,\" \"Romance Bookstore\" and more","sources":"Prime Video, DIRECTV (Web Research)","notes":"Description recovered from DIRECTV"},
+      {"vol":38,"title":"SNL Vault: Volume 38","runtime":51,"date":"2021","theme":"General Comedy","desc":"\"Pumping Up With Hans & Franz,\" \"Ladies' Darts\" and more","sources":"DIRECTV, Prime Video","notes":""},
+      {"vol":39,"title":"SNL Vault: Volume 39","runtime":56,"date":"Jul 22, 2021","theme":"Classic & Sports","desc":"\"Space Olympics,\" \"Football Taping,\" \"Swim Team Awards\" and more","sources":"Sling, DIRECTV","notes":"DIRECTV lists 57m"},
+      {"vol":40,"title":"SNL Vault: Volume 40","runtime":51,"date":"2021","theme":"Classic & Sports","desc":"\"Totino's,\" \"Cajun Man,\" \"What Is This?\" and more","sources":"DIRECTV","notes":"Recovered via DIRECTV Guide"},
+      {"vol":41,"title":"SNL Vault: Volume 41","runtime":55,"date":"Jul 22, 2021","theme":"Classic & Sports","desc":"\"Harry Caray,\" \"Spartan Cheerleaders,\" \"Church Chat\" and more","sources":"Sling, DIRECTV","notes":""},
+      {"vol":42,"title":"SNL Vault: Volume 42","runtime":58,"date":"Jul 22, 2021","theme":"Classic & Sports","desc":"\"Women's Curling,\" \"Cheer Squad,\" \"How Much Ya Bench?\" and more","sources":"Sling, Plex","notes":"Runtime 56-60m"},
+      {"vol":43,"title":"SNL Vault: Volume 43","runtime":54,"date":"2021","theme":"Unclassified / Transition","desc":"\"Get on the Bag, Brandon!,\" \"Totino's Activity Pack\" and more","sources":"Sling Freestream, Prime Video (Web Research)","notes":"Description & Jul 22, 2021 air date recovered from Sling Freestream"},
+      {"vol":44,"title":"SNL Vault: Volume 44","runtime":55,"date":"2021","theme":"Unclassified / Transition","desc":"SNL's funniest sketches, including \"Shana,\" \"Super Bowl XLVII,\" \"David Ortiz on Yankee Stadium\" and more.","sources":"Plex XML EPG","notes":"~55m runtime (3:44 AM-4:39 AM) confirmed via Prime Video Live TV"},
+      {"vol":45,"title":"SNL Vault: Volume 45","runtime":55,"date":"2021","theme":"Unclassified / Transition","desc":"\"Sports Talk,\" \"The Rock Obama,\" \"Ladies' Billiards\" and more","sources":"Prime Video, Plex, DIRECTV (Web Research)","notes":"Description recovered from DIRECTV"},
+      {"vol":46,"title":"SNL Vault: Volume 46","runtime":58,"date":"2021","theme":"Unclassified / Transition","desc":"\"Game Time With Randy and Greg,\" \"NFL Playoff Game\" and more","sources":"Prime Video, DIRECTV","notes":"58m runtime & sketches confirmed via DIRECTV Guide"},
+      {"vol":47,"title":"SNL Vault: Volume 47","runtime":57,"date":"Nov 26, 2021","theme":"Holiday Specials","desc":"Holiday: Jacob the Bar Mitzvah Boy, Debbie Downer, Gift Wrap and more","sources":"Sling, Prime Video","notes":""},
+      {"vol":48,"title":"SNL Vault: Volume 48","runtime":53,"date":"2021","theme":"Holiday Specials","desc":"SNL's funniest holiday sketches, including I Wish It Was Christmas Today, Steve Martin's Holiday Wish, Kissing Family and more.","sources":"Plex XML EPG","notes":"~53m slot (8:54 PM-9:47 PM) confirmed in Prime Video live rotation; description unpublished"},
+      {"vol":49,"title":"SNL Vault: Volume 49","runtime":54,"date":"Nov 26, 2021","theme":"Holiday Specials","desc":"Holiday: Rudolph's Big Night, Garth and Kat Sing Hanukkah Songs and more","sources":"Sling","notes":""},
+      {"vol":50,"title":"SNL Vault: Volume 50","runtime":56,"date":"Nov 26, 2021","theme":"Holiday Specials","desc":"Holiday: D... in a Box, Jingle Barack, Stefon on the Holidays' Hottest Tips and more","sources":"Sling","notes":""},
+      {"vol":51,"title":"SNL Vault: Volume 51","runtime":57,"date":"2021","theme":"Holiday Specials","desc":"Holiday: Drunk Uncle on Christmas, This You Call A Wonderful Life?!, White House Christmas Cold Open and more","sources":"Prime Video, WhatsOnFreeTV, DIRECTV Guide (Web Research)","notes":"Description recovered from DIRECTV Guide"},
+      {"vol":52,"title":"SNL Vault: Volume 52","runtime":55,"date":"2021","theme":"Holiday Specials","desc":"Holiday: I Wish It Was Christmas Today II, Ex-Convict Mall Santa, Sue: Christmas Surprise and more","sources":"Prime Video, WhatsOnFreeTV, DIRECTV (Web Research)","notes":"Description recovered from DIRECTV (~55-56m)"},
+      {"vol":53,"title":"SNL Vault: Volume 53","runtime":54,"date":"2021 (S2021:E333)","theme":"Holiday Specials","desc":"Holiday: Office Christmas Party, Visit With Santa Cold Open, 1920s Holiday Party and more","sources":"DIRECTV, Roku, Plex, Prime Video","notes":"Runtime 54-55m"},
+      {"vol":54,"title":"SNL Vault: Volume 54","runtime":56,"date":"2021","theme":"Holiday Specials","desc":"Holiday: Eddie Murphy on the Holidays' Hottest Dolls, President George H.W. Bush's Gift Ideas, Holiday Gig and more","sources":"DIRECTV, Prime Video, WhatsOnFreeTV","notes":"Runtime 56-57m"},
+      {"vol":55,"title":"SNL Vault: Volume 55","runtime":48,"date":"2021","theme":"Holiday Specials","desc":"Holiday: Tina Fey and Amy Poehler Christmas Mash-Up Monologue, Elf of the Shelf and more","sources":"Prime Video, WhatsOnFreeTV, DIRECTV (Web Research)","notes":"Description recovered from DIRECTV"},
+      {"vol":56,"title":"SNL Vault: Volume 56","runtime":55,"date":"Nov 26, 2021","theme":"Holiday Specials","desc":"Holiday: Christmas Special With Robert De Niro, A Burt Reynolds Christmas, Dad's New Girlfriend and more","sources":"Sling, Prime Video, WhatsOnFreeTV","notes":""},
+      {"vol":57,"title":"SNL Vault: Volume 57","runtime":56,"date":"Dec 6, 2021","theme":"Holiday Specials","desc":"Holiday: Wrappinville Cold Open, Holiday Baking Championship, Weezer and more","sources":"Sling, Prime Video","notes":""},
+      {"vol":58,"title":"SNL Vault: Volume 58","runtime":56,"date":"Dec 6, 2021","theme":"Holiday Specials","desc":"Holiday: A Christmas Song With The Muppets, Stefon on Christmas, Now That's What I Call Christmas and more","sources":"Sling, Prime Video","notes":""},
+      {"vol":59,"title":"SNL Vault: Volume 59","runtime":51,"date":"2021","theme":"Holiday Specials","desc":"Holiday: The Hanukkah Song, Waking Up with Kimye: Holiday Show, Holiday Gig and more","sources":"DIRECTV, Sling (Web Research)","notes":"Recovered from DIRECTV Guide"},
+      {"vol":60,"title":"SNL Vault: Volume 60","runtime":52,"date":"2021","theme":"Unclassified / Transition","desc":"SNL's funniest holiday sketches, including North Pole News Report, Christmas Toy Joke off With Seth, Amy, Jimmy and Tina.","sources":"Plex XML EPG","notes":"Approximate runtime (~52m)"},
+      {"vol":61,"title":"SNL Vault: Volume 61","runtime":45,"date":"2021","theme":"Holiday Specials","desc":"Holiday: Michael Buble Christmas Duets, Home Alone 2, Serial: The Christmas Surprise and more","sources":"Prime Video, DIRECTV (Web Research)","notes":"Description recovered from DIRECTV"},
+      {"vol":62,"title":"SNL Vault: Volume 62","runtime":62,"date":"Dec 16, 2021","theme":"MacGruber Sketches","desc":"Watch SNL's funniest MacGruber sketches, starring Will Forte, Kristen Wiig and more.","sources":"Prime Video, Sling Freestream","notes":"~62m runtime (9:07 PM-10:09 PM) confirmed via Prime Video Live TV; MacGruber synopsis & Dec 16, 2021 air date via Sling Freestream"},
+      {"vol":63,"title":"SNL Vault: Volume 63","runtime":56,"date":"2022","theme":"Female-Led Sketches","desc":"Female-Led: Palin Rap, Leslie Jones' Funeral Plans, and more","sources":"DIRECTV (Web Research)","notes":"Description recovered from DIRECTV"},
+      {"vol":64,"title":"SNL Vault: Volume 64","runtime":58,"date":"Mar 1, 2022","theme":"Female-Led Sketches","desc":"Female-Led: Target Lady: Meets Her First Lesbian, Singing Sisters, and more","sources":"Sling, DIRECTV","notes":""},
+      {"vol":65,"title":"SNL Vault: Volume 65","runtime":56,"date":"2022","theme":"Female-Led Sketches","desc":"Female-Led: Another Close Encounter, Bein' Quirky with Zooey Deschanel, and more","sources":"Sling, DIRECTV","notes":"56m runtime confirmed via MyFree DIRECTV Guide (46m left live in earlier Sling snapshot)"},
+      {"vol":66,"title":"SNL Vault: Volume 66","runtime":57,"date":"Mar 1, 2022","theme":"Female-Led Sketches","desc":"Female-Led: Tina & Amy's Dope Squad, Debbie Downer Wedding Reception, and more","sources":"Sling, DIRECTV","notes":""},
+      {"vol":67,"title":"SNL Vault: Volume 67","runtime":58,"date":"2022","theme":"Female-Led Sketches","desc":"Female-Led: Close Encounter, NPR, and more","sources":"Sling, DIRECTV (Web Research)","notes":"Description recovered from DIRECTV"},
+      {"vol":68,"title":"SNL Vault: Volume 68","runtime":54,"date":"Mar 1, 2022","theme":"Female-Led Sketches","desc":"Female-Led: The Bush Twins' Secret Language, Handmaids in the City, and more","sources":"Sling, DIRECTV","notes":"Runtime 54-55m"},
+      {"vol":69,"title":"SNL Vault: Volume 69","runtime":57,"date":"Mar 1, 2022","theme":"Female-Led Sketches","desc":"Female-Led: Totino's, Huge Jewelry, and more","sources":"Sling, Prime Video, DIRECTV","notes":""},
+      {"vol":70,"title":"SNL Vault: Volume 70","runtime":55,"date":"2022","theme":"Female-Led Sketches","desc":"Female-Led: Target Lady: Classic Peg, Ethel's Diner, and more","sources":"Sling, DIRECTV (Web Research)","notes":"Description recovered from DIRECTV"},
+      {"vol":71,"title":"SNL Vault: Volume 71","runtime":56,"date":"Mar 1, 2022","theme":"Female-Led Sketches","desc":"Female-Led: (Do It In My) Twin Bed, Tina Fey & Amy Poehler Christmas Mash-Up Monologue, and more","sources":"Sling, DIRECTV","notes":""}
+    ];
+
+    // Theme Color Palette Configuration
+    const THEME_STYLES = {
+      'Flagship Classics': 'bg-amber-500/10 text-amber-400 border-amber-500/30',
+      'General Comedy': 'bg-cyan-500/10 text-cyan-300 border-cyan-500/30',
+      'Holiday Specials': 'bg-emerald-500/10 text-emerald-400 border-emerald-500/30',
+      'Female-Led Sketches': 'bg-fuchsia-500/10 text-fuchsia-300 border-fuchsia-500/30',
+      'Mixed-Era Sketches': 'bg-indigo-500/10 text-indigo-300 border-indigo-500/30',
+      'Classic & Sports': 'bg-orange-500/10 text-orange-300 border-orange-500/30',
+      'Unclassified / Transition': 'bg-slate-500/15 text-slate-300 border-slate-500/30',
+      'MacGruber Sketches': 'bg-rose-500/10 text-rose-400 border-rose-500/30',
+    };
+
+    const THEME_ORDER = [
+      { name: 'All', count: 71 },
+      { name: 'General Comedy', count: 20 },
+      { name: 'Holiday Specials', count: 14 },
+      { name: 'Flagship Classics', count: 9 },
+      { name: 'Mixed-Era Sketches', count: 9 },
+      { name: 'Female-Led Sketches', count: 9 },
+      { name: 'Unclassified / Transition', count: 5 },
+      { name: 'Classic & Sports', count: 4 },
+      { name: 'MacGruber Sketches', count: 1 },
+    ];
+
+    // App State
+    // Predictor state (synchronized 66.1-hr / 3,966-min loop)
+    let state = {
+      search: '',
+      theme: 'All',
+      sort: 'next-airing',
+      view: 'grid', // 'grid' | 'table'
+      activeVol: null,
+      anchorVol: 55,
+      anchorDate: '2026-12-18',
+      anchorTime: '18:40',
+      bufferMin: 0,
+      streamOpenMode: 'popup', // 'popup' | 'tab'
+    };
+
+    // DOM References
+    const searchInput = document.getElementById('searchInput');
+    const clearSearchBtn = document.getElementById('clearSearchBtn');
+    const sortSelect = document.getElementById('sortSelect');
+    const gridViewBtn = document.getElementById('gridViewBtn');
+    const tableViewBtn = document.getElementById('tableViewBtn');
+    const themeFilterBar = document.getElementById('themeFilterBar');
+    const resultCounter = document.getElementById('resultCounter');
+    const resetFiltersBtn = document.getElementById('resetFiltersBtn');
+    const cardGridView = document.getElementById('cardGridView');
+    const tableViewContainer = document.getElementById('tableViewContainer');
+    const tableBody = document.getElementById('tableBody');
+    const emptyState = document.getElementById('emptyState');
+
+    // Modal DOM References
+    const detailModal = document.getElementById('detailModal');
+    const closeModalBtn = document.getElementById('closeModalBtn');
+    const modalVolBadge = document.getElementById('modalVolBadge');
+    const modalThemeBadge = document.getElementById('modalThemeBadge');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalRuntime = document.getElementById('modalRuntime');
+    const modalDate = document.getElementById('modalDate');
+    const modalNextAiring = document.getElementById('modalNextAiring');
+    const modalNextWindow = document.getElementById('modalNextWindow');
+    const anchorVolSelect = document.getElementById('anchorVolSelect');
+    const anchorDateInput = document.getElementById('anchorDateInput');
+    const anchorTimeInput = document.getElementById('anchorTimeInput');
+    const anchorBufferInput = document.getElementById('anchorBufferInput');
+    const resetAnchorBtn = document.getElementById('resetAnchorBtn');
+    const modalDesc = document.getElementById('modalDesc');
+    const modalSources = document.getElementById('modalSources');
+    const modalNotesSection = document.getElementById('modalNotesSection');
+    const modalNotes = document.getElementById('modalNotes');
+    const prevVolBtn = document.getElementById('prevVolBtn');
+    const nextVolBtn = document.getElementById('nextVolBtn');
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function formatVolNum(num) {
+      return String(num).padStart(2, '0');
+    }
+
+    // ---- Next Airing Predictor Engine ----
+    const TOTAL_CYCLE_MINUTES = VOLUMES.reduce((acc, item) => acc + item.runtime, 0);
+
+    // Determine display timezone: user's local timezone, falling back to Eastern if undetermined
+    function getDisplayTimezone() {
+      try {
+        const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+        if (tz && typeof tz === 'string' && tz.trim() !== '') {
+          return { timeZone: tz, isFallback: false };
+        }
+      } catch (e) {}
+      return { timeZone: 'America/New_York', isFallback: true };
+    }
+
+    const DISPLAY_TZ = getDisplayTimezone();
+
+    const STORAGE_KEY_ANCHOR = 'snlVaultCustomAnchor_v1';
+
+    function loadCustomAnchorFromStorage() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY_ANCHOR);
+        if (!raw) return;
+        const saved = JSON.parse(raw);
+        if (saved && saved.anchorVol && saved.anchorMs) {
+          state.anchorVol = saved.anchorVol;
+          state.customAnchorMs = saved.anchorMs;
+        }
+      } catch (e) {}
+    }
+
+    function getAnchorTimestampMs() {
+      if (state.customAnchorMs && !isNaN(state.customAnchorMs)) {
+        return state.customAnchorMs;
+      }
+      const d = state.anchorDate || '2026-12-18';
+      const t = state.anchorTime || '18:40';
+      // Default anchor guide time is in Eastern Time (EST = UTC-5)
+      const parsed = new Date(`${d}T${t}:00-05:00`);
+      return isNaN(parsed.getTime()) ? new Date('2026-12-18T18:40:00-05:00').getTime() : parsed.getTime();
+    }
+
+    function computeOffsetMinutes(fromVol, toVol) {
+      const startIdx = fromVol - 1;
+      const targetIdx = toVol - 1;
+      const steps = (targetIdx - startIdx + VOLUMES.length) % VOLUMES.length;
+      let minutes = 0;
+      for (let i = 0; i < steps; i++) {
+        minutes += VOLUMES[(startIdx + i) % VOLUMES.length].runtime;
+      }
+      return { steps, minutes };
+    }
+
+    function formatDateShort(ms) {
+      return new Date(ms).toLocaleDateString('en-US', {
+        weekday: 'short',
+        month: 'short',
+        day: 'numeric',
+        timeZone: DISPLAY_TZ.timeZone,
+      });
+    }
+
+    function formatTimeShort(ms) {
+      const timeStr = new Date(ms).toLocaleTimeString('en-US', {
+        hour: 'numeric',
+        minute: '2-digit',
+        timeZone: DISPLAY_TZ.timeZone,
+      });
+      return DISPLAY_TZ.isFallback ? `${timeStr} Eastern` : timeStr;
+    }
+
+    function formatDateTimeShort(ms) {
+      return `${formatDateShort(ms)} · ${formatTimeShort(ms)}`;
+    }
+
+    function formatWaitDuration(totalMin) {
+      const h = Math.floor(totalMin / 60);
+      const m = totalMin % 60;
+      if (h === 0) return `${m}m`;
+      return `${h}h ${m < 10 ? '0' : ''}${m}m`;
+    }
+
+    // Compute which volume is actually playing RIGHT NOW based on the 71-volume continuous loop
+    function getLiveVolumeNow(nowMs = Date.now()) {
+      const anchorMs = getAnchorTimestampMs();
+      const bufferMs = (state.bufferMin || 0) * 60000;
+      const elapsedMin = Math.floor((nowMs - (anchorMs + bufferMs)) / 60000);
+      const cyclePos = ((elapsedMin % TOTAL_CYCLE_MINUTES) + TOTAL_CYCLE_MINUTES) % TOTAL_CYCLE_MINUTES;
+
+      const anchorIdx = state.anchorVol - 1;
+      let acc = 0;
+      for (let i = 0; i < VOLUMES.length; i++) {
+        const idx = (anchorIdx + i) % VOLUMES.length;
+        const v = VOLUMES[idx];
+        if (cyclePos < acc + v.runtime) {
+          const minIn = cyclePos - acc;
+          const minLeft = v.runtime - minIn;
+          return {
+            vol: v.vol,
+            startMs: nowMs - minIn * 60000,
+            endMs: nowMs + minLeft * 60000,
+            minIn,
+            minLeft,
+          };
+        }
+        acc += v.runtime;
+      }
+      return { vol: state.anchorVol, startMs: anchorMs, endMs: anchorMs + VOLUMES[anchorIdx].runtime * 60000, minIn: 0, minLeft: VOLUMES[anchorIdx].runtime };
+    }
+
+    function syncLiveNow(forceRender = false) {
+      const live = getLiveVolumeNow();
+      if (forceRender || state.anchorVol !== live.vol) {
+        // Keep the base anchor pinned to the original Dec 18 5:40 PM CST reference when advancing
+        state.liveVol = live.vol;
+        render();
+      } else {
+        state.liveVol = live.vol;
+        render();
+      }
+    }
+
+    function getNextAiring(volNum) {
+      const vol = VOLUMES.find((v) => v.vol === volNum) || VOLUMES[0];
+      const anchorMs = getAnchorTimestampMs();
+      const bufferMs = (state.bufferMin || 0) * 60000;
+      const live = getLiveVolumeNow();
+      const offset = computeOffsetMinutes(live.vol, volNum);
+      const startMs = offset.steps === 0
+        ? live.startMs
+        : live.endMs + computeOffsetMinutes(live.vol, volNum).minutes * 60000 - VOLUMES[live.vol - 1].runtime * 60000;
+      const endMs = startMs + vol.runtime * 60000;
+      const cycle2Ms = startMs + TOTAL_CYCLE_MINUTES * 60000;
+      return {
+        isAnchor: offset.steps === 0,
+        steps: offset.steps,
+        waitMinutes: offset.minutes,
+        startMs,
+        endMs,
+        cycle2Ms,
+        startLabel: formatDateTimeShort(startMs),
+        windowLabel: `${formatTimeShort(startMs)} – ${formatTimeShort(endMs)}`,
+        waitLabel: offset.steps === 0 ? 'On Now' : `+${formatWaitDuration(offset.minutes)}`,
+      };
+    }
+
+    function populateAnchorSelect() {
+      if (!anchorVolSelect) return;
+      anchorVolSelect.innerHTML = VOLUMES.map((v) =>
+        `<option value="${v.vol}">Vol. ${v.vol} (${v.runtime}m)</option>`
+      ).join('');
+      anchorVolSelect.value = String(state.anchorVol);
+      if (anchorDateInput) anchorDateInput.value = state.anchorDate;
+      if (anchorTimeInput) anchorTimeInput.value = state.anchorTime;
+      if (anchorBufferInput) anchorBufferInput.value = String(state.bufferMin);
+    }
+
+    function getFilteredAndSorted() {
+      const q = state.search.trim().toLowerCase();
+      let list = VOLUMES.filter((item) => {
+        if (state.theme !== 'All' && item.theme !== state.theme) return false;
+        if (!q) return true;
+        const haystack = [
+          `vol ${item.vol}`,
+          `volume ${item.vol}`,
+          item.title,
+          item.desc,
+          item.sources,
+          item.notes,
+          item.theme,
+          item.date,
+        ].join(' ').toLowerCase();
+        return haystack.includes(q);
+      });
+
+      list.sort((a, b) => {
+        switch (state.sort) {
+          case 'vol-desc': return b.vol - a.vol;
+          case 'runtime-desc': return b.runtime - a.runtime || a.vol - b.vol;
+          case 'runtime-asc': return a.runtime - b.runtime || a.vol - b.vol;
+          case 'next-airing': return getNextAiring(a.vol).steps - getNextAiring(b.vol).steps;
+          case 'vol-asc':
+          default: return a.vol - b.vol;
+        }
+      });
+
+      return list;
+    }
+
+    function renderThemePills() {
+      if (!themeFilterBar) return;
+      themeFilterBar.innerHTML = THEME_ORDER.map((t) => {
+        const isActive = state.theme === t.name;
+        const activeClasses = isActive
+          ? 'bg-amberGold text-obsidian border-amberGold shadow-sm'
+          : 'bg-obsidian text-gray-300 border-borderDark hover:border-gray-500 hover:text-white';
+        const countClasses = isActive
+          ? 'bg-obsidian/20 text-obsidian'
+          : 'bg-charcoal text-gray-400';
+
+        return `
+          <button
+            data-theme="${escapeHtml(t.name)}"
+            class="theme-pill shrink-0 inline-flex items-center gap-2 px-3 py-1.5 rounded-full border text-xs font-semibold transition cursor-pointer ${activeClasses}"
+          >
+            <span>${escapeHtml(t.name)}</span>
+            <span class="px-1.5 py-0.5 rounded-full text-[10px] font-bold ${countClasses}">${t.count}</span>
+          </button>
+        `;
+      }).join('');
+
+      themeFilterBar.querySelectorAll('.theme-pill').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.theme = btn.getAttribute('data-theme');
+          renderThemePills();
+          render();
+        });
+      });
+    }
+
+    function renderSourceTags(sourcesStr, limit = null) {
+      const parts = sourcesStr.split(',').map((s) => s.trim()).filter(Boolean);
+      const shown = limit ? parts.slice(0, limit) : parts;
+      const extra = limit && parts.length > limit ? parts.length - limit : 0;
+
+      let html = shown.map((s) =>
+        `<span class="inline-block px-2 py-0.5 rounded-md bg-obsidian border border-borderDark text-[11px] text-gray-400 font-medium">${escapeHtml(s)}</span>`
+      ).join('');
+
+      if (extra > 0) {
+        html += `<span class="inline-block px-2 py-0.5 rounded-md bg-obsidian border border-borderDark text-[11px] text-gray-500 font-medium">+${extra}</span>`;
+      }
+      return html;
+    }
+
+    function render() {
+      const filtered = getFilteredAndSorted();
+
+      // Update Featured Now Playing card
+      const liveNow = getLiveVolumeNow();
+      const activeLiveVol = state.liveVol || liveNow.vol;
+      const currentVol = VOLUMES.find((v) => v.vol === activeLiveVol);
+      if (currentVol) {
+        const npVolBadge = document.getElementById('nowPlayingVolBadge');
+        const npThemeBadge = document.getElementById('nowPlayingThemeBadge');
+        const npMeta = document.getElementById('nowPlayingMeta');
+        const npTitle = document.getElementById('nowPlayingTitle');
+        const npDesc = document.getElementById('nowPlayingDesc');
+        const npAir = getNextAiring(currentVol.vol);
+
+        if (npVolBadge) npVolBadge.textContent = `VOL ${formatVolNum(currentVol.vol)}`;
+        if (npThemeBadge) {
+          const tStyle = THEME_STYLES[currentVol.theme] || 'bg-gray-500/10 text-gray-300 border-gray-500/30';
+          npThemeBadge.className = `text-xs font-semibold px-2.5 py-1 rounded-full border ${tStyle}`;
+          npThemeBadge.textContent = currentVol.theme;
+        }
+        if (npMeta) npMeta.textContent = `${currentVol.runtime}m · ${formatTimeShort(liveNow.startMs)} – ${formatTimeShort(liveNow.endMs)} · ${liveNow.minLeft}m left`;
+        if (npTitle) npTitle.textContent = currentVol.title;
+        if (npDesc) npDesc.textContent = currentVol.desc;
+      }
+
+      // Update compact sort toggle buttons
+      document.querySelectorAll('[data-sort-btn]').forEach((btn) => {
+        const isActive = state.sort === btn.getAttribute('data-sort-btn');
+        btn.className = isActive
+          ? 'px-2.5 py-1 rounded-lg text-xs font-semibold transition bg-amberGold text-obsidian cursor-pointer'
+          : 'px-2.5 py-1 rounded-lg text-xs font-semibold transition text-gray-400 hover:text-white cursor-pointer';
+      });
+
+      // Update Result Counter
+      resultCounter.innerHTML = `Showing <span class="font-semibold text-white">${filtered.length}</span> of <span class="font-semibold text-white">71</span> volumes`;
+      const hasFilters = state.search.trim() !== '' || state.theme !== 'All';
+      if (resetFiltersBtn) resetFiltersBtn.classList.toggle('hidden', !hasFilters);
+      if (clearSearchBtn) clearSearchBtn.classList.toggle('hidden', state.search === '');
+
+      // Update Table Header Sort Indicators
+      document.querySelectorAll('th[data-sort]').forEach((th) => {
+        const indicator = th.querySelector('.sort-indicator');
+        const col = th.getAttribute('data-sort');
+        if (col === 'vol' && state.sort === 'vol-asc') indicator.textContent = '▲';
+        else if (col === 'vol' && state.sort === 'vol-desc') indicator.textContent = '▼';
+        else if (col === 'runtime' && state.sort === 'runtime-asc') indicator.textContent = '▲';
+        else if (col === 'runtime' && state.sort === 'runtime-desc') indicator.textContent = '▼';
+        else if (col === 'airing' && state.sort === 'next-airing') indicator.textContent = '▲';
+        else indicator.textContent = '';
+      });
+
+      if (filtered.length === 0) {
+        cardGridView.classList.add('hidden');
+        tableViewContainer.classList.add('hidden');
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+
+      if (state.view === 'grid') {
+        cardGridView.classList.remove('hidden');
+        tableViewContainer.classList.add('hidden');
+        renderGrid(filtered);
+      } else {
+        cardGridView.classList.add('hidden');
+        tableViewContainer.classList.remove('hidden');
+        renderTable(filtered);
+      }
+    }
+
+    function renderGrid(list) {
+      cardGridView.innerHTML = list.map((item) => {
+        const themeStyle = THEME_STYLES[item.theme] || 'bg-gray-500/10 text-gray-300 border-gray-500/30';
+        const nextAir = getNextAiring(item.vol);
+        const airBadgeCls = nextAir.isAnchor
+          ? 'bg-emerald-500/15 border-emerald-500/40 text-emerald-300'
+          : 'bg-cyan-500/10 border-cyan-500/25 text-cyan-200';
+        return `
+          <article
+            onclick="openModal(${item.vol})"
+            class="vault-card bg-charcoal border border-borderDark rounded-xl px-3.5 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 cursor-pointer group"
+          >
+            <!-- Left: Vol Badge + Title + Sketches -->
+            <div class="flex items-start sm:items-center gap-3 min-w-0 flex-1">
+              <span class="font-display text-xs font-bold tracking-wider uppercase px-2 py-1 rounded-md bg-amberGold/15 text-amberGold border border-amberGold/30 shrink-0">
+                ${formatVolNum(item.vol)}
+              </span>
+              <div class="min-w-0 flex-1">
+                <div class="flex flex-wrap items-center gap-2">
+                  <h2 class="font-display text-sm sm:text-base font-bold text-white group-hover:text-amberGold transition truncate">
+                    ${escapeHtml(item.title)}
+                  </h2>
+                  <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full border shrink-0 ${themeStyle}">
+                    ${escapeHtml(item.theme)}
+                  </span>
+                  <span class="text-[11px] font-medium text-gray-400 shrink-0">
+                    ${item.runtime}m · ${escapeHtml(item.date)}
+                  </span>
+                </div>
+                <p class="text-xs text-gray-300 truncate mt-0.5" title="${escapeHtml(item.desc)}">
+                  ${escapeHtml(item.desc)}
+                </p>
+              </div>
+            </div>
+
+            <!-- Right: Compact Next Airing Pill + Live Stream Button (On Now only) -->
+            <div class="flex items-center gap-2 shrink-0">
+              ${nextAir.isAnchor ? `
+                <a href="https://play.xumo.com/networks/snl-vault/99951236"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   onclick="event.stopPropagation(); return handleStreamClick(event, this.href, 'SNL_Vault_Xumo');"
+                   class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-red-500/20 border border-red-500/50 text-red-200 hover:bg-red-500/30 hover:text-white text-[11px] font-bold whitespace-nowrap transition"
+                   title="Watch Live on Xumo Play">
+                  <span class="w-1.5 h-1.5 rounded-full bg-red-400 animate-pulse"></span>
+                  <span>Live Stream</span>
+                </a>
+              ` : ''}
+              <div class="flex sm:flex-col items-center sm:items-end justify-between gap-2 sm:gap-0.5 px-2.5 py-1.5 rounded-lg border shrink-0 ${airBadgeCls}">
+                <div class="font-display text-xs font-bold whitespace-nowrap">${nextAir.startLabel}</div>
+                <div class="text-[10px] opacity-80 whitespace-nowrap">${nextAir.waitLabel} · ${nextAir.windowLabel}</div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function renderTable(list) {
+      tableBody.innerHTML = list.map((item) => {
+        const themeStyle = THEME_STYLES[item.theme] || 'bg-gray-500/10 text-gray-300 border-gray-500/30';
+        const nextAir = getNextAiring(item.vol);
+        return `
+          <tr
+            onclick="openModal(${item.vol})"
+            class="hover:bg-[#1a202c]/80 transition cursor-pointer"
+          >
+            <td class="py-3 px-4 font-display font-bold text-amberGold whitespace-nowrap">VOL ${formatVolNum(item.vol)}</td>
+            <td class="py-3 px-4 font-medium text-white whitespace-nowrap">${escapeHtml(item.title)}</td>
+            <td class="py-3 px-4 text-gray-200 whitespace-nowrap font-medium">${item.runtime}m</td>
+            <td class="py-3 px-4 text-gray-400 whitespace-nowrap text-xs">${escapeHtml(item.date)}</td>
+            <td class="py-3 px-4 whitespace-nowrap">
+              <div class="text-xs font-semibold ${nextAir.isAnchor ? 'text-emerald-400' : 'text-cyan-300'}">${nextAir.startLabel}</div>
+              <div class="text-[10px] text-gray-500">${nextAir.waitLabel}</div>
+            </td>
+            <td class="py-3 px-4 whitespace-nowrap">
+              <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full border ${themeStyle}">
+                ${escapeHtml(item.theme)}
+              </span>
+            </td>
+            <td class="py-3 px-4 text-gray-200 text-xs leading-relaxed">${escapeHtml(item.desc)}</td>
+            <td class="py-3 px-4 text-gray-400 text-xs whitespace-nowrap">${escapeHtml(item.sources)}</td>
+            <td class="py-3 px-4 text-amber-300/80 text-xs">${item.notes ? escapeHtml(item.notes) : '<span class="text-gray-600">—</span>'}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    // Modal Functions
+    function openModal(volNum) {
+      const item = VOLUMES.find((v) => v.vol === volNum);
+      if (!item) return;
+      state.activeVol = volNum;
+
+      modalVolBadge.textContent = `VOL ${formatVolNum(item.vol)}`;
+      modalTitle.textContent = item.title;
+      modalRuntime.textContent = `${item.runtime} min`;
+      modalDate.textContent = item.date;
+      const nextAir = getNextAiring(item.vol);
+      modalNextAiring.textContent = nextAir.startLabel;
+      modalNextWindow.textContent = `Window: ${nextAir.windowLabel} (${nextAir.waitLabel}, +${nextAir.steps} vols)`;
+      modalDesc.textContent = item.desc;
+
+      const themeStyle = THEME_STYLES[item.theme] || 'bg-gray-500/10 text-gray-300 border-gray-500/30';
+      modalThemeBadge.className = `text-xs font-semibold px-2.5 py-1 rounded-full border ${themeStyle}`;
+      modalThemeBadge.textContent = item.theme;
+
+
+
+      // Populate Google Calendar reminder link
+      const gcalBtn = document.getElementById('modalGcalBtn');
+      if (gcalBtn) {
+        const startUtc = toIcsUtc(nextAir.startMs);
+        const endUtc = toIcsUtc(nextAir.endMs);
+        const details = `${item.desc}\n\nWatch free on Sling Freestream, Xumo Play, Plex, or The Roku Channel.`;
+        const gcalUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(item.title)}&dates=${startUtc}/${endUtc}&details=${encodeURIComponent(details)}`;
+        gcalBtn.href = gcalUrl;
+      }
+
+      prevVolBtn.disabled = volNum <= 1;
+      nextVolBtn.disabled = volNum >= 71;
+
+      detailModal.classList.remove('hidden');
+      document.body.classList.add('overflow-hidden');
+    }
+
+    function closeModal() {
+      detailModal.classList.add('hidden');
+      document.body.classList.remove('overflow-hidden');
+      state.activeVol = null;
+    }
+
+    function resetFilters() {
+      state.search = '';
+      state.theme = 'All';
+      searchInput.value = '';
+      renderThemePills();
+      render();
+    }
+
+    // Event Listeners
+    if (searchInput) {
+      searchInput.addEventListener('input', (e) => {
+        state.search = e.target.value;
+        render();
+      });
+    }
+
+    if (clearSearchBtn) {
+      clearSearchBtn.addEventListener('click', () => {
+        state.search = '';
+        if (searchInput) { searchInput.value = ''; searchInput.focus(); }
+        render();
+      });
+    }
+
+    if (sortSelect) {
+      sortSelect.addEventListener('change', (e) => {
+        state.sort = e.target.value;
+        render();
+      });
+    }
+
+    if (gridViewBtn) {
+      gridViewBtn.addEventListener('click', () => {
+        state.view = 'grid';
+        gridViewBtn.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition bg-amberGold text-obsidian';
+        if (tableViewBtn) {
+          tableViewBtn.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition text-gray-400 hover:text-white';
+          tableViewBtn.setAttribute('aria-pressed', 'false');
+        }
+        gridViewBtn.setAttribute('aria-pressed', 'true');
+        render();
+      });
+    }
+
+    if (tableViewBtn) {
+      tableViewBtn.addEventListener('click', () => {
+        state.view = 'table';
+        tableViewBtn.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition bg-amberGold text-obsidian';
+        if (gridViewBtn) {
+          gridViewBtn.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition text-gray-400 hover:text-white';
+          gridViewBtn.setAttribute('aria-pressed', 'false');
+        }
+        tableViewBtn.setAttribute('aria-pressed', 'true');
+        render();
+      });
+    }
+
+    resetFiltersBtn.addEventListener('click', resetFilters);
+
+    // Table column click sorting
+    document.querySelectorAll('th[data-sort]').forEach((th) => {
+      th.addEventListener('click', () => {
+        const col = th.getAttribute('data-sort');
+        if (col === 'vol') {
+          state.sort = state.sort === 'vol-asc' ? 'vol-desc' : 'vol-asc';
+        } else if (col === 'runtime') {
+          state.sort = state.sort === 'runtime-desc' ? 'runtime-asc' : 'runtime-desc';
+        } else if (col === 'airing') {
+          state.sort = 'next-airing';
+        }
+        sortSelect.value = state.sort;
+        render();
+      });
+    });
+
+    // Modal controls
+    closeModalBtn.addEventListener('click', closeModal);
+    detailModal.addEventListener('click', (e) => {
+      if (e.target === detailModal) closeModal();
+    });
+    prevVolBtn.addEventListener('click', () => {
+      if (state.activeVol > 1) openModal(state.activeVol - 1);
+    });
+    nextVolBtn.addEventListener('click', () => {
+      if (state.activeVol < 71) openModal(state.activeVol + 1);
+    });
+
+    // Keyboard navigation for modal
+    document.addEventListener('keydown', (e) => {
+      if (state.activeVol === null) return;
+      if (e.key === 'Escape') closeModal();
+      else if (e.key === 'ArrowLeft' && state.activeVol > 1) openModal(state.activeVol - 1);
+      else if (e.key === 'ArrowRight' && state.activeVol < 71) openModal(state.activeVol + 1);
+    });
+
+    // Predictor Anchor Event Listeners
+    if (anchorVolSelect) {
+      anchorVolSelect.addEventListener('change', (e) => {
+        state.anchorVol = parseInt(e.target.value, 10) || 11;
+        render();
+      });
+    }
+    if (anchorDateInput) {
+      anchorDateInput.addEventListener('change', (e) => {
+        if (e.target.value) { state.anchorDate = e.target.value; render(); }
+      });
+    }
+    if (anchorTimeInput) {
+      anchorTimeInput.addEventListener('change', (e) => {
+        if (e.target.value) { state.anchorTime = e.target.value; render(); }
+      });
+    }
+    if (anchorBufferInput) {
+      anchorBufferInput.addEventListener('input', (e) => {
+        const n = parseInt(e.target.value, 10);
+        state.bufferMin = isNaN(n) ? 0 : Math.max(-5, Math.min(5, n));
+        render();
+      });
+    }
+    if (resetAnchorBtn) {
+      resetAnchorBtn.addEventListener('click', () => {
+        state.anchorVol = 55;
+        state.anchorDate = '2026-12-18';
+        state.anchorTime = '18:40';
+        state.bufferMin = 0;
+        populateAnchorSelect();
+        render();
+      });
+    }
+    document.querySelectorAll('.preset-chip').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const [v, d, t] = btn.getAttribute('data-preset').split(',');
+        state.anchorVol = parseInt(v, 10);
+        state.anchorDate = d;
+        state.anchorTime = t;
+        populateAnchorSelect();
+        render();
+      });
+    });
+
+    // Compact Sort Toggle Buttons
+    document.querySelectorAll('[data-sort-btn]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.sort = btn.getAttribute('data-sort-btn');
+        if (sortSelect) sortSelect.value = state.sort;
+        render();
+      });
+    });
+
+    function setStreamOpenMode(mode) {
+      state.streamOpenMode = mode === 'tab' ? 'tab' : 'popup';
+      const popupBtn = document.getElementById('openModePopupBtn');
+      const tabBtn = document.getElementById('openModeTabBtn');
+      if (popupBtn && tabBtn) {
+        const activeCls = 'px-2.5 py-1 rounded-md font-semibold transition bg-amberGold text-obsidian cursor-pointer';
+        const inactiveCls = 'px-2.5 py-1 rounded-md font-semibold transition text-gray-400 hover:text-white cursor-pointer';
+        popupBtn.className = state.streamOpenMode === 'popup' ? activeCls : inactiveCls;
+        tabBtn.className = state.streamOpenMode === 'tab' ? activeCls : inactiveCls;
+      }
+    }
+
+    function handleStreamClick(event, url, winName) {
+      // Allow normal browser behavior for middle-click or modifier-clicks
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.button === 1) {
+        return true;
+      }
+      if (state.streamOpenMode === 'tab') {
+        return true;
+      }
+      event.preventDefault();
+      const w = 640;
+      const h = 360;
+      const availLeft = window.screen.availLeft || 0;
+      const availTop = window.screen.availTop || 0;
+      const left = Math.max(availLeft, availLeft + window.screen.availWidth - w - 16);
+      const top = Math.max(availTop, availTop + window.screen.availHeight - h - 16);
+
+      const popup = window.open(
+        url,
+        winName,
+        `width=${w},height=${h},left=${left},top=${top},resizable=yes,scrollbars=yes`
+      );
+      if (popup) popup.focus();
+      return false;
+    }
+
+    function toIcsUtc(ms) {
+      return new Date(ms).toISOString().replace(/[-:]/g, '').replace(/\.\d{3}Z$/, 'Z');
+    }
+
+    function escapeIcsText(str) {
+      return String(str)
+        .replace(/\\/g, '\\\\')
+        .replace(/;/g, '\\;')
+        .replace(/,/g, '\\,')
+        .replace(/\n/g, '\\n');
+    }
+
+    function downloadIcsReminder() {
+      if (state.activeVol === null) return;
+      const item = VOLUMES.find((v) => v.vol === state.activeVol);
+      if (!item) return;
+      const nextAir = getNextAiring(item.vol);
+      const dtStamp = toIcsUtc(Date.now());
+      const dtStart = toIcsUtc(nextAir.startMs);
+      const dtEnd = toIcsUtc(nextAir.endMs);
+      const uid = `snl-vault-vol-${item.vol}-${nextAir.startMs}@snlvault.local`;
+      const desc = `${item.desc}\n\nWatch free on Sling Freestream, Xumo Play, Plex, or The Roku Channel.`;
+
+      const ics = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//SNL Vault Directory//EN',
+        'CALSCALE:GREGORIAN',
+        'METHOD:PUBLISH',
+        'BEGIN:VEVENT',
+        `UID:${uid}`,
+        `DTSTAMP:${dtStamp}`,
+        `DTSTART:${dtStart}`,
+        `DTEND:${dtEnd}`,
+        `SUMMARY:${escapeIcsText(item.title)}`,
+        `DESCRIPTION:${escapeIcsText(desc)}`,
+        'BEGIN:VALARM',
+        'TRIGGER:-PT5M',
+        'ACTION:DISPLAY',
+        `DESCRIPTION:${escapeIcsText(item.title + ' starts in 5 minutes')}`,
+        'END:VALARM',
+        'END:VEVENT',
+        'END:VCALENDAR'
+      ].join('\r\n');
+
+      const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `snl-vault-vol-${formatVolNum(item.vol)}-reminder.ics`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function populateResyncControls() {
+      const sel = document.getElementById('resyncVolSelect');
+      const timeInput = document.getElementById('resyncTimeInput');
+      if (sel) {
+        sel.innerHTML = VOLUMES.map((v) =>
+          `<option value="${v.vol}">Vol. ${v.vol} (${v.runtime}m)</option>`
+        ).join('');
+        const live = getLiveVolumeNow();
+        sel.value = String(live.vol);
+      }
+      if (timeInput) {
+        const now = new Date();
+        const hh = String(now.getHours()).padStart(2, '0');
+        const mm = String(now.getMinutes()).padStart(2, '0');
+        timeInput.value = `${hh}:${mm}`;
+      }
+    }
+
+    function toggleResyncPanel() {
+      const panel = document.getElementById('resyncPanel');
+      const notice = document.getElementById('resyncSavedNotice');
+      if (!panel) return;
+      const isOpening = panel.classList.contains('hidden');
+      if (isOpening) {
+        populateResyncControls();
+        if (notice) notice.classList.add('hidden');
+        panel.classList.remove('hidden');
+      } else {
+        panel.classList.add('hidden');
+      }
+    }
+
+    function applyManualResync() {
+      const sel = document.getElementById('resyncVolSelect');
+      const timeInput = document.getElementById('resyncTimeInput');
+      const notice = document.getElementById('resyncSavedNotice');
+      if (!sel || !timeInput || !timeInput.value) return;
+
+      const vol = parseInt(sel.value, 10);
+      const [hh, mm] = timeInput.value.split(':').map((n) => parseInt(n, 10));
+      const now = new Date();
+      const anchorDateObj = new Date(now.getFullYear(), now.getMonth(), now.getDate(), hh, mm, 0, 0);
+      // If user entered a time slightly in the future (e.g. near midnight), step back 1 day
+      if (anchorDateObj.getTime() > now.getTime() + 60000) {
+        anchorDateObj.setDate(anchorDateObj.getDate() - 1);
+      }
+
+      state.anchorVol = vol;
+      state.customAnchorMs = anchorDateObj.getTime();
+      try {
+        localStorage.setItem(STORAGE_KEY_ANCHOR, JSON.stringify({
+          anchorVol: state.anchorVol,
+          anchorMs: state.customAnchorMs,
+        }));
+      } catch (e) {}
+
+      syncLiveNow(true);
+      scheduleAdaptiveRefresh();
+      if (notice) notice.classList.remove('hidden');
+    }
+
+    function resetAnchorToDefault() {
+      try { localStorage.removeItem(STORAGE_KEY_ANCHOR); } catch (e) {}
+      state.anchorVol = 55;
+      state.anchorDate = '2026-12-18';
+      state.anchorTime = '18:40';
+      state.customAnchorMs = null;
+      syncLiveNow(true);
+      scheduleAdaptiveRefresh();
+      const panel = document.getElementById('resyncPanel');
+      if (panel) panel.classList.add('hidden');
+    }
+
+    // Initial Render + Auto-Refresh Live Tracker
+    loadCustomAnchorFromStorage();
+    populateAnchorSelect();
+    renderThemePills();
+    syncLiveNow(true);
+
+    // Smart Adaptive Refresh Scheduler:
+    // - Halfway through remaining episode time (when > 10 min left)
+    // - 5 minutes before episode ends (when > 5 min left)
+    // - 30 seconds after scheduled end (to catch the flip to the next volume)
+    let adaptiveRefreshTimer = null;
+
+    function getNextRefreshDelayMs(live) {
+      const nowMs = Date.now();
+      const remainingMs = Math.max(0, live.endMs - nowMs);
+      const fiveMinMs = 5 * 60000;
+      const tenMinMs = 10 * 60000;
+      const thirtySecMs = 30 * 1000;
+
+      if (remainingMs > tenMinMs) {
+        // Wake up halfway through the remaining time
+        return Math.round(remainingMs / 2);
+      } else if (remainingMs > fiveMinMs) {
+        // Wake up 5 minutes before the episode ends
+        return Math.max(10000, remainingMs - fiveMinMs);
+      } else {
+        // <= 5 minutes left: wake up 30 seconds after it's supposed to end
+        return remainingMs + thirtySecMs;
+      }
+    }
+
+    function scheduleAdaptiveRefresh() {
+      if (adaptiveRefreshTimer) {
+        clearTimeout(adaptiveRefreshTimer);
+        adaptiveRefreshTimer = null;
+      }
+      const live = getLiveVolumeNow();
+      const delayMs = getNextRefreshDelayMs(live);
+      adaptiveRefreshTimer = setTimeout(() => {
+        syncLiveNow(true);
+        scheduleAdaptiveRefresh();
+      }, delayMs);
+    }
+
+    scheduleAdaptiveRefresh();
+
+    // Refresh immediately and reschedule whenever the user returns to this tab or window
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) {
+        syncLiveNow(true);
+        scheduleAdaptiveRefresh();
+      }
+    });
+    window.addEventListener('focus', () => {
+      syncLiveNow(true);
+      scheduleAdaptiveRefresh();
+    });
+  </script>
+</body>
+</html>
