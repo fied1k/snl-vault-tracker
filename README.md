@@ -114,6 +114,9 @@ A complete, 100% documented reference catalog of all **71 numbered volumes** bro
 
 - **`index.html`** — Interactive, searchable web directory hosted via GitHub Pages at [fied1k.github.io/snl-vault-tracker](https://fied1k.github.io/snl-vault-tracker/).
 - **`snl_vault_catalog-v7.xlsx`** — Master Excel workbook with the 71-volume directory and completion audit.
-- **`snl_auto_poller.py`** — Automated EPG poller (Plex US XML, Open-EPG XMLTV, Sling Freestream, and DIRECTV Guide).
-- **`snl_catalog_updater-v2.py`** — Script for merging captured guide Markdown files into the Excel catalog.
+- **`snl_core.py`** — Shared pipeline core: catalog reading, incomplete-volume detection, the 1..71 rotation, capture parsing/writing, and calibration derivation. Both scripts below depend on it.
+- **`snl_auto_poller.py`** — Automated EPG poller (Plex US XML, Open-EPG XMLTV, Sling Freestream, and DIRECTV Guide) that records observed air windows and refreshes the calibration anchor.
+- **`snl_catalog_updater-v2.py`** — Merges captured guide Markdown files into the Excel catalog and rebuilds the completion audit.
+- **`calibration.json`** — Machine-readable calibration (live anchor, per-volume runtimes, loop length) regenerated on every poll.
+- **`tests/`** — Pytest suite covering the rotation math, capture parsing, dedupe, and calibration.
 - **`.github/workflows/poll.yml`** — GitHub Actions workflow for scheduled live-guide polling.

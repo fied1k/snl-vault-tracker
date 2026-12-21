@@ -2,9 +2,9 @@ name: SNL Vault Auto-Poller
 
 on:
   schedule:
-    # Run every 30 minutes to catch Vols. 44, 48, and 60 in live guides
+    # Every 30 minutes to catch incomplete volumes in the live guide rotation.
     - cron: "*/30 * * * *"
-  workflow_dispatch: # Allow manual runs from the GitHub Actions tab
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -24,21 +24,23 @@ jobs:
       - name: Install dependencies
         run: pip install openpyxl
 
-      - name: Poll live guides for remaining missing volumes
+      - name: Poll live guides for incomplete volumes
         run: |
           python3 - <<'EOF'
-          from snl_auto_poller import load_catalog_state, poll_once_for_targets
+          import snl_core as core
+          from snl_auto_poller import poll_once_for_targets, OPEN_EPG_URL
 
-          _, _, targets, _ = load_catalog_state("snl_vault_catalog-v6.xlsx")
-          if not targets:
-              print("All 71 volumes already have descriptions.")
+          volumes = core.read_catalog("snl_vault_catalog-v6.xlsx")
+          targets = {v.number for v in core.incomplete_volumes(volumes)}
+          if targets:
+              print(f"Polling live guides for incomplete volumes: {sorted(targets)}")
           else:
-              print(f"Polling live guides for missing volumes: {targets}")
-              hits = poll_once_for_targets(set(targets), "./captures")
-              print(f"Captured {len(hits)} volume(s): {sorted(hits.keys())}")
+              print("Catalog complete; polling only to refresh the live calibration anchor.")
+          hits = poll_once_for_targets(targets, "./captures", OPEN_EPG_URL)
+          print(f"Captured {len(hits)} target volume(s): {sorted(hits)}")
           EOF
 
-      - name: Update catalog spreadsheet if new captures were found
+      - name: Update catalog if captures exist
         run: |
           total=$(find ./captures -name 'capture_*.md' 2>/dev/null | wc -l)
           if [ "$total" -gt 0 ]; then
@@ -50,13 +52,23 @@ jobs:
             echo "No captures yet; skipping catalog update."
           fi
 
-      - name: Commit and push any new captures or catalog updates
+      - name: Rebuild calibration JSON
+        run: |
+          python3 - <<'EOF'
+          import snl_core as core
+          volumes = core.read_catalog("snl_vault_catalog-v6.xlsx")
+          payload = core.derive_calibration(volumes, core.read_captures("./captures"))
+          core.write_calibration("calibration.json", payload)
+          print("anchor:", payload["anchor"])
+          EOF
+
+      - name: Commit and push changes
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add captures/ snl_vault_catalog-v6.xlsx
+          git add captures/ snl_vault_catalog-v6.xlsx calibration.json
           if ! git diff --cached --quiet; then
-            git commit -m "Update SNL Vault catalog from live-guide poll"
+            git commit -m "Update SNL Vault catalog & calibration from live-guide poll"
             git push
           else
             echo "No changes to commit."
