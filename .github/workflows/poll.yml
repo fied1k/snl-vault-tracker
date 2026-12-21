@@ -40,13 +40,14 @@ jobs:
 
       - name: Update catalog spreadsheet if new captures were found
         run: |
-          if [ -d "./captures" ] && [ -n "$(ls -A ./captures 2>/dev/null)" ]; then
+          total=$(find ./captures -name 'capture_*.md' 2>/dev/null | wc -l)
+          if [ "$total" -gt 0 ]; then
             python3 snl_catalog_updater-v2.py \
               --input snl_vault_catalog-v6.xlsx \
               --output snl_vault_catalog-v6.xlsx \
               --sources ./captures
           else
-            echo "No new captures yet; skipping catalog update."
+            echo "No captures yet; skipping catalog update."
           fi
 
       - name: Commit and push any new captures or catalog updates

@@ -23,6 +23,7 @@ import openpyxl
 from openpyxl.styles import Font, PatternFill, Border, Side, Alignment
 from openpyxl.utils import get_column_letter
 from openpyxl.formatting.rule import CellIsRule
+from openpyxl.worksheet.properties import PageSetupProperties
 
 BUILTIN_SOURCE_UPDATES = {
     11: {
@@ -303,7 +304,7 @@ def build_missing_audit_sheet(wb, gaps, version_label="v3.0"):
     ws.page_setup.orientation = ws.ORIENTATION_LANDSCAPE
     ws.page_setup.fitToWidth = 1
     ws.page_setup.fitToHeight = 0
-    ws.sheet_properties.pageSetUpPr.fitToPage = True
+    ws.sheet_properties.pageSetUpPr = PageSetupProperties(fitToPage=True)
     ws.print_title_rows = f"{hdr_row}:{hdr_row}"
 
 
@@ -372,9 +373,9 @@ def update_workbook(input_xlsx, output_xlsx, sources_dir=None, version_label="v3
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Check and update SNL Vault Excel catalog.")
-    parser.add_argument("--input", default="/workspace/artifacts/snl_vault_catalog-v2.xlsx", help="Path to existing .xlsx catalog")
-    parser.add_argument("--output", default="/workspace/scratch/snl_vault_catalog-v3.xlsx", help="Path to save updated .xlsx")
-    parser.add_argument("--sources", default="/workspace/knowledge", help="Directory of source files to scan")
+    parser.add_argument("--input", default="snl_vault_catalog-v6.xlsx", help="Path to existing .xlsx catalog")
+    parser.add_argument("--output", default="snl_vault_catalog-v6.xlsx", help="Path to save updated .xlsx")
+    parser.add_argument("--sources", default="./captures", help="Directory of source files to scan")
     args = parser.parse_args()
 
     update_workbook(args.input, args.output, args.sources)

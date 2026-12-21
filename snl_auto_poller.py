@@ -276,10 +276,10 @@ def detect_anchor_from_plex(open_epg_url=OPEN_EPG_URL):
                 )
                 return e["vol"], e["start"]
         if entries and not fallback_entries:
-            fallback_entries = entries
+            fallback_entries = [e for e in entries if e["start"] is not None]
 
     if fallback_entries:
-        first = fallback_entries[0]
+        first = min(fallback_entries, key=lambda e: e["start"])
         print(
             f"Using earliest EPG slot as anchor ({first['source']}): Vol. {first['vol']} "
             f"(starts {first['start'].strftime('%Y-%m-%d %H:%M')})"
